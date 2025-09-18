@@ -1,0 +1,13 @@
+[Unit]
+Description=FWT
+
+[Container]
+ContainerName=fwt
+Image=localhost/fwt
+PublishPort=8080:8080
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target default.target
