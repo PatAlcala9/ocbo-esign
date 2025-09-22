@@ -34,4 +34,4 @@ pnpm-debug.log*
 backend/target/
 
 # Custom
-src/assets/
+# src/assets/
