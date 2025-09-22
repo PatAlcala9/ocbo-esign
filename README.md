@@ -1,3 +1,3 @@
-![Logo](fwt/images/logo.avif)
+![Logo](src/assets/images/logo.png)
 
 # OCBO e-Sign
