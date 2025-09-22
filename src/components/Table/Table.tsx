@@ -20,8 +20,6 @@ export default () => {
       const response = await ofetch(api + 'get-laststatus-electrical/' + list[i], { parseResponse: JSON.parse })
       if (response.result === 'FOR ELECTRICAL ORDER OF PAYMENT APPROVAL') {
         newList.push(list[i])
-      } else {
-        // console.log(response.result)
       }
     }
 
@@ -43,8 +41,6 @@ export default () => {
     const listOfReadyForApproval = await getListOfReadyForApproval()
     const listOfReadyForApprovalFiltered = await getListOfReadyForApprovalFiltered(listOfReadyForApproval)
     await getApplicationById(listOfReadyForApprovalFiltered)
-
-    console.log(updatedList())
   }
 
   load()
