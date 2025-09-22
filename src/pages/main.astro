@@ -33,69 +33,50 @@ import Table from '../components/Table/Table'
     <Padding left={4.75} right={4.75}>
       <Row content="split">
         <Display desktop tablet>
-          <Row content="left" gap={2}>
-            <Logo size={200} />
-            <h1>OCBO e-Sign</h1>
+          <Link to="/">
+            <Row content="left" gap={2}>
+              <Logo size={200} />
+              <h1>OCBO e-Sign</h1>
+            </Row>
+          </Link>
+
+          <Row content="left" gap={1}>
+            <span class="name">Patrick Alvin Alcala</span>
+            <Link to="/"><FiLogOut size={25} /></Link>
           </Row>
         </Display>
 
-        <Row content="left" gap={1}>
-          <span class="name">Patrick Alvin Alcala</span>
-          <Link to="/"><FiLogOut size={25} /></Link>
+        <Row content="center">
+          <h2>List of Ready to Approve and Sign OP (Order of Payments)</h2>
         </Row>
+
+        <Table client:load />
       </Row>
-
-      <Row content="center">
-        <h2>List of Ready to Approve and Sign OP (Order of Payments)</h2>
-      </Row>
-
-      <Table client:load />
-
-      <!-- <table class="table">
-        <thead>
-          <tr>
-            <th>Application Number</th>
-            <th>Name</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>25-000011</td>
-            <td>123</td>
-            <td id="modal-button"><Button label="Show Details" design="bu-ghost" /></td>
-          </tr>
-          <tr>
-            <td>25-000012</td>
-            <td>Another Name</td>
-            <td><Button label="Show Details" design="bu-ghost" /></td>
-          </tr>
-        </tbody>
-      </table> -->
     </Padding>
+
+    <div id="modal" style="display: none">
+      <Modal background="rgba(0,0,0,0.5)">
+        <h1>SAMPLE</h1>
+      </Modal>
+    </div>
   </Page>
 
-  <div id="modal" style="display: none">
-    <Modal background="rgba(0,0,0,0.5)">
-      <h1>SAMPLE</h1>
-    </Modal>
-  </div>
+  <style lang="sass">
+    @use '/src/styles/variables.sass' as vars
+    @use 'sass:color'
+
+    .padding
+      margin: 11rem
+      border: 1px solid red
+
+    h1
+      font-size: 3.25rem
+      color: vars.$textColor
+
+    .div
+      width: 8rem
+
+    .name
+      font-size: 1.25rem
+  </style>
 </Layout>
-
-<style lang="sass">
-  @use '/src/styles/variables.sass' as vars
-  @use 'sass:color'
-
-  .padding
-    margin: 11rem
-    border: 1px solid red
-
-  h1
-    font-size: 3.25rem
-    color: vars.$textColor
-
-  .div
-    width: 8rem
-
-  .name
-    font-size: 1.25rem
-</style>
