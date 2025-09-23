@@ -6,6 +6,7 @@ import robotsTxt from '@itsmatteomanf/astro-robots-txt'
 import purgecss from 'astro-purgecss'
 
 export default defineConfig({
+  output: 'static',
   prefetch: true,
   integrations: [
     solidJs(),

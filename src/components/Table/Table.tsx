@@ -1,7 +1,8 @@
 import './Table.sass'
-import { createSignal, onMount, Index, For } from 'solid-js'
+import { Modal } from '../../components'
+import { createSignal } from 'solid-js'
 import { ofetch } from 'ofetch'
-import { Button } from '../../../fwt'
+// import { Button } from '../../components'
 
 const api = import.meta.env.BACKEND
 
@@ -77,6 +78,12 @@ export default () => {
           </tr> */}
         </tbody>
       </table>
+
+      <div id="modal" style="display: none">
+        <Modal background="rgba(0,0,0,0.5)">
+          <h1>SAMPLE</h1>
+        </Modal>
+      </div>
     </>
   )
 }
