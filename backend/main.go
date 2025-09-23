@@ -121,7 +121,7 @@ func connect() {
         array := []string{}
         array2 := []string{}
 
-        results, err := db.Query("SELECT employeeid as result, employeename as result2 FROM employee WHERE is_assessment = 1")
+        results, err := db.Query("SELECT IFNULL(employeeid, '') AS result, IFNULL(employeename, '') AS result2 FROM employee WHERE is_assessment = ? AND is_delete = ? AND employeename NOT LIKE ? AND employeename NOT LIKE ?", 1, 0, "%OFFICE%", "%TEST%")
         if err != nil {
           c.AbortWithError(http.StatusBadRequest, err)
           c.String(http.StatusBadRequest, err.Error())
