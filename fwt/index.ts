@@ -16,6 +16,7 @@ export { default as Display } from './components/Display'
 export { default as Padding } from './components/Padding'
 export { default as Modal } from './components/Modal'
 export { default as ModalButton } from './components/ModalButton'
+export { default as Input } from './components/Input'
 
 export { default as OptimizeBackground } from './Optimizers/OptimizeBackground'
 export { default as OptimizeImage } from './Optimizers/OptimizeImage'
