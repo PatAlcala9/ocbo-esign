@@ -18,6 +18,10 @@ const routes = [
     path: '/register',
     component: lazy(() => import('../pages/RegisterPage/Register.tsx')),
   },
+  {
+    path: '/login',
+    component: lazy(() => import('../pages/LoginPage/Login.tsx')),
+  },
 ]
 
 render(() => <Router>{routes}</Router>, root!)
