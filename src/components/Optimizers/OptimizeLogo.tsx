@@ -1,5 +1,4 @@
 import sharp from 'sharp'
-import { Image } from '../index'
 
 interface Props {
   size?: number
@@ -35,11 +34,4 @@ export default (props: Props) => {
   if (props.favicon) {
     generateFavicon()
   }
-
-  return (
-    <>
-      {/* <Image avif={avifImage} webp={webpImage} size={props.size}></Image> */}
-      <h1>Hello</h1>
-    </>
-  )
 }
