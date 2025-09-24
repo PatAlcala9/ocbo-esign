@@ -1,7 +1,26 @@
 import './Index.sass'
 import { Button, Page, Padding, Display, Row, Logo, Column, Box } from '../../components'
+import { onMount } from 'solid-js'
+import { ofetch } from 'ofetch'
+
+const API = 'http://localhost:4320/api/'
+let assessorsNameList: string[]
 
 export default () => {
+  const getAssessors = async () => {
+    try {
+      const assessors = await ofetch(API + 'get-list-assessors', { parseResponse: JSON.parse })
+      assessorsNameList = [...assessors.result2]
+    } catch (error) {
+      console.error(error)
+    }
+    sessionStorage.setItem('assessors', JSON.stringify([...assessorsNameList]))
+  }
+
+  onMount(async () => {
+    await getAssessors()
+  })
+
   return (
     <>
       <Page>
