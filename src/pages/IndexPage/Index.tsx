@@ -33,7 +33,7 @@ export default () => {
               </Row>
 
               <Row content="left" gap={1}>
-                <Button label="Login" edges="curved" design="bo-link" />
+                <Button label="Login" edges="curved" design="bo-link" to='/login'/>
                 <Button label="Register" edges="curved" design="bo-primary" to="/register" />
               </Row>
             </Row>
