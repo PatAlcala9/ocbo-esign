@@ -3,8 +3,8 @@ import { type JSXElement } from 'solid-js'
 interface Props {
   left: number
   right: number
-  top?: number
-  bottom?: number
+  top: number
+  bottom: number
   children: JSXElement
 }
 
