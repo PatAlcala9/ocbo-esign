@@ -6,7 +6,7 @@ export default () => {
   return (
     <>
       <Page alignment="column">
-        <Padding left={4.75} right={4.75}>
+        <Padding left={4.75} right={4.75} top={0} bottom={0}>
           <Row content="split">
             <Link to="/">
               <Row content="left" gap={2}>
@@ -23,7 +23,7 @@ export default () => {
             </Link>
           </Row>
 
-          <Padding top={2} left={0} right={0}>
+          <Padding top={2} left={0} right={0} bottom={0}>
             <Row>
               <Box curved thickness={2} padding={2} color="#2f465cd7">
                 <Row>

@@ -7,7 +7,7 @@ export default () => {
   return (
     <>
       <Page alignment="column">
-        <Padding left={4.75} right={4.75}>
+        <Padding left={4.75} right={4.75} top={0} bottom={0}>
           <Row content="split">
             <Link to="/">
               <Row content="left" gap={2}>
