@@ -10,14 +10,17 @@
   },
   "dependencies": {
     "@kobalte/core": "^0.13.11",
+    "@solidjs-use/integrations": "^2.3.0",
     "@solidjs/router": "^0.15.3",
     "crypto-js": "^4.2.0",
+    "dayjs": "^1.11.18",
     "gsap": "^3.13.0",
     "nanostores": "^1.0.1",
     "ofetch": "^1.4.1",
     "sharp": "^0.34.4",
     "solid-icons": "^1.1.0",
-    "solid-js": "^1.9.9"
+    "solid-js": "^1.9.9",
+    "solidjs-use": "^2.3.0"
   },
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",
