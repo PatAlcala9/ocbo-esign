@@ -10,10 +10,10 @@ export default (props: Props) => {
   return (
     <>
       <Show when={props.alignment}>
-        <main class={props.alignment}>{props.children}</main>
+        <div class={props.alignment}>{props.children}</div>
       </Show>
       <Show when={!props.alignment}>
-        <main class="page">{props.children}</main>
+        <div class="page">{props.children}</div>
       </Show>
     </>
   )
