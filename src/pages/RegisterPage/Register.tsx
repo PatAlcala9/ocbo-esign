@@ -229,7 +229,7 @@ export default () => {
         </Padding>
       </Page>
 
-      <Modal trigger={saved()} background="#d5e3f2f3" color="#181818e4">
+      <Modal trigger={saved()} background="#ffffffff" color="#000000e4" opacity={0.4}>
         <Padding top={1} bottom={1} left={4} right={4}>
           <Column>
             <Row>
