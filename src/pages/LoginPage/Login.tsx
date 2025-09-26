@@ -12,7 +12,7 @@ export default () => {
   const assessors = JSON.parse(sessionStorage.getItem('assessors')!)
   const roles = ['Assessor', 'Approver']
 
-  const [role, setRole] = createSignal('')
+  const [role, setRole] = createSignal('Assessor')
   const [name, setName] = createSignal('')
   const [password, setPassword] = createSignal('')
   const [matched, setMatched] = createSignal(false)
