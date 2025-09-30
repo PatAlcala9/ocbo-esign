@@ -6,12 +6,15 @@ import { ofetch } from 'ofetch'
 import { SHA3, SHA1 } from 'crypto-js'
 import dayjs from 'dayjs'
 import { FileField } from '@kobalte/core/file-field'
+import { useNavigate } from '@solidjs/router'
 
 export default () => {
   const API = import.meta.env.VITE_BACKEND
   const APPROVERNAME = import.meta.env.VITE_HEAD
   const assessors = JSON.parse(sessionStorage.getItem('assessors')!)
   const roles = ['ASSESSOR', 'APPROVER']
+
+  const navigate = useNavigate()
 
   const [role, setRole] = createSignal('')
   const [name, setName] = createSignal('')
@@ -46,6 +49,7 @@ export default () => {
     try {
       register()
       setSaved(true)
+      updateRegistered()
     } catch {
       setSaved(false)
     }
@@ -97,6 +101,27 @@ export default () => {
     } catch {
       setAllow(2)
     }
+  }
+
+  const getAssessors = async (): Promise<string[]> => {
+    let assessorsNameList: string[] = []
+
+    try {
+      const assessors = await ofetch(API + 'get-list-assessors', { parseResponse: JSON.parse })
+      assessorsNameList = [...assessors.result]
+      return [...assessorsNameList]
+    } catch {
+      return []
+    }
+  }
+
+  const updateRegistered = async () => {
+    const registered = await getAssessors()
+    sessionStorage.setItem('assessors', JSON.stringify([...registered]))
+  }
+
+  const gotoIndex = () => {
+    navigate('/')
   }
 
   createEffect(async () => {
@@ -210,7 +235,7 @@ export default () => {
 
                   <Show when={allow() === 2}>
                     <h4>Upload Signature</h4>
-                    <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".jpg, .jpeg, .png, .webp, .avif">
+                    <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".png">
                       <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
                       <FileField.HiddenInput />
                       <FileField.ItemList class="filefield__itemList">
@@ -256,30 +281,38 @@ export default () => {
         </Padding>
       </Page>
 
-      <Modal trigger={saved()} background="#ffffffff" color="#000000e4" opacity={0.6}>
-        <Padding top={1} bottom={1} left={4} right={4}>
-          <Column>
-            <Row>
-              <h2>e-Sign Registration Completed</h2>
-            </Row>
-            <Row>
-              <h3>Your Digital Signature</h3>
-            </Row>
+      <div onClick={gotoIndex}>
+        <Modal trigger={saved()} background="#ffffffff" color="#000000e4" opacity={0.6}>
+          <Padding top={1} bottom={1} left={4} right={4}>
+            <Column>
+              <Row>
+                <Box curved thickness={3} color="black" padding={1}>
+                  <h2>e-Sign Registration Completed</h2>
+                </Box>
+              </Row>
+              <Row>
+                <h3>Representation of your digital signature</h3>
+              </Row>
 
-            <Row gap={1}>
-              <QR value={signature()} width={10} />
-              <section class="digital-sign-details">
-                <div>
-                  <img class="digital-sign-details__image" src={base64image()} alt="Image of signature" />
-                </div>
-                <span>Digitally signed by:</span>
-                <span>{name()}</span>
-                <span>Date: {getDate()}</span>
-              </section>
-            </Row>
-          </Column>
-        </Padding>
-      </Modal>
+              <Row gap={1}>
+                <QR value={signature()} width={10} />
+                <section class="digital-sign-details">
+                  <div>
+                    <img class="digital-sign-details__image" src={base64image()} alt="Image of signature" />
+                  </div>
+                  <span>Digitally signed by:</span>
+                  <span>{name()}</span>
+                  <span>Date: {getDate()}</span>
+                </section>
+              </Row>
+
+              <Row>
+                <span class="sub-message">Click anywhere to close</span>
+              </Row>
+            </Column>
+          </Padding>
+        </Modal>
+      </div>
     </>
   )
 }
