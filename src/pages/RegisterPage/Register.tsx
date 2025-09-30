@@ -161,7 +161,7 @@ export default () => {
 
           <Padding top={2} left={0} right={0} bottom={0}>
             <Row>
-              <Box curved thickness={2} padding={2} color="#2f465cd7" background="#04040642">
+              <Box curved thickness={2} padding={2} color="#2f465cd7" background="#04040654">
                 <Row>
                   <span class="box-title">Registration</span>
                 </Row>
@@ -202,19 +202,19 @@ export default () => {
 
                       <Show when={!file() && !password()}>
                         <Row>
-                          <span class="already-registered">Need password and signature</span>
+                          <span class="already-registered">Required password and signature</span>
                         </Row>
                       </Show>
 
                       <Show when={file() && !password()}>
                         <Row>
-                          <span class="already-registered">Need password</span>
+                          <span class="already-registered">Required password</span>
                         </Row>
                       </Show>
 
                       <Show when={!file() && password()}>
                         <Row>
-                          <span class="already-registered">Need signature</span>
+                          <span class="already-registered">Required signature</span>
                         </Row>
                       </Show>
                     </Padding>
@@ -261,7 +261,7 @@ export default () => {
 
                       <Show when={!file()}>
                         <Row>
-                          <span class="already-registered">Need signature</span>
+                          <span class="already-registered">Required signature</span>
                         </Row>
                       </Show>
                     </Padding>
