@@ -3,7 +3,7 @@ import type { JSXElement } from 'solid-js'
 
 interface Props {
   children: JSXElement
-  content?: 'top' | 'center' | 'right' | 'split' | 'spaced'
+  content?: 'top' | 'center' | 'bottom' | 'split' | 'spaced'
   gap?: number
 }
 
