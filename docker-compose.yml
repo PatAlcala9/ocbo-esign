@@ -1,6 +1,6 @@
 services:
-  template:
-    container_name: template
+  e-sign:
+    container_name: e-sign
     restart: unless-stopped
     build:
       context: .
