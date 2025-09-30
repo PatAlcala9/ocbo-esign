@@ -138,7 +138,7 @@ export default () => {
               </Row>
 
               <Row>
-                <span class="close-text">Click anywhere to close</span>
+                <span class="close-text">Click anywhere to proceed</span>
               </Row>
             </Column>
           </Padding>
