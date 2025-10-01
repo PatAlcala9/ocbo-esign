@@ -5,12 +5,13 @@ interface Props {
   children: JSXElement
   content?: 'top' | 'center' | 'bottom' | 'split' | 'spaced'
   gap?: number
+  padding?: string
 }
 
 export default (props: Props) => {
   return (
     <>
-      <section class={`column-${props.content || 'center'}`} style={`gap: ${props.gap}rem`}>
+      <section class={`column-${props.content || 'center'}`} style={`gap: ${props.gap}rem; padding: ${props.padding || 0}`}>
         {props.children}
       </section>
     </>
