@@ -1,7 +1,11 @@
 import './Index.sass'
-import { Button, Page, Padding, Display, Row, Logo } from '../../components'
+import { Button, Page, Padding, Display, Row, Logo, Footer, Image, Copyright } from '../../components'
 import { onMount } from 'solid-js'
 import { ofetch } from 'ofetch'
+import ocboAvif from '../../assets/images/optimized/ocbologo.avif'
+import ocboWebp from '../../assets/images/optimized/ocbologo.webp'
+import patAvif from '../../assets/images/optimized/pat-alcala.avif'
+import patWebp from '../../assets/images/optimized/pat-alcala.webp'
 
 const API = import.meta.env.VITE_BACKEND
 let assessorsNameList: string[]
@@ -59,6 +63,24 @@ export default () => {
             </Row>
           </Display>
         </Padding>
+
+        <Footer>
+          <Row content="split">
+            <Row gap={0.5}>
+              <Image avif={ocboAvif} webp={ocboWebp} size={30}></Image>
+              <Row gap={0.25}>
+                <Copyright year="2025" name="Office of the City Building Official" />
+                <span>Davao City, Philippines</span>
+              </Row>
+            </Row>
+
+            <Row gap={0.25}>
+              <span>Developed by:</span>
+              <Image avif={patAvif} webp={patWebp} size={90}></Image>
+              <span>Pat Alcala</span>
+            </Row>
+          </Row>
+        </Footer>
       </Page>
     </>
   )
