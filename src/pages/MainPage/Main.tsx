@@ -251,44 +251,44 @@ export default () => {
                               }}
                             >
                               <Padding top={0} left={2} right={2} bottom={0}>
-                                <Box curved thickness={1} padding="1rem">
-                                  <span class="modal__application-number">{item}</span>
-                                </Box>
-                                <section class="modal__row">
-                                  <span class="modal__row__label">Name of Applicant:</span>
-                                  <span class="modal__row__detail">{nameList()[index]}</span>
-                                </section>
+                                <span class="modal__application-number">{item}</span>
+                                <Padding top={1} left={0} right={0} bottom={0}>
+                                  <section class="modal__row">
+                                    <span class="modal__row__label">Name of Applicant:</span>
+                                    <span class="modal__row__detail">{nameList()[index]}</span>
+                                  </section>
 
-                                <section class="modal__row">
-                                  <span class="modal__row__label">Location:</span>
-                                  <span class="modal__row__detail">{location()}</span>
-                                </section>
+                                  <section class="modal__row">
+                                    <span class="modal__row__label">Location:</span>
+                                    <span class="modal__row__detail">{location()}</span>
+                                  </section>
 
-                                <section class="modal__row">
-                                  <span class="modal__row__label">Type:</span>
-                                  <span class="modal__row__detail">{type().toUpperCase()}</span>
-                                </section>
+                                  <section class="modal__row">
+                                    <span class="modal__row__label">Type:</span>
+                                    <span class="modal__row__detail">{type().toUpperCase()}</span>
+                                  </section>
 
-                                <section class="modal__row">
-                                  <span class="modal__row__label">Assessed By:</span>
-                                  <span class="modal__row__detail">{assessor()}</span>
-                                </section>
+                                  <section class="modal__row">
+                                    <span class="modal__row__label">Assessed By:</span>
+                                    <span class="modal__row__detail">{assessor()}</span>
+                                  </section>
 
-                                <section class="modal__row">
-                                  <span class="modal__row__label">Date Assessed:</span>
-                                  <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
-                                </section>
+                                  <section class="modal__row">
+                                    <span class="modal__row__label">Date Assessed:</span>
+                                    <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
+                                  </section>
 
-                                <section class="modal__row">
-                                  <span class="modal__row__label">Total Fee:</span>
-                                  <span class="modal__row__detail__price">
-                                    {PESO} {totalOp().toFixed(2)}
-                                  </span>
-                                </section>
+                                  <section class="modal__row">
+                                    <span class="modal__row__label">Total Fee:</span>
+                                    <span class="modal__row__detail__price">
+                                      {PESO} {totalOp().toFixed(2)}
+                                    </span>
+                                  </section>
+                                </Padding>
 
-                                <Row gap={12} padding="2rem 0 0 0">
-                                  <Button label="Cancel" edges="curved" design="bo-danger"></Button>
-                                  <Button label="Approve" edges="curved" design="bo-primary" onClick={approveHandler}></Button>
+                                <Row padding="2rem 0 0 0">
+                                  <Button wide label="Approve" edges="curved" design="bo-primary" onClick={approveHandler}></Button>
+                                  <span class="modal__cancel">To cancel click anywhere</span>
                                 </Row>
                               </Padding>
                             </ModalButton>
