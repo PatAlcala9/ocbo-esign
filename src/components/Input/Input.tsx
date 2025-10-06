@@ -6,12 +6,13 @@ interface Props {
   label?: string
   value: string
   onChange: Setter<string>
+  onKeyDown?: (event: KeyboardEvent) => void
 }
 
 export default (props: Props) => {
   return (
     <>
-      <TextField class="text-field" value={props.value} onChange={props.onChange}>
+      <TextField class="text-field" value={props.value} onChange={props.onChange} onKeyDown={props.onKeyDown}>
         <Show when={props.label}>
           <TextField.Label class="text-field__label">{props.label}</TextField.Label>
         </Show>
