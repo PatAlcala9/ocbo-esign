@@ -21,6 +21,10 @@ export const routes: RouteDefinition[] = [
     component: lazy(() => import('./pages/LoginPage/Login.tsx')),
   },
   {
+    path: '/assessor',
+    component: lazy(() => import('./pages/AssessorPage/Assessor.tsx')),
+  },
+  {
     path: '**',
     component: lazy(() => import('./errors/404')),
   },
