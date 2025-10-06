@@ -98,6 +98,7 @@ export default () => {
   const approveHandler = async (application: string) => {
     let signed: boolean = false
     let forprinting: boolean = false
+    let updateOrderofpayment: boolean = false
 
     setConnected(await checkConnection())
     if (connected() === false) {
@@ -109,8 +110,11 @@ export default () => {
     if (!signed) return
 
     forprinting = await setNewStatus('FOR ELECTRICAL ORDER OF PAYMENT PRINTING', '95', 'ELECOPPRINT')
+    if (!forprinting) return
 
-    if (forprinting) {
+    updateOrderofpayment = await updateOp()
+
+    if (updateOrderofpayment) {
       setApprovedApplication(application)
       setApproved(true)
     }
@@ -125,6 +129,18 @@ export default () => {
       await ofetch(API + 'post-newstatus-electrical', {
         method: 'POST',
         body: { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(ID) },
+      })
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  const updateOp = async () => {
+    try {
+      await ofetch(API + 'update-op-electrical', {
+        method: 'POST',
+        body: { data: parseInt(applicationId().toString()) },
       })
       return true
     } catch {
