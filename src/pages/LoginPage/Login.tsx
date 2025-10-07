@@ -40,8 +40,9 @@ export default () => {
     }
 
     if (dbpassword.result === hashPassword) {
-      _employeeId.set(employeeid)
+      _employeeId.set(employeeid.result)
       _employeeName.set(name())
+      saveEmployee()
       setLoggedin(2)
     } else {
       setLoggedin(1)
@@ -58,6 +59,20 @@ export default () => {
 
   const gotoMain = () => {
     navigate('/main')
+  }
+
+  const gotoAssessor = () => {
+    navigate('/assessor')
+  }
+
+  const navigateToRolePage = () => {
+    if (role() === 'Assessor') gotoAssessor()
+    else gotoMain()
+  }
+
+  const saveEmployee = () => {
+    sessionStorage.setItem('id', _employeeId.get().toString())
+    sessionStorage.setItem('name', _employeeName.get())
   }
 
   createEffect(() => {
@@ -146,7 +161,7 @@ export default () => {
         </Padding>
       </Page>
 
-      <div onClick={gotoMain}>
+      <div onClick={navigateToRolePage}>
         <Modal trigger={loggedin() === 2} background="#123220ff" color="#cdfbe1f0" opacity={0.8}>
           <Padding top={1} bottom={1} left={4} right={4}>
             <Column>
