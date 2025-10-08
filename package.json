@@ -18,6 +18,7 @@
     "gsap": "^3.13.0",
     "jimp": "^1.6.0",
     "jspdf": "^3.0.3",
+    "jspdf-barcode": "^1.0.2",
     "nanostores": "^1.0.1",
     "ofetch": "^1.4.1",
     "openssl-nodejs": "^1.0.5",
@@ -28,12 +29,12 @@
     "solidjs-use": "^2.3.0"
   },
   "devDependencies": {
-    "@nanostores/solid": "^1.1.1",
     "@types/crypto-js": "^4.2.2",
-    "@types/node": "^24.6.2",
+    "@types/node": "^24.7.0",
     "sass-embedded": "^1.93.2",
     "typescript": "~5.8.3",
     "vite": "^7.1.9",
+    "vite-plugin-compression2": "^2.2.1",
     "vite-plugin-solid": "^2.11.9"
   }
 }
