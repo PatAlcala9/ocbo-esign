@@ -102,7 +102,7 @@ export default () => {
 
           <Padding top={2} left={0} right={0} bottom={0}>
             <Row>
-              <Box curved thickness={2} padding="2.25rem" color="#2f465cd7" background="#04040660">
+              <Box curved thickness={2} padding="2.25rem" color="#253849be" background="#04040660">
                 {/* <section class="box"> */}
                 <Row>
                   <span class="box-title">Login</span>
