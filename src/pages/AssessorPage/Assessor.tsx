@@ -59,6 +59,7 @@ export default () => {
   }
 
   const checkDivision = async () => {
+    console.log('AAAA')
     const building = await checkAccess('BUILDING ORDER OF PAYMENT')
     setIsBuilding(building)
 
@@ -70,6 +71,7 @@ export default () => {
   }
 
   const getListForPrinting = async () => {
+    console.log('BBB')
     try {
       const response = await ofetch(API + 'get-listopprinting-electrical', { parseResponse: JSON.parse })
       setApplicationList(response.result)
@@ -89,18 +91,27 @@ export default () => {
     const nameStore = sessionStorage.getItem('name')
     setEmployeeId(parseInt(idStore!))
     setEmployeeName(nameStore!)
+
+    if (employeeId() === 0 || employeeId().toString() === 'NaN') {
+      removeEmployee()
+      navigate('/', { replace: true })
+      return false
+    }
+    return true
   }
 
   const logout = async () => {
     removeEmployee()
     navigate('/')
-    // console.log('yeah')
   }
 
   onMount(async () => {
-    checkLogged()
-    await checkDivision()
-    await getListForPrinting()
+    const logged = await checkLogged()
+
+    if (logged) {
+      await checkDivision()
+      await getListForPrinting()
+    }
   })
 
   return (
