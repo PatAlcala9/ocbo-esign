@@ -7,4 +7,8 @@ export const _name = atom('')
 export const _location = atom('')
 export const _type = atom('')
 export const _code = atom('')
+export const _assessor = atom('')
 
+export const _feeList = atom<string[]>([])
+export const _codeList = atom<string[]>([])
+export const _amountList = atom<string[]>([])
