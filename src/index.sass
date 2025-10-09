@@ -5,7 +5,7 @@
 .body
   color: vars.$textColor
   font-family: fonts.$Roboto
-  background-image: url('/src/assets/images/svg/background.svg')
+  background-image: url('/src/assets/images/optimized/background.avif'), url('/src/assets/images/optimized/background.webp')
   position: absolute
   top: 0
   left: 0
@@ -15,6 +15,10 @@
   z-index: -1
   opacity: 1
   background-attachment: fixed
+
+  // @media only screen and (max-width: views.$mobile)
+  //   background-image: url('/src/assets/images/svg/background-mobile.svg')
+  //   height: 100%
 
 .close-text
   padding: 3rem 0 0 0
