@@ -652,7 +652,7 @@ func connect() {
 			})
 
 		case "get-printdetails-electrical":
-			var result2, result3, result4, result5, result6, result7, result8, result9 string
+			var result2, result3, result4, result5, result6, result7, result8 string
 			array := []string{}
 			array2 := []string{}
 			array3 := []string{}
@@ -661,9 +661,8 @@ func connect() {
 			array6 := []string{}
 			array7 := []string{}
 			array8 := []string{}
-			array9 := []string{}
 
-			results, err := db.Query(`SELECT DISTINCT IFNULL(el.electricalNo, '') AS result, IFNULL(op.opDate, '') AS result2, IFNULL(el.locationofinstallation, '') AS result3, IFNULL(occ.occupancy, '') AS result4, IFNULL(u.occupancyoruse, '') AS result5, IFNULL(el.noofUnits, '') AS result6, IFNULL(e.employeename, '') AS result7, IF(cu.firstName IS NULL OR cu.firstName = '', cu.lastName, CONCAT(cu.firstName, ' ', IF(cu.middleInitial IS NULL OR cu.middleInitial = '', '', CONCAT(cu.middleInitial, '. ')), cu.lastName) ) AS result8, IFNULL(op.optn, '') AS result9 
+			results, err := db.Query(`SELECT DISTINCT IFNULL(el.electricalNo, '') AS result, IFNULL(op.opDate, '') AS result2, IFNULL(el.locationofinstallation, '') AS result3, IFNULL(occ.occupancy, '') AS result4, IFNULL(u.occupancyoruse, '') AS result5, IFNULL(el.noofUnits, '') AS result6, IFNULL(e.employeename, '') AS result7, IF(cu.firstName IS NULL OR cu.firstName = '', cu.lastName, CONCAT(cu.firstName, ' ', IF(cu.middleInitial IS NULL OR cu.middleInitial = '', '', CONCAT(cu.middleInitial, '. ')), cu.lastName) ) AS result8 
                           FROM electrical el, electrical_orderofpayment_new op, ref_occupancy occ, ref_elec_occupancy u, customer cu, employee e 
                           WHERE el.customerid = cu.customerid AND el.ref_elec_occupancyid = u.ref_elec_occupancyid AND u.ref_occupancyid = occ.ref_occupancyid AND op.assessedbyid = e.employeeid 
                           AND el.electricalid = op.electricalid AND op.is_approve = 0 AND op.for_approval = 1 AND op.is_release = 0 AND is_paid = 0 AND popstransmitted = 0 AND el.electricalid = ?`, data)
@@ -673,7 +672,7 @@ func connect() {
 				return
 			}
 			for results.Next() {
-				err = results.Scan(&result, &result2, &result3, &result4, &result5, &result6, &result7, &result8, &result9)
+				err = results.Scan(&result, &result2, &result3, &result4, &result5, &result6, &result7, &result8)
 				if err != nil {
 					c.AbortWithError(http.StatusBadRequest, err)
 					c.String(http.StatusBadRequest, err.Error())
@@ -687,8 +686,6 @@ func connect() {
 				array6 = append(array6, result6)
 				array7 = append(array7, result7)
 				array8 = append(array8, result8)
-				array9 = append(array9, result9)
-
 			}
 			c.JSON(http.StatusOK, gin.H{
 				"result":  array,
@@ -699,7 +696,6 @@ func connect() {
 				"result6": array6,
 				"result7": array7,
 				"result8": array8,
-				"result9": array9,
 			})
 
 		}
