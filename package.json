@@ -29,6 +29,7 @@
     "solidjs-use": "^2.3.0"
   },
   "devDependencies": {
+    "@nanostores/solid": "^1.1.1",
     "@types/crypto-js": "^4.2.2",
     "@types/node": "^24.7.0",
     "sass-embedded": "^1.93.2",
