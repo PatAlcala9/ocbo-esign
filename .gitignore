@@ -36,4 +36,7 @@ dist-ssr
 /blob-report/
 /playwright/.cache/
 
+# backend
+/backend/bin
+
 
