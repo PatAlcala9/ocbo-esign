@@ -44,7 +44,7 @@ export default () => {
       setName(APPROVERNAME)
     }
     const hash = SHA3(id().toString())
-    setSignature(`Scan this using OCBO e-Sign Validator - scanid=${hash.toString()}`)
+    setSignature(`Use OCBO e-Sign Validator - scanid=${hash.toString()}`)
 
     try {
       register()
