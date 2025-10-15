@@ -69,12 +69,12 @@ export default async () => {
     }
   }
 
-  const assessorFirstHash = SHA3(ASSESSOR)
+  const assessorFirstHash = SHA3(ASSESSORID.toString())
   const assessorSecondHash = MD5(assessorFirstHash.toString().substring(9))
   const assessorQrText = `Use OCBO e-Sign Validator - scanid=${assessorSecondHash.toString().substring(24)}`
   const assessorQr = await generateQR(assessorQrText)
 
-  const approverHash = SHA3(APPROVER)
+  const approverHash = SHA3(APPROVERID.toString())
   const approverSecondHash = MD5(approverHash.toString().substring(9))
   const approverQrText = `Use OCBO e-Sign Validator - scanid=${approverSecondHash.toString().substring(24)}`
   const approverQr = await generateQR(approverQrText)
