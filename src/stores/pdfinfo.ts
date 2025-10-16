@@ -14,4 +14,7 @@ export const _feeList = atom<string[]>([])
 export const _codeList = atom<string[]>([])
 export const _amountList = atom<string[]>([])
 
-export const _signature = atom('')
+export const _signatureAssessor = atom('')
+export const _signatureApprover = atom('')
+
+export const _approvedDate = atom('')
