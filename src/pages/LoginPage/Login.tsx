@@ -122,6 +122,7 @@ export default () => {
                 </Show>
                 <h4>Password</h4>
                 <Input
+                  isPassword
                   value={password()}
                   onChange={setPassword}
                   onKeyDown={(event: KeyboardEvent) => {

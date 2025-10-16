@@ -174,7 +174,7 @@ export default () => {
 
                   <Show when={allow() === 2}>
                     <h4>Password</h4>
-                    <Input value={password()} onChange={setPassword}></Input>
+                    <Input isPassword value={password()} onChange={setPassword}></Input>
                     <h4>Upload Signature</h4>
                     <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".jpg, .jpeg, .png, .webp, .avif">
                       <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
@@ -242,7 +242,7 @@ export default () => {
                   <span class="approver-name">{APPROVERNAME}</span>
 
                   <h4>Password</h4>
-                  <Input value={password()} onChange={setPassword}></Input>
+                  <Input isPassword value={password()} onChange={setPassword}></Input>
 
                   <Show when={allow() === 2}>
                     <h4>Upload Signature</h4>
