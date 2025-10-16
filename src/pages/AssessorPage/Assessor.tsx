@@ -153,6 +153,9 @@ export default () => {
     getPrintDetails(op.result11[0])
     getPrintDetailsFees(op.result11[0])
     getSignatureImage(employeeId())
+
+    const approversignId = await geteSignId(276)
+    getApprovedDate(approversignId, applicationNo)
   }
 
   const calculateTotal = (list: number[]) => {
@@ -260,9 +263,9 @@ export default () => {
     }
   }
 
-  const geteSignId = async () => {
+  const geteSignId = async (id: number) => {
     try {
-      const response = await ofetch(API + 'get-esignid/' + employeeId(), { parseResponse: JSON.parse })
+      const response = await ofetch(API + 'get-esignid/' + id, { parseResponse: JSON.parse })
       const result = response.result
       return result
     } catch {
@@ -271,7 +274,7 @@ export default () => {
   }
 
   const postTransaction = async (application: string) => {
-    const id = await geteSignId()
+    const id = await geteSignId(employeeId())
     const today = new Date()
     const formatedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
 
@@ -279,8 +282,6 @@ export default () => {
       method: 'POST',
       body: { data: parseInt(id), data2: application, data3: formatedDate },
     })
-
-    getApprovedDate(id, application)
   }
 
   const getApprovedDate = async (id: number, application: string) => {
