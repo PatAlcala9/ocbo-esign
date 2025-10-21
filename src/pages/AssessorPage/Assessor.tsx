@@ -9,7 +9,7 @@ import { checkConnection, createPdf } from '../../utils/functions'
 import { FaSolidThumbsUp } from 'solid-icons/fa'
 import { _employeeName, _employeeId } from '../../stores/employee'
 import { useNavigate } from '@solidjs/router'
-import { _applicationNo, _date, _optn, _name, _location, _type, _assessor, _feeList, _codeList, _amountList, _signatureAssessor, _signatureApprover, _assessorid, _approvedDate } from '../../stores/pdfinfo'
+import { _applicationNo, _date, _optn, _name, _location, _type, _assessor, _feeList, _codeList, _amountList, _signatureAssessor, _signatureApprover, _assessorid, _approvedDate, _assessedDate } from '../../stores/pdfinfo'
 
 const API = import.meta.env.VITE_BACKEND
 const PESO = import.meta.env.VITE_PESO
@@ -156,6 +156,14 @@ export default () => {
 
     const approversignId = await geteSignId(276)
     getApprovedDate(approversignId, applicationNo)
+    const assessorId = await getEmployeeId(op.result7[0])
+    const assessorsignId = await geteSignId(assessorId)
+    getAssessedDate(op.result11[0])
+
+    console.log('name', op.result7[0])
+    console.log('id', assessorId)
+    console.log('esignid', assessorsignId)
+    console.log('aaaa', op.result11[0])
   }
 
   const calculateTotal = (list: number[]) => {
@@ -291,6 +299,27 @@ export default () => {
       _approvedDate.set(result)
     } catch (error) {
       _approvedDate.set('')
+    }
+  }
+
+  const getAssessedDate = async (electricalid: number) => {
+    try {
+      const response = await ofetch(API + 'get-signeddateassessed-electrical/' + electricalid, { parseResponse: JSON.parse })
+      const result = response.result
+      console.log('date', result)
+      _assessedDate.set(result)
+    } catch (error) {
+      _assessedDate.set('')
+    }
+  }
+
+  const getEmployeeId = async (name: string) => {
+    try {
+      const response = await ofetch(API + 'get-employeeid/' + name, { parseResponse: JSON.parse })
+      const result = response.result
+      return parseInt(result)
+    } catch (error) {
+      return 0
     }
   }
 

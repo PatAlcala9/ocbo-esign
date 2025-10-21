@@ -18,3 +18,4 @@ export const _signatureAssessor = atom('')
 export const _signatureApprover = atom('')
 
 export const _approvedDate = atom('')
+export const _assessedDate = atom('')
