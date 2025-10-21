@@ -1,0 +1,9 @@
+services:
+  e-sign-server:
+    container_name: e-sign-server
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 4320:4320
