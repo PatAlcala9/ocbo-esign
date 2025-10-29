@@ -1,5 +1,5 @@
 import './Assessor.sass'
-import { Logo, Page, Row, Padding, ModalButton, Button, Clickable, Link, Modal, Column, Box } from '../../components'
+import { Logo, Page, Row, Padding, ModalButton, Button, Clickable, Link, Modal, Column, Box, Input } from '../../components'
 import { FiLogOut } from 'solid-icons/fi'
 import { Tabs } from '@kobalte/core/tabs'
 import { ofetch } from 'ofetch'
@@ -10,6 +10,7 @@ import { FaSolidThumbsUp } from 'solid-icons/fa'
 import { _employeeName, _employeeId } from '../../stores/employee'
 import { useNavigate } from '@solidjs/router'
 import { _applicationNo, _date, _optn, _name, _location, _type, _assessor, _feeList, _codeList, _amountList, _signatureAssessor, _signatureApprover, _assessorid, _approvedDate, _assessedDate } from '../../stores/pdfinfo'
+import { VsRefresh } from 'solid-icons/vs'
 
 const API = import.meta.env.VITE_BACKEND
 const PESO = import.meta.env.VITE_PESO
@@ -23,15 +24,6 @@ export default () => {
   const [location, setLocation] = createSignal('')
   const [type, setType] = createSignal('')
   const [applicationId, setApplicationId] = createSignal(0)
-  // const [assessorId, setAssessorId] = createSignal(0)
-
-  // const [gflgu, setGflgu] = createSignal<number[]>([])
-  // const [gfdpwh, setGfdpwh] = createSignal<number[]>([])
-  // const [tfbo, setTfbo] = createSignal<number[]>([])
-
-  // const [descriptionList, setDescriptionList] = createSignal<string[]>([])
-  // const [amountList, setAmountList] = createSignal<string[]>([])
-  // const [dateOpList, setDateOpList] = createSignal<string[]>([])
 
   const [applicationList, setApplicationList] = createSignal<string[]>([])
   const [nameList, setNameList] = createSignal<string[]>([])
@@ -48,9 +40,9 @@ export default () => {
   const [employeeId, setEmployeeId] = createSignal(0)
   const [employeeName, setEmployeeName] = createSignal('')
 
-  // const [docApplicationNo, setDocApplicationNo] = createSignal('')
-  // const [docDate, setDocDate] = createSignal('')
-  // const [docLocation, setDocLocation] = createSignal('')
+  const [filter, setFilter] = createSignal('')
+  const [fullIDList, setFullIDList] = createSignal<string[]>([])
+  const [fullNameList, setFullNameList] = createSignal<string[]>([])
 
   const checkAccess = async (access: string) => {
     try {
@@ -60,6 +52,19 @@ export default () => {
       else return false
     } catch {
       return false
+    }
+  }
+
+  const handleFilterChange = (value: string) => {
+    // setFilter(value)
+    if (value.trim() === '') {
+      setApplicationList(fullIDList())
+      setNameList(fullNameList())
+    } else {
+      const filteredApplications = fullIDList().filter((app) => app.toLowerCase().includes(value.toLowerCase()))
+      const filteredNames = fullNameList().slice(0, filteredApplications.length)
+      setApplicationList(filteredApplications)
+      setNameList(filteredNames)
     }
   }
 
@@ -159,11 +164,6 @@ export default () => {
     const assessorId = await getEmployeeId(op.result7[0])
     const assessorsignId = await geteSignId(assessorId)
     getAssessedDate(op.result11[0])
-
-    console.log('name', op.result7[0])
-    console.log('id', assessorId)
-    console.log('esignid', assessorsignId)
-    console.log('aaaa', op.result11[0])
   }
 
   const calculateTotal = (list: number[]) => {
@@ -171,11 +171,22 @@ export default () => {
     return total
   }
 
-  const getListForPrinting = async () => {
+  const getListForPrinting = async (query?: string) => {
     try {
       const response = await ofetch(API + 'get-listopprinting-electrical', { parseResponse: JSON.parse })
-      setApplicationList(response.result)
-      setNameList(response.result2)
+      const filteredApplications = response.result.filter((item: any) =>
+          item
+            .toString()
+            .toLowerCase()
+            .includes((query ?? '').toLowerCase())
+        )
+         const filteredNames = response.result2.filter((item: any) =>
+      item.toString().toLowerCase().includes((query ?? '').toLowerCase())
+    )
+      // setApplicationList(response.result)
+      // setNameList(response.result2)
+      setApplicationList(filteredApplications)
+      setNameList(filteredNames)
     } catch (error) {
       console.error(error)
     }
@@ -211,10 +222,10 @@ export default () => {
       return
     }
 
-    signed = await setNewStatus('ELECTRICAL ORDER OF PAYMENT PRINTED', '171', 'ELECOPPRINTED')
+    signed = await setNewStatus('ELECTRICAL ORDER OF PAYMENT PRINTED', '171', 'ELECOPPRINTED', 1)
     if (!signed) return
 
-    forprinting = await setNewStatus('FOR ELECTRICAL OFFICIAL RECEIPT VALIDATION', '98', 'ELECORVALIDATE')
+    forprinting = await setNewStatus('FOR ELECTRICAL OFFICIAL RECEIPT VALIDATION', '98', 'ELECORVALIDATE', 0)
     if (!forprinting) return
 
     updateOrderofpayment = await updateOp()
@@ -240,7 +251,7 @@ export default () => {
     }
   }
 
-  const setNewStatus = async (status: string, tag: string, tagword: string) => {
+  const setNewStatus = async (status: string, tag: string, tagword: string, approved: number) => {
     const today = new Date()
     const formattedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
     const statusid = parseInt(applicationId().toString())
@@ -248,7 +259,7 @@ export default () => {
     try {
       await ofetch(API + 'post-newstatus-electrical', {
         method: 'POST',
-        body: { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(employeeId().toString()) },
+        body: { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(employeeId().toString()) },
       })
       return true
     } catch {
@@ -321,6 +332,10 @@ export default () => {
     } catch (error) {
       return 0
     }
+  }
+
+  const refresh = async () => {
+    await getListForPrinting()
   }
 
   const logout = async () => {
@@ -433,6 +448,13 @@ export default () => {
                     <h2>List of Ready to Print in Electrical Order of Payments</h2>
                   </Clickable>
                 </Row>
+
+                <Padding top={0} bottom={0} right={10} left={10}>
+                  <Row content="split">
+                    <Input label="aa" value={filter()} onChange={getListForPrinting} />
+                    <Button label="Refresh Data" edges="curved" design="bo-primary" icon={VsRefresh} onClick={refresh}></Button>
+                  </Row>
+                </Padding>
 
                 <Row>
                   <table class="table">
