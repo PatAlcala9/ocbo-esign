@@ -41,8 +41,6 @@ export default () => {
   const [employeeName, setEmployeeName] = createSignal('')
 
   const [filter, setFilter] = createSignal('')
-  const [fullIDList, setFullIDList] = createSignal<string[]>([])
-  const [fullNameList, setFullNameList] = createSignal<string[]>([])
 
   const checkAccess = async (access: string) => {
     try {
