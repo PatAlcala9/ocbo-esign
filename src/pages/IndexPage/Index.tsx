@@ -42,7 +42,12 @@ export default () => {
     sessionStorage.setItem('registered', JSON.stringify([...registeredNameList]))
   }
 
+  const clearCache = async () => {
+    caches.keys()
+  }
+
   onMount(async () => {
+    await clearCache()
     await getAssessors()
     await getRegistered()
   })
