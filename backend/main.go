@@ -18,12 +18,12 @@ import (
 )
 
 // DEV
-// var connection string = "root:superuser@tcp(localhost:3306)/iips"
-// var connectionPops string = "root:superuser@tcp(localhost:3306)/pops"
+var connection string = "root:superuser@tcp(localhost:3306)/iips"
+var connectionPops string = "root:superuser@tcp(localhost:3306)/pops"
 
 // SERVER
-var connection string = "iips:iipsuser@tcp(192.168.7.100:3306)/iips"
-var connectionPops string = "pops:Pops2023!@tcp(192.168.76.10:3306)/pops"
+// var connection string = "iips:iipsuser@tcp(192.168.7.100:3306)/iips"
+// var connectionPops string = "pops:Pops2023!@tcp(192.168.76.10:3306)/pops"
 
 func main() {
 	connect()
@@ -44,22 +44,22 @@ func connect() {
 	router.Use(cors.Default())
 
 	//DEV
-	// router.Use(cors.New(cors.Config{
-	// 	AllowOrigins:     []string{"http://localhost:5173"},
-	// 	AllowMethods:     []string{"GET", "POST"},
-	// 	AllowHeaders:     []string{"Origin", "OCBO-ShieldConnection"},
-	// 	ExposeHeaders:    []string{"Content-Length"},
-	// 	AllowCredentials: true,
-	// }))
-
-	//SERVER
 	router.Use(cors.New(cors.Config{
-		AllowAllOrigins:  true,
+		AllowOrigins:     []string{"http://localhost:5173"},
 		AllowMethods:     []string{"GET", "POST"},
-		AllowHeaders:     []string{"Origin"},
+		AllowHeaders:     []string{"Origin", "OCBO-ShieldConnection"},
 		ExposeHeaders:    []string{"Content-Length"},
 		AllowCredentials: true,
 	}))
+
+	//SERVER
+	// router.Use(cors.New(cors.Config{
+	// 	AllowAllOrigins:  true,
+	// 	AllowMethods:     []string{"GET", "POST"},
+	// 	AllowHeaders:     []string{"Origin"},
+	// 	ExposeHeaders:    []string{"Content-Length"},
+	// 	AllowCredentials: true,
+	// }))
 
 	router.StaticFile("/", "static/index.html")
 
