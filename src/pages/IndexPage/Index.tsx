@@ -25,17 +25,17 @@ export default () => {
   }
 
   const getRegistered = async () => {
-    let nameList: string[] = []
+    // let nameList: string[] = []
 
     try {
       const registered = await ofetch(API + 'get-list-registered', { parseResponse: JSON.parse })
 
-      for (let i = 0; i < registered.result.length; i++) {
-        const name = await ofetch(API + 'get-employeename/' + registered.result[i], { parseResponse: JSON.parse })
-        nameList.push(name.result)
-      }
+      // for (let i = 0; i < registered.result.length; i++) {
+      //   const name = await ofetch(API + 'get-employeename/' + registered.result[i], { parseResponse: JSON.parse })
+      //   nameList.push(name.result)
+      // }
 
-      registeredNameList = [...nameList]
+      registeredNameList = [...registered.result]
     } catch (error) {
       console.error(error)
     }
