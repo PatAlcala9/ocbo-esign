@@ -61,7 +61,8 @@ func connect() {
 
 	//SERVER
 	// router.Use(cors.New(cors.Config{
-	// 	AllowAllOrigins:  true,
+	// 	//AllowAllOrigins:  true,
+	//  AllowOrigins:     []string{"https://ocboapps.davaocity.gov.ph"},
 	// 	AllowMethods:     []string{"GET", "POST"},
 	// 	AllowHeaders:     []string{"Origin"},
 	// 	ExposeHeaders:    []string{"Content-Length"},
@@ -84,7 +85,7 @@ func connect() {
 		c.Writer.Header().Set("X-Frame-Options", "DENY")
 		c.Writer.Header().Set("X-Download-Options", "noopen")
 		c.Writer.Header().Set("Referrer-Policy", "no-referrer")
-		c.Writer.Header().Set("Server", "OCBO Server")
+		c.Writer.Header().Set("X-Server", "OCBO Server")
 
 		switch method {
 		case "test":
@@ -243,7 +244,7 @@ func connect() {
 			headId := os.Getenv("HEADID")
 			array := []string{}
 
-			results, err := db.Query("SELECT IFNULL(employeeid, 0) AS result FROM esign WHERE employeeid <> ?", headId)
+			results, err := db.Query("SELECT IFNULL(emp.employeename, '') AS result FROM esign e LEFT JOIN employee emp ON e.employeeid = emp.employeeid WHERE e.employeeid <> ?", headId)
 			if err != nil {
 				c.AbortWithError(http.StatusBadRequest, err)
 				c.String(http.StatusBadRequest, err.Error())
