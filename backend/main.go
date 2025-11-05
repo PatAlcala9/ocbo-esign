@@ -71,7 +71,7 @@ func connect() {
 
 	router.StaticFile("/", "static/index.html")
 	router.StaticFile("/esign.webp", "static/esign.webp")
-	router.StaticFile("/favicon.png", "static/favicon.png")
+	router.StaticFile("/favicon.ico", "static/favicon.ico")
 
 	// shield := "inquiry"
 
