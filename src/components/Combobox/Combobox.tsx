@@ -8,6 +8,7 @@ interface Props {
   placeholder: string
   value: string
   onChange: (value: string | null) => void
+  width?: string
 }
 
 export default (props: Props) => {
@@ -28,7 +29,7 @@ export default (props: Props) => {
           </Combobox.Item>
         )}
       >
-        <Combobox.Control class="combobox__control" aria-label="Assessors">
+        <Combobox.Control class="combobox__control" aria-label="Assessors" style={`width: ${props.width || '500px'}`}>
           <Combobox.Input class="combobox__input" />
           <Combobox.Trigger class="combobox__trigger">
             <Combobox.Icon class="combobox__icon">
