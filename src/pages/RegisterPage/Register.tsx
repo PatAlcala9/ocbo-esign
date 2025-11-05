@@ -1,5 +1,5 @@
 import './Register.sass'
-import { Logo, Link, Page, Row, Padding, Combobox, Box, Button, Modal, Column, QR, Input } from '../../components'
+import { Logo, Link, Page, Row, Padding, Combobox, Box, Button, Modal, Column, QR, Input, Display } from '../../components'
 import { IoChevronBack } from 'solid-icons/io'
 import { Show, createSignal, createEffect } from 'solid-js'
 import { ofetch } from 'ofetch'
@@ -7,6 +7,7 @@ import { SHA3, SHA1 } from 'crypto-js'
 import dayjs from 'dayjs'
 import { FileField } from '@kobalte/core/file-field'
 import { useNavigate } from '@solidjs/router'
+import { checkConnection, getApi } from '../../utils/functions'
 
 export default () => {
   const API = import.meta.env.VITE_BACKEND
@@ -19,31 +20,30 @@ export default () => {
   const [role, setRole] = createSignal('')
   const [name, setName] = createSignal('')
   const [password, setPassword] = createSignal('')
-  const [hashPassword, setHashPassword] = createSignal('')
-  const [id, setId] = createSignal<number>(0)
   const [signature, setSignature] = createSignal('')
   const [saved, setSaved] = createSignal(false)
   const [file, setFile] = createSignal<File[]>()
   const [base64image, setBase64image] = createSignal('')
   const [allow, setAllow] = createSignal(0)
+  const [connected, setConnected] = createSignal(true)
+  const [errorMessage, setErrorMessage] = createSignal('')
+
+  let globalId = 0
+  let globalHashPassword = ''
 
   const getEmployeeId = async (val: string) => {
-    try {
-      setName(val)
-      const id = await ofetch(API + 'get-employeeid/' + val, { parseResponse: JSON.parse })
-      setId(parseInt(id.result))
-      await checkRegistered()
-    } catch {
-      setId(0)
-    }
+    setName(val)
+    const id = await getApi('get-employeeid', val)
+    globalId = parseInt(id)
+    await checkRegistered(val)
   }
 
   const generateSignature = () => {
     if (role() === 'APPROVER') {
-      setId(276)
+      globalId = 276
       setName(APPROVERNAME)
     }
-    const hash = SHA3(id().toString())
+    const hash = SHA3(globalId.toString())
     setSignature(`Use OCBO e-Sign Validator - scanid=${hash.toString()}`)
 
     try {
@@ -56,6 +56,12 @@ export default () => {
   }
 
   const register = async () => {
+    setConnected(await checkConnection())
+    if (connected() === false) {
+      setErrorMessage('No Connection on Server')
+      return
+    }
+
     await securePassword()
     const blob = new Blob(file())
     const base64 = await convertBase64(blob)
@@ -63,7 +69,7 @@ export default () => {
 
     await ofetch(API + 'post-registration', {
       method: 'POST',
-      body: { data: id(), data2: hashPassword(), data3: signature(), data4: base64 },
+      body: { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 },
     })
   }
 
@@ -77,7 +83,7 @@ export default () => {
     const firstHashing = SHA1(password())
     const secondHashing = SHA3(firstHashing)
     const thirdHashing = SHA1(secondHashing)
-    setHashPassword(thirdHashing.toString())
+    globalHashPassword = thirdHashing.toString()
   }
 
   const convertBase64 = (blob: Blob) => {
@@ -88,12 +94,10 @@ export default () => {
     })
   }
 
-  const checkRegistered = async () => {
-    const employeeid = id()
-
+  const checkRegistered = async (name: string) => {
     try {
-      const registered = await ofetch(API + 'check-registered/' + employeeid, { parseResponse: JSON.parse })
-      if (registered.result > 0) {
+      const registered = await getApi('check-registered', name)
+      if (registered > 0) {
         setAllow(1)
       } else {
         setAllow(2)
@@ -106,13 +110,9 @@ export default () => {
   const getAssessors = async (): Promise<string[]> => {
     let assessorsNameList: string[] = []
 
-    try {
-      const assessors = await ofetch(API + 'get-list-assessors', { parseResponse: JSON.parse })
-      assessorsNameList = [...assessors.result]
-      return [...assessorsNameList]
-    } catch {
-      return []
-    }
+    const assessors = await getApi('get-list-assessors')
+    assessorsNameList = [...assessors]
+    return [...assessorsNameList]
   }
 
   const updateRegistered = async () => {
@@ -127,8 +127,8 @@ export default () => {
   createEffect(async () => {
     if (role() === 'APPROVER') {
       try {
-        const registered = await ofetch(API + 'check-registered/' + 276, { parseResponse: JSON.parse })
-        if (registered.result > 0) {
+        const registered = await getApi('check-registered', APPROVERNAME)
+        if (registered > 0) {
           setAllow(1)
         } else {
           setAllow(2)
@@ -142,166 +142,168 @@ export default () => {
   return (
     <>
       <Page alignment="column">
-        <Padding left={4.75} right={4.75} top={0} bottom={0}>
-          <Row content="split">
-            <Link to="/">
-              <Row content="left" gap={2}>
-                <Logo size={200} />
-                <h1>OCBO e-Sign</h1>
-              </Row>
-            </Link>
-
-            <Link to="/">
-              <Row content="right">
-                <IoChevronBack size={45} />
-                <span class="back-button-text">Back</span>
-              </Row>
-            </Link>
-          </Row>
-
-          <Padding top={2} left={0} right={0} bottom={0}>
-            <Row>
-              <Box curved thickness={2} padding="2.25rem" color="#253849be" background="#04040660">
-                <Row>
-                  <span class="box-title">Registration</span>
+        <Display desktop tablet>
+          <Padding left={4.75} right={4.75} top={0} bottom={0}>
+            <Row content="split">
+              <Link to="/">
+                <Row content="left" gap={2}>
+                  <Logo size={200} />
+                  <h1>OCBO e-Sign</h1>
                 </Row>
-                <h4>Role</h4>
-                <Combobox options={roles} placeholder="Select your role" value={role()} onChange={setRole} />
+              </Link>
 
-                <Show when={role() === 'ASSESSOR'}>
-                  <h4>List of Assessors</h4>
-                  <Combobox options={assessors} placeholder="Select your name" value={name()} onChange={(val) => getEmployeeId(val!)} />
+              <Link to="/">
+                <Row content="right">
+                  <IoChevronBack size={45} />
+                  <span class="back-button-text">Back</span>
+                </Row>
+              </Link>
+            </Row>
 
-                  <Show when={allow() === 2}>
+            <Padding top={2} left={0} right={0} bottom={0}>
+              <Row>
+                <Box curved thickness={2} padding="2.25rem" color="#253849be" background="#04040660">
+                  <Row>
+                    <span class="box-title">Registration</span>
+                  </Row>
+                  <h4>Role</h4>
+                  <Combobox options={roles} placeholder="Select your role" value={role()} onChange={setRole} />
+
+                  <Show when={role() === 'ASSESSOR'}>
+                    <h4>List of Assessors</h4>
+                    <Combobox options={assessors} placeholder="Select your name" value={name()} onChange={(val) => getEmployeeId(val!)} />
+
+                    <Show when={allow() === 2}>
+                      <h4>Password</h4>
+                      <Input isPassword value={password()} onChange={setPassword}></Input>
+                      <h4>Upload Signature</h4>
+                      <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".jpg, .jpeg, .png, .webp, .avif">
+                        <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
+                        <FileField.HiddenInput />
+                        <FileField.ItemList class="filefield__itemList">
+                          {() => (
+                            <FileField.Item class="filefield__item">
+                              <FileField.ItemPreviewImage class="filefield__itemPreviewImage" />
+                              <FileField.ItemName class="filefield__itemName" />
+                              <FileField.ItemSize class="filefield__itemSize" />
+                              <FileField.ItemDeleteTrigger class="filefield__itemDeleteTrigger" onClick={() => setFile()}>
+                                Delete
+                              </FileField.ItemDeleteTrigger>
+                            </FileField.Item>
+                          )}
+                        </FileField.ItemList>
+                      </FileField>
+
+                      <Padding top={2} bottom={0} left={0} right={0}>
+                        <Show when={file() && password()}>
+                          <Show when={file() && password() && password().length >= 4}>
+                            <Row>
+                              <Button edges="curved" design="bo-primary" label="Register" onClick={generateSignature} wide />
+                            </Row>
+                          </Show>
+
+                          <Show when={file() && password() && password().length < 4}>
+                            <Row>
+                              <span class="already-registered">Password too short</span>
+                            </Row>
+                          </Show>
+                        </Show>
+
+                        <Show when={!file() && !password()}>
+                          <Row>
+                            <span class="already-registered">Required password and signature</span>
+                          </Row>
+                        </Show>
+
+                        <Show when={file() && !password()}>
+                          <Row>
+                            <span class="already-registered">Required password</span>
+                          </Row>
+                        </Show>
+
+                        <Show when={!file() && password()}>
+                          <Row>
+                            <span class="already-registered">Required signature</span>
+                          </Row>
+                        </Show>
+                      </Padding>
+                    </Show>
+
+                    <Show when={allow() === 1}>
+                      <Padding top={2} bottom={0} left={0} right={0}>
+                        <Row>
+                          <span class="already-registered">Already Registered</span>
+                        </Row>
+                      </Padding>
+                    </Show>
+                  </Show>
+
+                  <Show when={role() === 'APPROVER'}>
+                    <h4>Name of Approver</h4>
+                    <span class="approver-name">{APPROVERNAME}</span>
+
                     <h4>Password</h4>
                     <Input isPassword value={password()} onChange={setPassword}></Input>
-                    <h4>Upload Signature</h4>
-                    <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".jpg, .jpeg, .png, .webp, .avif">
-                      <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
-                      <FileField.HiddenInput />
-                      <FileField.ItemList class="filefield__itemList">
-                        {() => (
-                          <FileField.Item class="filefield__item">
-                            <FileField.ItemPreviewImage class="filefield__itemPreviewImage" />
-                            <FileField.ItemName class="filefield__itemName" />
-                            <FileField.ItemSize class="filefield__itemSize" />
-                            <FileField.ItemDeleteTrigger class="filefield__itemDeleteTrigger" onClick={() => setFile()}>
-                              Delete
-                            </FileField.ItemDeleteTrigger>
-                          </FileField.Item>
-                        )}
-                      </FileField.ItemList>
-                    </FileField>
 
-                    <Padding top={2} bottom={0} left={0} right={0}>
-                      <Show when={file() && password()}>
-                        <Show when={file() && password() && password().length >= 4}>
+                    <Show when={allow() === 2}>
+                      <h4>Upload Signature</h4>
+                      <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".png">
+                        <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
+                        <FileField.HiddenInput />
+                        <FileField.ItemList class="filefield__itemList">
+                          {() => (
+                            <FileField.Item class="filefield__item">
+                              <FileField.ItemPreviewImage class="filefield__itemPreviewImage" />
+                              <FileField.ItemName class="filefield__itemName" />
+                              <FileField.ItemSize class="filefield__itemSize" />
+                              <FileField.ItemDeleteTrigger class="filefield__itemDeleteTrigger" onClick={() => setFile()}>
+                                Delete
+                              </FileField.ItemDeleteTrigger>
+                            </FileField.Item>
+                          )}
+                        </FileField.ItemList>
+                      </FileField>
+
+                      <Padding top={2} bottom={0} left={0} right={0}>
+                        <Show when={file() && password()}>
                           <Row>
                             <Button edges="curved" design="bo-primary" label="Register" onClick={generateSignature} wide />
                           </Row>
                         </Show>
 
-                        <Show when={file() && password() && password().length < 4}>
+                        <Show when={file() && !password()}>
                           <Row>
-                            <span class="already-registered">Password too short</span>
+                            <span class="already-registered">Required password</span>
                           </Row>
                         </Show>
-                      </Show>
 
-                      <Show when={!file() && !password()}>
-                        <Row>
-                          <span class="already-registered">Required password and signature</span>
-                        </Row>
-                      </Show>
+                        <Show when={!file() && password()}>
+                          <Row>
+                            <span class="already-registered">Required signature</span>
+                          </Row>
+                        </Show>
 
-                      <Show when={file() && !password()}>
-                        <Row>
-                          <span class="already-registered">Required password</span>
-                        </Row>
-                      </Show>
+                        <Show when={!file() && !password()}>
+                          <Row>
+                            <span class="already-registered">Required password and signature</span>
+                          </Row>
+                        </Show>
+                      </Padding>
+                    </Show>
 
-                      <Show when={!file() && password()}>
+                    <Show when={allow() === 1}>
+                      <Padding top={2} bottom={0} left={0} right={0}>
                         <Row>
-                          <span class="already-registered">Required signature</span>
+                          <span class="already-registered">Already Registered</span>
                         </Row>
-                      </Show>
-                    </Padding>
+                      </Padding>
+                    </Show>
                   </Show>
-
-                  <Show when={allow() === 1}>
-                    <Padding top={2} bottom={0} left={0} right={0}>
-                      <Row>
-                        <span class="already-registered">Already Registered</span>
-                      </Row>
-                    </Padding>
-                  </Show>
-                </Show>
-
-                <Show when={role() === 'APPROVER'}>
-                  <h4>Name of Approver</h4>
-                  <span class="approver-name">{APPROVERNAME}</span>
-
-                  <h4>Password</h4>
-                  <Input isPassword value={password()} onChange={setPassword}></Input>
-
-                  <Show when={allow() === 2}>
-                    <h4>Upload Signature</h4>
-                    <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".png">
-                      <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
-                      <FileField.HiddenInput />
-                      <FileField.ItemList class="filefield__itemList">
-                        {() => (
-                          <FileField.Item class="filefield__item">
-                            <FileField.ItemPreviewImage class="filefield__itemPreviewImage" />
-                            <FileField.ItemName class="filefield__itemName" />
-                            <FileField.ItemSize class="filefield__itemSize" />
-                            <FileField.ItemDeleteTrigger class="filefield__itemDeleteTrigger" onClick={() => setFile()}>
-                              Delete
-                            </FileField.ItemDeleteTrigger>
-                          </FileField.Item>
-                        )}
-                      </FileField.ItemList>
-                    </FileField>
-
-                    <Padding top={2} bottom={0} left={0} right={0}>
-                      <Show when={file() && password()}>
-                        <Row>
-                          <Button edges="curved" design="bo-primary" label="Register" onClick={generateSignature} wide />
-                        </Row>
-                      </Show>
-
-                      <Show when={file() && !password()}>
-                        <Row>
-                          <span class="already-registered">Required password</span>
-                        </Row>
-                      </Show>
-
-                      <Show when={!file() && password()}>
-                        <Row>
-                          <span class="already-registered">Required signature</span>
-                        </Row>
-                      </Show>
-
-                      <Show when={!file() && !password()}>
-                        <Row>
-                          <span class="already-registered">Required password and signature</span>
-                        </Row>
-                      </Show>
-                    </Padding>
-                  </Show>
-
-                  <Show when={allow() === 1}>
-                    <Padding top={2} bottom={0} left={0} right={0}>
-                      <Row>
-                        <span class="already-registered">Already Registered</span>
-                      </Row>
-                    </Padding>
-                  </Show>
-                </Show>
-              </Box>
-            </Row>
+                </Box>
+              </Row>
+            </Padding>
           </Padding>
-        </Padding>
+        </Display>
       </Page>
 
       <div onClick={gotoIndex}>
@@ -331,6 +333,28 @@ export default () => {
 
               <Row>
                 <span class="sub-message">Click anywhere to close</span>
+              </Row>
+            </Column>
+          </Padding>
+        </Modal>
+      </div>
+
+      <div onClick={() => setConnected(true)}>
+        <Modal trigger={connected() === false} background="#562020ff" color="#ffebebe6" opacity={0.8}>
+          <Padding top={1} bottom={1} left={4} right={4}>
+            <Column>
+              <Row>
+                <Box curved thickness={3} color="#ffebebe6" padding="1rem">
+                  <h2>Connection Error</h2>
+                </Box>
+              </Row>
+
+              <Row>
+                <h3>{errorMessage()}</h3>
+              </Row>
+
+              <Row>
+                <span class="close-text">Click anywhere to close</span>
               </Row>
             </Column>
           </Padding>
