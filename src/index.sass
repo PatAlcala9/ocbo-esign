@@ -17,6 +17,12 @@
   background-attachment: fixed
   background-size: cover
 
+  @media only screen and (max-width: views.$mobile)
+    background-image: url('/src/assets/images/optimized/background-mobile.avif'), url('/src/assets/images/optimized/background-mobile.webp')
+    min-width: 100vw
+    min-height: 100vh
+    object-fit: fill
+
 .close-text
   padding: 3rem 0 0 0
   font-size: 0.75rem
