@@ -2,15 +2,13 @@ import './Register.sass'
 import { Logo, Link, Page, Row, Padding, Combobox, Box, Button, Modal, Column, QR, Input, Display } from '../../components'
 import { IoChevronBack } from 'solid-icons/io'
 import { Show, createSignal, createEffect } from 'solid-js'
-import { ofetch } from 'ofetch'
 import { SHA3, SHA1 } from 'crypto-js'
 import dayjs from 'dayjs'
 import { FileField } from '@kobalte/core/file-field'
 import { useNavigate } from '@solidjs/router'
-import { checkConnection, getApi } from '../../utils/functions'
+import { checkConnection, getApi, postApi } from '../../utils/functions'
 
 export default () => {
-  const API = import.meta.env.VITE_BACKEND
   const APPROVERNAME = import.meta.env.VITE_HEAD
   const assessors = JSON.parse(sessionStorage.getItem('assessors')!)
   const roles = ['ASSESSOR', 'APPROVER']
@@ -67,10 +65,11 @@ export default () => {
     const base64 = await convertBase64(blob)
     setBase64image(base64 as string)
 
-    await ofetch(API + 'post-registration', {
-      method: 'POST',
-      body: { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 },
-    })
+    // await ofetch(API + 'post-registration', {
+    //   method: 'POST',
+    //   body: { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 },
+    // })
+    await postApi('post-registration', { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 })
   }
 
   const getDate = () => {
@@ -138,6 +137,14 @@ export default () => {
       }
     }
   })
+
+  // const sample = async () => {
+  //   // const today = new Date()
+  //   // console.log(dayjs(today).unix())
+
+  //   const batman = await encryptAes('Batman')
+  //   console.log(batman)
+  // }
 
   return (
     <>
