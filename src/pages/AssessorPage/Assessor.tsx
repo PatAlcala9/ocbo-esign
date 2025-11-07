@@ -222,7 +222,6 @@ export default () => {
   }
 
   const updateOp = async () => {
-    console.log(applicationId())
     try {
       await ofetch(API + 'update-opprinted-electrical', {
         method: 'POST',
@@ -326,6 +325,11 @@ export default () => {
     navigate('/')
   }
 
+  const gotoProfile = async () => {
+    sessionStorage.setItem('name', employeeName())
+    navigate('/profile')
+  }
+
   onMount(async () => {
     const logged = await checkLogged()
 
@@ -357,7 +361,9 @@ export default () => {
 
             <Row content="left" gap={1}>
               <Box curved thickness={0} padding="1.25rem 2.25rem" background="#0f131d56">
-                <span class="name">{employeeName()}</span>
+                <span class="profile" onClick={gotoProfile}>
+                  {employeeName()}
+                </span>
               </Box>
               <Clickable onClick={logout}>
                 <Row gap={0.5}>
