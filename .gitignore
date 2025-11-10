@@ -25,7 +25,8 @@ dist-ssr
 *.sw?
 
 # environment variables
-.env
+.env.local
+/backend/.env
 
 # jetbrains setting folder
 .idea/
