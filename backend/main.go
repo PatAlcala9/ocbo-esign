@@ -4,14 +4,9 @@ import (
 	"database/sql"
 	"log"
 	"net/http"
-
-	// "crypto/rand"
-	// "crypto/rsa"
-	// "crypto/x509"
-	// "encoding/base64"
-	// "encoding/pem"
-	// "errors"
 	"os"
+
+	"ocbo-esign-backend/middleware"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -982,8 +977,7 @@ func connect() {
 		}
 	})
 
-	// router.POST("/api/post-registration", middleware.tokenChecker, func(c *gin.Context) {
-	router.POST("/api/post-registration", func(c *gin.Context) {
+	router.POST("/api/post-registration", middleware.TokenChecker(), func(c *gin.Context) {
 		type RegistrationData struct {
 			Data  int    `json:"data"`
 			Data2 string `json:"data2"`
