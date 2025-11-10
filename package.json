@@ -18,6 +18,7 @@
     "dayjs": "^1.11.19",
     "gsap": "^3.13.0",
     "jimp": "^1.6.0",
+    "jsencrypt": "^3.5.4",
     "jspdf": "^3.0.3",
     "jspdf-barcode": "^1.0.2",
     "nanostores": "^1.0.1",
