@@ -27,6 +27,7 @@ dist-ssr
 # environment variables
 .env.local
 /backend/.env
+/backend/tmp
 
 # jetbrains setting folder
 .idea/
