@@ -65,10 +65,6 @@ export default () => {
     const base64 = await convertBase64(blob)
     setBase64image(base64 as string)
 
-    // await ofetch(API + 'post-registration', {
-    //   method: 'POST',
-    //   body: { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 },
-    // })
     await postApi('post-registration', { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 })
   }
 
