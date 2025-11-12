@@ -212,8 +212,6 @@ export default () => {
   }
 
   const printHandler = async (division: string, application: string) => {
-    let signed: boolean = false
-    let forprinting: boolean = false
     let updateOrderofpayment: boolean = false
 
     setConnected(await checkConnection())
@@ -222,22 +220,28 @@ export default () => {
       return
     }
 
-    // signed = await setNewStatus(division, 'ELECTRICAL ORDER OF PAYMENT PRINTED', '171', 'ELECOPPRINTED', 1)
-    // if (!signed) return
-
-    // forprinting = await setNewStatus(division, 'FOR ELECTRICAL OFFICIAL RECEIPT VALIDATION', '98', 'ELECORVALIDATE', 0)
-    // if (!forprinting) return
-
-    // updateOrderofpayment = await updateOp(division)
-
-    // if (updateOrderofpayment) {
-    // postTransaction(application)
-    setPrintedApplication(application)
-    setPrinted(true)
     if (division === 'electrical') {
-      createPdf()
-    } else createPdfOccupancy()
-    // }
+      await setNewStatus(division, 'ELECTRICAL ORDER OF PAYMENT PRINTED', '171', 'ELECOPPRINTED', 1)
+      await setNewStatus(division, 'ELECTRICAL ORDERPAYMENT RELEASED', '97', 'ELECRELEASED', 1)
+      await setNewStatus(division, 'FOR ELECTRICAL OFFICIAL RECEIPT VALIDATION', '98', 'ELECORVALIDATE', 0)
+      await updateDocflow(division, application, 'FOR ELECTRICAL ORDER OF PAYMENT PRINTING')
+    } else if (division === 'occupancy') {
+      await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT PRINTED', '173', 'OCCOPPRINTED', 1)
+      await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT RELEASED', '174', 'OCCOPRELEASED', 1)
+      await setNewStatus(division, 'ORDER OF PAYMENT RELEASE FOR BUREAU OF FIRE', '24', 'OCOOPRELEASE', 0)
+      await updateDocflow(division, application, 'APPROVED FOR PRINTING OF BUREAU OF FIRE AND ORDER OF PAYMENT')
+    }
+
+    updateOrderofpayment = await updateOp(division)
+
+    if (updateOrderofpayment) {
+      postTransaction(application)
+      setPrintedApplication(application)
+      setPrinted(true)
+      if (division === 'electrical') {
+        createPdf()
+      } else createPdfOccupancy()
+    }
   }
 
   const updateOp = async (division: string) => {
@@ -252,6 +256,10 @@ export default () => {
 
     const post = await postApi(`post-newstatus-${division}`, { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(employeeId().toString()) })
     return post
+  }
+
+  const updateDocflow = async (division: string, application: string, status: string) => {
+    await postApi(`update-docflow-${division}`, { data: status, data2: application })
   }
 
   const getSignatureImage = async (id: number) => {
@@ -490,7 +498,7 @@ export default () => {
                                   <section class="modal__row">
                                     <span class="modal__row__label">Total Fee:</span>
                                     <span class="modal__row__detail__price">
-                                      {PESO} {totalOp().toFixed(2)}
+                                      {PESO} {totalOp().toLocaleString('en-US', { minimumFractionDigits: 2 })}
                                     </span>
                                   </section>
                                 </Padding>
@@ -578,7 +586,7 @@ export default () => {
                                   <section class="modal__row">
                                     <span class="modal__row__label">Total Fee:</span>
                                     <span class="modal__row__detail__price">
-                                      {PESO} {totalOp().toFixed(2)}
+                                      {PESO} {totalOp().toLocaleString('en-US', { minimumFractionDigits: 2 })}
                                     </span>
                                   </section>
                                 </Padding>
