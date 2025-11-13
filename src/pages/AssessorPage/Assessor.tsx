@@ -411,9 +411,11 @@ export default () => {
               <Tabs.Content class="tabs__content" value="building">
                 <Row>
                   {/* <h2>List of Ready to Approve and Sign Building Order of Payments</h2> */}
-                  <Box curved thickness={0} background="#602a2abf" padding="1rem 2rem">
-                    <h2>Under Development</h2>
-                  </Box>
+                  <Padding top={2} bottom={0} left={0} right={0}>
+                    <Box curved thickness={0} background="#602a2abf" padding="1rem 2rem">
+                      <h2>Under Development</h2>
+                    </Box>
+                  </Padding>
                 </Row>
 
                 <Row>
