@@ -113,7 +113,7 @@ export default () => {
                   </Padding>
                   <h4>Name</h4>
                   <Show when={role() !== 'Approver'}>
-                    <Combobox options={assessors} placeholder="Select your name" value={name()} onChange={setName} />
+                    <Combobox options={assessors} placeholder="Select your name" value={name()} onChange={setName} width="25.75rem" />
                   </Show>
                   <Show when={role() === 'Approver'}>
                     <span class="approver-name">{APPROVERNAME}</span>
