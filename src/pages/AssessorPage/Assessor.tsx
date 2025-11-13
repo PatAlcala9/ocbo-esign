@@ -4,14 +4,13 @@ import { FiLogOut } from 'solid-icons/fi'
 import { Tabs } from '@kobalte/core/tabs'
 import { onMount, createSignal, Show, createEffect } from 'solid-js'
 import dayjs from 'dayjs'
-import { checkConnection, createPdf } from '../../utils/functions'
+import { checkConnection, createPdfOccupancy, createPdfElectrical } from '../../utils/functions'
 import { FaSolidThumbsUp } from 'solid-icons/fa'
 import { _employeeName, _employeeId } from '../../stores/employee'
 import { useNavigate } from '@solidjs/router'
 import { _applicationNo, _date, _optn, _name, _location, _type, _assessor, _feeList, _codeList, _amountList, _signatureAssessor, _signatureApprover, _assessorid, _approvedDate, _assessedDate, _units, _totalUnits, _floorArea } from '../../stores/pdfinfo'
 import { VsRefresh } from 'solid-icons/vs'
 import { getApi, getApiMulti, postApi } from '../../utils/functions'
-import createPdfOccupancy from '../../utils/functions/createPdfOccupancy'
 
 const PESO = import.meta.env.VITE_PESO
 
@@ -41,6 +40,8 @@ export default () => {
   const [employeeName, setEmployeeName] = createSignal('')
 
   const [filter, setFilter] = createSignal('')
+
+  let bldgadditional = false
 
   const checkAccess = async (access: string) => {
     const response = await getApi('check-access', access, employeeId())
@@ -226,6 +227,9 @@ export default () => {
       await setNewStatus(division, 'FOR ELECTRICAL OFFICIAL RECEIPT VALIDATION', '98', 'ELECORVALIDATE', 0)
       await updateDocflow(division, application, 'FOR ELECTRICAL ORDER OF PAYMENT PRINTING')
     } else if (division === 'occupancy') {
+      const additionalResult = await getApi('check-bldgadditional-approval', application)
+      bldgadditional = additionalResult > 0
+
       await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT PRINTED', '173', 'OCCOPPRINTED', 1)
       await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT RELEASED', '174', 'OCCOPRELEASED', 1)
       await setNewStatus(division, 'ORDER OF PAYMENT RELEASE FOR BUREAU OF FIRE', '24', 'OCOOPRELEASE', 0)
@@ -239,7 +243,7 @@ export default () => {
       setPrintedApplication(application)
       setPrinted(true)
       if (division === 'electrical') {
-        createPdf()
+        createPdfElectrical()
       } else createPdfOccupancy()
     }
   }

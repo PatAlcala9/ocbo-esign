@@ -23,3 +23,5 @@ export const _assessedDate = atom('')
 export const _units = atom(0)
 export const _totalUnits = atom(0)
 export const _floorArea = atom(0)
+
+export const _additional = atom(false)
