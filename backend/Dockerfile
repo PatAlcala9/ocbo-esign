@@ -1,4 +1,4 @@
-FROM golang:1.25.3 AS build
+FROM golang:1.25.4 AS build
 ENV GIN_MODE=release
 ENV PORT=4320
 WORKDIR /app
