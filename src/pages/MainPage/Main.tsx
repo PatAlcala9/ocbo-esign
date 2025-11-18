@@ -403,7 +403,7 @@ export default () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {applicationListOccupancy().map((item, index) => (
+                      {applicationListOccupancy().map((item: string, index: number) => (
                         <tr>
                           <td>{item}</td>
                           <td>{nameListOccupancy()[index]}</td>
@@ -492,7 +492,7 @@ export default () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {applicationListElectrical().map((item, index) => (
+                      {applicationListElectrical().map((item: string, index: number) => (
                         <tr>
                           <td>{item}</td>
                           <td>{nameListElectrical()[index]}</td>
