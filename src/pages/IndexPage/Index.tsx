@@ -1,13 +1,13 @@
-import './Index.sass'
-import { Button, Page, Padding, Display, Row, Logo, Footer, Copyright, Column, Image, Box } from '../../components'
-import { getApi } from '../../utils/functions'
 import { onMount } from 'solid-js'
+import pageLogoAvif from '../../assets/images/optimized/esign.avif'
+import pageLogoWebp from '../../assets/images/optimized/esign.webp'
 import ocboAvif from '../../assets/images/optimized/ocbologo.avif'
 import ocboWebp from '../../assets/images/optimized/ocbologo.webp'
 import patAvif from '../../assets/images/optimized/pat-alcala.avif'
 import patWebp from '../../assets/images/optimized/pat-alcala.webp'
-import pageLogoAvif from '../../assets/images/optimized/esign.avif'
-import pageLogoWebp from '../../assets/images/optimized/esign.webp'
+import { Box, Button, Column, Copyright, Display, Footer, Image, Logo, Padding, Page, Row } from '../../components'
+import { getApi } from '../../utils/functions'
+import './Index.sass'
 
 let assessorsNameList: string[]
 let registeredNameList: string[]
