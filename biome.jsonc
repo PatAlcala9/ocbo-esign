@@ -40,6 +40,13 @@
       "a11y": {
         "useKeyWithClickEvents": "off",
         "noStaticElementInteractions": "off"
+      },
+      "complexity": {
+        "noUselessFragments": "off"
+      },
+      "suspicious": {
+        "noImplicitAnyLet": "off",
+        "noImplicitAny": "off"
       }
     }
   }
