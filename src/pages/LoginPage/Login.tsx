@@ -1,11 +1,12 @@
-import './Login.sass'
-import { Logo, Link, Page, Row, Padding, Box, Radio, Combobox, Input, Button, Modal, Column, Display } from '../../components'
-import { IoChevronBack } from 'solid-icons/io'
-import { createSignal, Show, createEffect } from 'solid-js'
-import { SHA1, SHA3 } from 'crypto-js'
 import { useNavigate } from '@solidjs/router'
-import { checkConnection, getApi } from '../../utils/functions'
+import { SHA1, SHA3 } from 'crypto-js'
+import { IoChevronBack } from 'solid-icons/io'
+import { createEffect, createSignal } from 'solid-js'
+import { Show } from 'solid-js/web'
+import { Box, Button, Column, Combobox, Display, Input, Link, Logo, Modal, Padding, Page, Radio, Row } from '../../components'
 import { _employeeId, _employeeName } from '../../stores/employee'
+import { checkConnection, getApi } from '../../utils/functions'
+import './Login.sass'
 
 export default () => {
   const APPROVERNAME = import.meta.env.VITE_HEAD
