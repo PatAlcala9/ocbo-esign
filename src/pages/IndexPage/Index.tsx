@@ -66,7 +66,7 @@ export default () => {
 
               <Display desktop>
                 <Column padding="3rem 0 0 0">
-                  <Image avif={pageLogoAvif} webp={pageLogoWebp} size={410}></Image>
+                  <Image avif={pageLogoAvif} webp={pageLogoWebp} size={410} alt='e-Sign Logo'></Image>
                 </Column>
               </Display>
             </Row>
@@ -75,7 +75,7 @@ export default () => {
           <Footer>
             <Row content="split">
               <Row gap={0.5}>
-                <Image avif={ocboAvif} webp={ocboWebp} size={20}></Image>
+                <Image avif={ocboAvif} webp={ocboWebp} size={20} alt='OCBO Logo'></Image>
                 <Row gap={0.25}>
                   <Copyright year="2025" name="Office of the City Building Official" />
                   <span>Davao City, Philippines</span>
@@ -84,7 +84,7 @@ export default () => {
 
               <Row gap={0.25}>
                 <span>Developed by:</span>
-                <Image avif={patAvif} webp={patWebp} size={70}></Image>
+                <Image avif={patAvif} webp={patWebp} size={70} alt='Pat Alcala Logo'></Image>
                 <span>Pat Alcala</span>
               </Row>
             </Row>
@@ -117,7 +117,7 @@ export default () => {
               </Box>
 
               <Column padding="3rem 0 0 0">
-                <Image avif={pageLogoAvif} webp={pageLogoWebp} size={110}></Image>
+                <Image avif={pageLogoAvif} webp={pageLogoWebp} size={110} alt='e-Sign Logo'></Image>
               </Column>
             </Row>
           </Padding>
@@ -125,7 +125,7 @@ export default () => {
           <Footer>
             <Row content="split">
               <Row gap={0.5}>
-                <Image avif={ocboAvif} webp={ocboWebp} size={20}></Image>
+                <Image avif={ocboAvif} webp={ocboWebp} size={20} alt='OCBO Logo'></Image>
                 <Row gap={0.25}>
                   <Copyright year="2025" name="Office of the City Building Official" />
                   <span>Davao City, Philippines</span>
@@ -134,7 +134,7 @@ export default () => {
 
               <Row gap={0.25}>
                 <span>Developed by:</span>
-                <Image avif={patAvif} webp={patWebp} size={70}></Image>
+                <Image avif={patAvif} webp={patWebp} size={70} alt='Pat Alcala Logo'></Image>
                 <span>Pat Alcala</span>
               </Row>
             </Row>
