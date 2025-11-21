@@ -1,12 +1,13 @@
-import './Register.sass'
-import { Logo, Link, Page, Row, Padding, Combobox, Box, Button, Modal, Column, QR, Input, Display } from '../../components'
-import { IoChevronBack } from 'solid-icons/io'
-import { Show, createSignal, createEffect } from 'solid-js'
-import { SHA3, SHA1 } from 'crypto-js'
-import dayjs from 'dayjs'
 import { FileField } from '@kobalte/core/file-field'
 import { useNavigate } from '@solidjs/router'
+import { SHA1, SHA3 } from 'crypto-js'
+import dayjs from 'dayjs'
+import { IoChevronBack } from 'solid-icons/io'
+import { createEffect, createSignal } from 'solid-js'
+import { Show } from 'solid-js/web'
+import { Box, Button, Column, Combobox, Display, Input, Link, Logo, Modal, Padding, Page, QR, Row } from '../../components'
 import { checkConnection, getApi, postApi } from '../../utils/functions'
+import './Register.sass'
 
 export default () => {
   const APPROVERNAME = import.meta.env.VITE_HEAD
