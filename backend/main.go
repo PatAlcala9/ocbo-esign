@@ -929,7 +929,6 @@ func connect() {
 				"result8": result8,
 			})
 
-
 		case "get-reprintdetails-electrical":
 			var result2, result3, result4, result5, result6, result7, result8 string
 
@@ -1048,7 +1047,7 @@ func connect() {
 				"result3": array3,
 			})
 
-    case "get-reprintdetailsfees-electrical":
+		case "get-reprintdetailsfees-electrical":
 			var result2, result3 string
 			array := []string{}
 			array2 := []string{}
@@ -1236,6 +1235,17 @@ func connect() {
 
 		case "check-bldgadditional-printing":
 			err := db.QueryRow("SELECT COUNT(building_orderofpaymentid) AS result FROM building_orderofpayment WHERE occupancyid = (SELECT occupancyid FROM occupancy WHERE controlNo = ?) AND for_approval = 1 AND is_approve = 1 AND popstransmitted = 0 AND is_paid = 0 AND is_delete = 0", data).Scan(&result)
+			if err != nil {
+				c.AbortWithError(http.StatusBadRequest, err)
+				c.String(http.StatusBadRequest, err.Error())
+				return
+			}
+			c.JSON(http.StatusOK, gin.H{
+				"result": result,
+			})
+
+		case "check-paid-pops":
+			err := dbpop.QueryRow("SELECT IF(COUNT(AFNum) > 0, 1, 0) AS result FROM orderpaydetail WHERE OPRefId = ?", data).Scan(&result)
 			if err != nil {
 				c.AbortWithError(http.StatusBadRequest, err)
 				c.String(http.StatusBadRequest, err.Error())
