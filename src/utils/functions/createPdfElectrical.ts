@@ -143,7 +143,7 @@ export default async () => {
   doc.setFontSize(8)
   doc.text(toText, toTextX, 46)
 
-  doc.text('Please accept payment for fee specified herunder', 16, 50)
+  doc.text('Please accept payment for fee specified hereunder', 16, 50)
 
   doc.text('Application No. :', pageWidth - 60, 46)
 

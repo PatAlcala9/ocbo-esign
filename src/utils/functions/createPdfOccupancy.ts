@@ -5,7 +5,7 @@ import { _optn, _applicationNo, _date, _name, _type, _location, _assessor, _feeL
 import dayjs from 'dayjs'
 // @ts-ignore
 import QRCode from 'qrcode'
-import { SHA3, MD5 } from 'crypto-js'
+import { SHA384, MD5 } from 'crypto-js'
 
 export default async () => {
   const PESO = import.meta.env.VITE_PESO
@@ -77,12 +77,12 @@ export default async () => {
     return await QRCode.toDataURL(text)
   }
 
-  const assessorFirstHash = SHA3(ASSESSORID.toString())
+  const assessorFirstHash = SHA384(ASSESSORID.toString())
   const assessorSecondHash = MD5(assessorFirstHash.toString().substring(9))
   const assessorQrText = `Use OCBO e-Sign Validator - scanid=${assessorSecondHash.toString().substring(24)}`
   const assessorQr = await generateQR(assessorQrText)
 
-  const approverHash = SHA3(APPROVERID.toString())
+  const approverHash = SHA384(APPROVERID.toString())
   const approverSecondHash = MD5(approverHash.toString().substring(9))
   const approverQrText = `Use OCBO e-Sign Validator - scanid=${approverSecondHash.toString().substring(24)}`
   const approverQr = await generateQR(approverQrText)
@@ -151,7 +151,7 @@ export default async () => {
   doc.setFontSize(8)
   doc.text(toText, toTextX, 46)
 
-  doc.text('Please accept payment for fee specified herunder', 16, 50)
+  doc.text('Please accept payment for fee specified hereunder', 16, 50)
 
   doc.text('Application No. :', pageWidth - 60, 46)
 
