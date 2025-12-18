@@ -1,5 +1,6 @@
 import './Modal.sass'
-import { type JSXElement, Show } from 'solid-js'
+import type { JSXElement } from 'solid-js'
+import { Show } from 'solid-js/web'
 
 interface Props {
   children: JSXElement

@@ -1,5 +1,6 @@
 import './Modal.sass'
-import { type JSXElement, Show, createSignal } from 'solid-js'
+import { type JSXElement, createSignal } from 'solid-js'
+import { Show } from 'solid-js/web'
 import Button from '../Button/Button'
 
 interface Props {

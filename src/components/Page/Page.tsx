@@ -1,5 +1,5 @@
 import './Page.sass'
-import { Show } from 'solid-js'
+import { Show } from 'solid-js/web'
 
 interface Props {
   children?: any

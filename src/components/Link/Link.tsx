@@ -1,5 +1,5 @@
 import './Link.sass'
-import { A } from '@solidjs/router'
+// import { A } from '@solidjs/router'
 
 interface Props {
   to: string
@@ -10,9 +10,9 @@ interface Props {
 export default (props: Props) => {
   return (
     <>
-      <A href={props.to} aria-label={`Go to ${props.to}`} target={props.newtab ? '_blank' : ''}>
+      <a href={props.to} aria-label={`Go to ${props.to}`} target={props.newtab ? '_blank' : ''}>
         {props.children}
-      </A>
+      </a>
     </>
   )
 }

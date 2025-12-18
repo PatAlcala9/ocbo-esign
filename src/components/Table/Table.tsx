@@ -55,7 +55,7 @@ export default () => {
           </tr>
         </thead>
         <tbody>
-          {updatedList().map((item) => (
+          {updatedList().map((item: any) => (
             <tr>
               <td>{item.slice(0, 1)}</td>
             </tr>

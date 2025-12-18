@@ -1,6 +1,7 @@
 import './Radio.sass'
 import { RadioGroup } from '@kobalte/core/radio-group'
-import { type Setter, For, Show } from 'solid-js'
+import { For, Show } from 'solid-js/web'
+import type { Setter } from 'solid-js'
 
 interface Props {
   label?: string
@@ -19,7 +20,7 @@ export default (props: Props) => {
 
         <div class="radio-group__items" role="presentation" style={`gap: ${props.gap || 1}rem`}>
           <For each={props.data}>
-            {(item) => (
+            {(item: any) => (
               <RadioGroup.Item value={item} class="radio">
                 <RadioGroup.ItemInput class="radio__input" />
                 <RadioGroup.ItemControl class="radio__control">

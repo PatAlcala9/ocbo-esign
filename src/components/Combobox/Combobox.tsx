@@ -20,7 +20,7 @@ export default (props: Props) => {
         placeholder={props.placeholder}
         value={props.value}
         onChange={props.onChange}
-        itemComponent={(props) => (
+        itemComponent={(props: any) => (
           <Combobox.Item item={props.item} class="combobox__item">
             <Combobox.ItemLabel>{props.item.textValue}</Combobox.ItemLabel>
             <Combobox.ItemIndicator class="combobox__item-indicator">

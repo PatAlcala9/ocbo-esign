@@ -1,5 +1,6 @@
 import './Display.sass'
-import { type JSXElement, Switch, Match } from 'solid-js'
+import { Switch, Match } from 'solid-js/web'
+import type { JSXElement } from 'solid-js'
 
 interface Props {
   children: JSXElement

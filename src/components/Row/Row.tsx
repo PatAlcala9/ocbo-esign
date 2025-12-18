@@ -1,5 +1,6 @@
 import './Row.sass'
-import { Show, type JSXElement } from 'solid-js'
+import { Show } from 'solid-js/web'
+import type { JSXElement } from 'solid-js'
 
 interface Props {
   children: JSXElement

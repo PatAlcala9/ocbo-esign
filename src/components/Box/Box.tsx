@@ -9,6 +9,7 @@ interface Props {
   padding?: string
   background?: string
   width?: string
+  class?: string
 }
 
 export default (props: Props) => {

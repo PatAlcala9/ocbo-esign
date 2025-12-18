@@ -1,7 +1,8 @@
+
 import './Button.sass'
-import { Show, Switch, Match, type JSXElement } from 'solid-js'
-import { A } from '@solidjs/router'
+import type { JSXElement } from 'solid-js'
 import { Row } from '../index'
+import { Show, Switch, Match } from 'solid-js/web'
 
 interface Props {
   label?: string
@@ -14,6 +15,9 @@ interface Props {
   width?: number
   wide?: boolean
   icon?: (props: { size?: number }) => JSXElement
+  children?: JSXElement
+  background?: string
+  color?: string
 }
 
 const getBorderRadius = (edge: Props['edges']) => {
@@ -37,24 +41,24 @@ export default (props: Props) => {
       <Show when={props.to}>
         <Switch>
           <Match when={props.design}>
-            <A href={props.to!} aria-label={props.label} target={props.newtab ? '_blank' : ''}>
+            <a href={props.to!} aria-label={props.label} target={props.newtab ? '_blank' : ''}>
               <button class={props.design} style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
                 <Show when={props.icon}>
                   <span>{Icon && <Icon size={24} />}</span>
                 </Show>
                 {props.label || 'Click Me!'}
               </button>
-            </A>
+            </a>
           </Match>
           <Match when={!props.design}>
-            <A href={props.to!} aria-label={props.label} target={props.newtab ? '_blank' : ''}>
+            <a href={props.to!} aria-label={props.label} target={props.newtab ? '_blank' : ''}>
               <button class="button" style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
                 <Show when={props.icon}>
                   <span>{Icon && <Icon size={24} />}</span>
                 </Show>
                 {props.label || 'Click Me!'}
               </button>
-            </A>
+            </a>
           </Match>
         </Switch>
       </Show>

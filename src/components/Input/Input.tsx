@@ -1,6 +1,7 @@
 import './Input.sass'
 import { TextField } from '@kobalte/core/text-field'
-import { Show, type Setter } from 'solid-js'
+import { Show } from 'solid-js/web'
+import type { Setter } from 'solid-js'
 
 interface Props {
   label?: string
