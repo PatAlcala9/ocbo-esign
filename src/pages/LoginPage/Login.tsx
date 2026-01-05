@@ -8,7 +8,7 @@ import { checkConnection, getApi, securePassword } from '../../utils/functions'
 import './Login.sass'
 
 export default () => {
-  const APPROVERNAME = import.meta.env.VITE_HEAD
+  const APPROVERNAME = sessionStorage.getItem('head')
   const navigate = useNavigate()
   const assessors = JSON.parse(sessionStorage.getItem('registered')!)
   const roles = ['Assessor', 'Approver']
