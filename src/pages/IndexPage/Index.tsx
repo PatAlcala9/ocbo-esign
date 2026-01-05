@@ -12,6 +12,7 @@ import './Index.sass'
 let assessorsNameList: string[]
 let registeredNameList: string[]
 let headName: string
+let headId: string
 
 export default () => {
   const getAssessors = async () => {
@@ -28,9 +29,15 @@ export default () => {
   }
 
   const getHead = async () => {
-    const head = await getApi('get-headname')
-    headName = head
+    const response = await getApi('get-headname')
+    headName = response
     sessionStorage.setItem('head', headName)
+  }
+
+  const getHeadId = async () => {
+    const response = await getApi('get-headid')
+    headId = response
+    sessionStorage.setItem('headid', headId)
   }
 
   const clearCache = async () => {
@@ -42,6 +49,7 @@ export default () => {
     await getAssessors()
     await getRegistered()
     await getHead()
+    await getHeadId()
   })
 
   return (

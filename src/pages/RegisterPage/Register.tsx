@@ -10,7 +10,7 @@ import { checkConnection, getApi, postApi } from '../../utils/functions'
 import './Register.sass'
 
 export default () => {
-  const APPROVERNAME = import.meta.env.VITE_HEAD
+  const APPROVERNAME = sessionStorage.getItem('head')
   const assessors = JSON.parse(sessionStorage.getItem('assessors')!)
   const roles = ['ASSESSOR', 'APPROVER']
 

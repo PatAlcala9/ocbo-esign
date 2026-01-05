@@ -13,8 +13,7 @@ import { Show } from 'solid-js/web'
 import './Main.sass'
 
 const PESO = import.meta.env.VITE_PESO
-const ID = import.meta.env.VITE_HEADID
-// const NAME = import.meta.env.VITE_HEAD
+const ID = sessionStorage.get('headid')
 const PUBLICIP = import.meta.env.VITE_PUBLICIP
 
 export default () => {
