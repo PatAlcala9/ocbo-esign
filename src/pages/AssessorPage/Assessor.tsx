@@ -546,7 +546,15 @@ export default () => {
     setConfigEncPassword(response)
   }
 
-  const closeConfig = () => {
+  const updateDisplayName = async () => {
+    const response = await getApiMulti('get-employeename', employeeId())
+    console.log(response.result)
+    sessionStorage.setItem('name', response.result)
+    setEmployeeName(response.result)
+  }
+
+  const closeConfig = async () => {
+    await updateDisplayName()
     setConfigNotification(false)
     setOpenConfig(false)
 
@@ -1060,27 +1068,23 @@ export default () => {
         </Padding>
       </Modal >
 
-      {/* <div onClick={closeConfig}>
+      <div onClick={closeConfig}>
         <Modal trigger={configNotification() === true} background="#123220ff" color="#cdfbe1f0" opacity={0.8}>
           <Padding top={1} bottom={1} left={4} right={4}>
             <Column>
               <Row gap={4}>
-                <FaSolidThumbsUp size={75} />
                 <Box curved thickness={3} color="#cdfbe1f0" padding="1rem">
-                  <span class="approval">Approved</span>
+                  <span class="approval">Account Updated</span>
                 </Box>
-              </Row>
-              <Row padding="2rem 0 0 0">
-                <h2>{approvedApplication()}</h2>
               </Row>
 
               <Row>
-                <span class="close-text">Click anywhere to proceed</span>
+                <span class="close-text">Click anywhere to close</span>
               </Row>
             </Column>
           </Padding>
         </Modal >
-      </div> */}
+      </div>
     </>
   )
 }
