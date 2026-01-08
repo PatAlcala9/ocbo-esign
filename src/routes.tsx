@@ -1,5 +1,6 @@
 import type { RouteDefinition } from '@solidjs/router'
 import Index from './pages/IndexPage/Index'
+// @ts-ignore
 import { lazy } from 'solid-js'
 
 export const routes: RouteDefinition[] = [
