@@ -248,12 +248,12 @@ export default () => {
               </div>
 
               <div class='modal-tooltip__group'>
-                <span class='modal-tooltip__title'>Note:</span>
-                <span class='modal-tooltip__info'>To ensure security and privacy, avoid sharing your password.</span>
-                <span class='modal-tooltip__info'>Your password's encryption is irreversible, which means it cannot be decrypted.</span>
-                <span class='modal-tooltip__info'>Only encrypted passwords are saved in the database.</span>
-                <span class='modal-tooltip__info'>Only you know your password. If forgotten, the account will be locked.</span>
-                <span class='modal-tooltip__info'>If this happens, contact the IT department and request that your account be reset. You will be required to register again.</span>
+                <span class='modal-tooltip__note'>Note:</span>
+                <span class='modal-tooltip__note-info'>To ensure security and privacy, avoid sharing your password.</span>
+                <span class='modal-tooltip__note-info'>Your password's encryption is irreversible, which means it cannot be decrypted.</span>
+                <span class='modal-tooltip__note-info'>Only encrypted passwords are saved in the database.</span>
+                <span class='modal-tooltip__note-info'>Only you know your password. If forgotten, the account will be locked.</span>
+                <span class='modal-tooltip__note-info'>If this happens, contact the IT department and request that your account be reset. You will be required to register again.</span>
               </div>
 
               <Row>
