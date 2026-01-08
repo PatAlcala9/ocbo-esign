@@ -93,7 +93,7 @@ export default () => {
               <Row gap={0.5}>
                 <Image avif={ocboAvif} webp={ocboWebp} size={20} alt='OCBO Logo'></Image>
                 <Row gap={0.25}>
-                  <Copyright year="2025" name="Office of the City Building Official" />
+                  <Copyright year="2025-2026" name="Office of the City Building Official" />
                   <span>Davao City, Philippines</span>
                 </Row>
               </Row>
@@ -143,7 +143,7 @@ export default () => {
               <Row gap={0.5}>
                 <Image avif={ocboAvif} webp={ocboWebp} size={20} alt='OCBO Logo'></Image>
                 <Row gap={0.25}>
-                  <Copyright year="2025" name="Office of the City Building Official" />
+                  <Copyright year="2025-2026" name="Office of the City Building Official" />
                   <span>Davao City, Philippines</span>
                 </Row>
               </Row>
