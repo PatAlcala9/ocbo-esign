@@ -9,3 +9,4 @@ export { default as voidPopsApi } from './voidPopsApi.ts';
 export { default as securePassword } from './securePassword.ts';
 export { default as saveNewName } from './saveNewName.ts';
 export { default as saveNewPassword } from './saveNewPassword.ts';
+export { default as getDateTime } from './getDateTime.ts';
