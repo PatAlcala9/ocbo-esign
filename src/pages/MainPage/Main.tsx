@@ -6,7 +6,7 @@ import { FiLogOut } from 'solid-icons/fi'
 import { VsRefresh } from 'solid-icons/vs'
 import { createSignal, onMount, createEffect } from 'solid-js'
 import { Box, Button, Clickable, Column, Link, Logo, Modal, ModalButton, Padding, Page, Row, Input } from '../../components/'
-import { checkConnection, getApi, getApiMulti, postApi, saveNewName, saveNewPassword, securePassword } from '../../utils/functions'
+import { checkConnection, getApi, getApiMulti, getDateTime, postApi, saveNewName, saveNewPassword, securePassword } from '../../utils/functions'
 import { FaSolidUserGear } from 'solid-icons/fa'
 import { Show } from 'solid-js/web'
 import './Main.sass'
@@ -182,7 +182,8 @@ export default () => {
   }
 
   const setNewStatus = async (division: string, status: string, tag: string, tagword: string, approved: number) => {
-    const today = new Date()
+    // const today = new Date()
+    const today = await getDateTime()
     const formattedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
     const statusid = parseInt(applicationId().toString())
 
@@ -192,6 +193,8 @@ export default () => {
       return await postApi('post-newstatus-occupancy', { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(ID) })
     }
   }
+
+
 
   const updateOp = async (division: string) => {
     if (division === 'electrical') {
@@ -221,7 +224,7 @@ export default () => {
     const boList = response.result8
     const codeList = response.result9
 
-    const today = new Date()
+    const today = await getDateTime()
     const formattedDate = dayjs(today).format('YYYY-MM-DD')
     const formattedDatewithTime = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
 
@@ -295,7 +298,7 @@ export default () => {
 
   const postTransaction = async () => {
     const id = await geteSignId()
-    const today = new Date()
+    const today = await getDateTime()
     const formatedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
 
     await postApi('post-esigntransaction', { data: parseInt(id), data2: approvedApplication(), data3: formatedDate })
