@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	"ocbo-esign-backend/connections"
 	"ocbo-esign-backend/middleware"
@@ -448,8 +449,15 @@ func connect() {
 				"result": result,
 			})
 
-		}
+		case "get-datetime":
+			now := time.Now()
+			formattedDateTime := now.Format(time.RFC3339)
 
+			c.JSON(http.StatusOK, gin.H{
+				"result": formattedDateTime,
+			})
+
+		}
 	})
 
 	router.GET("/api/:method/:data/fetch-data", func(c *gin.Context) {
@@ -1410,6 +1418,7 @@ func connect() {
 			c.JSON(http.StatusOK, gin.H{
 				"result": result,
 			})
+
 		}
 	})
 
@@ -1493,35 +1502,35 @@ func connect() {
 
 		case "get-infoapproval-electrical":
 			var result2, result3, result4 string
-			array := []string{}
-			array2 := []string{}
-			array3 := []string{}
-			array4 := []string{}
 
-			results, err := db.Query(`SELECT IF(c.firstName IS NULL OR c.firstName = '', c.lastName, CONCAT(c.firstName, ' ', IF(c.middleInitial IS NULL OR c.middleInitial = '', '', CONCAT(c.middleInitial, '. ')), c.lastName)) AS result, DATE_FORMAT(et.date_signed, '%M') AS result2, DATE_FORMAT(et.date_signed, '%e') AS result3, DATE_FORMAT(et.date_signed, '%Y') AS result4
-                                FROM electrical e JOIN customer c ON e.customerid = c.customerid JOIN esign_transactions et ON e.electricalNo = et.referenceNo WHERE e.electricalNo = ? AND et.esignid = ?`, data, data2)
+			err := db.QueryRow(`SELECT IF(c.firstName IS NULL OR c.firstName = '', c.lastName, CONCAT(c.firstName, ' ', IF(c.middleInitial IS NULL OR c.middleInitial = '', '', CONCAT(c.middleInitial, '. ')), c.lastName)) AS result, DATE_FORMAT(et.date_signed, '%M') AS result2, DATE_FORMAT(et.date_signed, '%e') AS result3, DATE_FORMAT(et.date_signed, '%Y') AS result4
+                          FROM electrical e JOIN customer c ON e.customerid = c.customerid JOIN esign_transactions et ON e.electricalNo = et.referenceNo WHERE e.electricalNo = ? AND et.esignid = ?`, data, data2).Scan(&result, &result2, &result3, &result4)
 			if err != nil {
 				c.AbortWithError(http.StatusBadRequest, err)
 				c.String(http.StatusBadRequest, err.Error())
 				return
 			}
-			for results.Next() {
-				err = results.Scan(&result, &result2, &result3, &result4)
-				if err != nil {
-					c.AbortWithError(http.StatusBadRequest, err)
-					c.String(http.StatusBadRequest, err.Error())
-					return
-				}
-				array = append(array, result)
-				array2 = append(array2, result2)
-				array3 = append(array3, result3)
-				array4 = append(array4, result4)
+			c.JSON(http.StatusOK, gin.H{
+				"result":  result,
+				"result2": result2,
+				"result3": result3,
+				"result4": result4,
+			})
+
+		case "get-infoprinted-electrical":
+			var result2, result3 string
+
+			err := db.QueryRow(`SELECT DATE_FORMAT(et.date_signed, '%M') AS result, DATE_FORMAT(et.date_signed, '%e') AS result2, DATE_FORMAT(et.date_signed, '%Y') AS result3
+                          FROM electrical e JOIN customer c ON e.customerid = c.customerid JOIN esign_transactions et ON e.electricalNo = et.referenceNo WHERE e.electricalNo = ? AND et.esignid <> ?`, data, data2).Scan(&result, &result2, &result3)
+			if err != nil {
+				c.AbortWithError(http.StatusBadRequest, err)
+				c.String(http.StatusBadRequest, err.Error())
+				return
 			}
 			c.JSON(http.StatusOK, gin.H{
-				"result":  array,
-				"result2": array2,
-				"result3": array3,
-				"result4": array4,
+				"result":  result,
+				"result2": result2,
+				"result3": result3,
 			})
 		}
 	})
