@@ -150,10 +150,13 @@ export default () => {
       updateOrderofpayment = await updateOp(division)
 
       if (updateOrderofpayment) {
-        postTransaction()
         postPops(division, application)
-        setApprovedApplication(application)
-        setApproved(true)
+
+        if (checkPops()) {
+          postTransaction()
+          setApprovedApplication(application)
+          setApproved(true)
+        }
       }
     } else if (division === 'occupancy') {
       const additionalResult = await getApi('check-bldgadditional-approval', application)
@@ -173,10 +176,13 @@ export default () => {
       updateOrderofpayment = await updateOp(division)
 
       if (updateOrderofpayment) {
-        postTransaction()
         postPops(division, application)
-        setApprovedApplication(application)
-        setApproved(true)
+
+        if (checkPops()){
+          postTransaction()
+          setApprovedApplication(application)
+          setApproved(true)
+        }
       }
     }
   }
@@ -193,8 +199,6 @@ export default () => {
       return await postApi('post-newstatus-occupancy', { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(ID) })
     }
   }
-
-
 
   const updateOp = async (division: string) => {
     if (division === 'electrical') {
@@ -231,6 +235,13 @@ export default () => {
     for (let i = 0; i < response.result.length; i++) {
       await postApi('post-pops', { data: application, data2: formattedDate, data3: customerid, data4: customerName, data5: location, data6: codeList[i], data7: amountList[i], data8: assessor(), data9: formattedDatewithTime, data10: lguList[i], data11: dpwhList[i], data12: boList[i], data13: PUBLICIP })
     }
+  }
+
+  const checkPops = async (application string) => {
+    const response = await getApi('check-popsrecord', application)
+    const result = response.result[0]
+
+    return result > 0
   }
 
   // const calculateAmounts = () => {
