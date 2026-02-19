@@ -151,8 +151,9 @@ export default () => {
 
       if (updateOrderofpayment) {
         postPops(division, application)
+        const popsResult = await checkPops(application)
 
-        if (checkPops()) {
+        if (popsResult) {
           postTransaction()
           setApprovedApplication(application)
           setApproved(true)
@@ -177,8 +178,9 @@ export default () => {
 
       if (updateOrderofpayment) {
         postPops(division, application)
+        const popsResult = await checkPops(application)
 
-        if (checkPops()){
+        if (popsResult) {
           postTransaction()
           setApprovedApplication(application)
           setApproved(true)
