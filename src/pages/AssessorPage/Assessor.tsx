@@ -507,8 +507,8 @@ export default () => {
   }
 
   const saveConfig = async () => {
-    if (configNewName() !== '') await saveNewName(parseInt(employeeId()), configNewName())
-    if (configNewPassword() !== '') await saveNewPassword(parseInt(employeeId()), configNewEncPassword())
+    if (configNewName() !== '') await saveNewName(parseInt(employeeId().toString()), configNewName())
+    if (configNewPassword() !== '') await saveNewPassword(parseInt(employeeId().toString()), configNewEncPassword())
 
     setConfigNotification(true)
   }
