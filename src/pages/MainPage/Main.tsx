@@ -237,9 +237,9 @@ export default () => {
     }
   }
 
-  const checkPops = async (application string) => {
+  const checkPops = async (application: string) => {
     const response = await getApi('check-popsrecord', application)
-    const result = response.result[0]
+    const result = response.result
 
     return result > 0
   }
