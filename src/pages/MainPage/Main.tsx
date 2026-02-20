@@ -172,6 +172,8 @@ export default () => {
       await postPops(division, application)
       const popsResult = await checkPops(application)
 
+      console.log('popsResult', popsResult)
+
       if (popsResult) {
         signed = await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT APPROVED AND SIGNED', '172', 'OCCOPAPPROVEDSIGNED', 1)
         updateDocflow(division, application, 'FOR OCCUPANCY RECOMMENDING APPROVAL')
