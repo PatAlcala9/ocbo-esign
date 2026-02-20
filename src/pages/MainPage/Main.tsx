@@ -251,7 +251,7 @@ export default () => {
 
   const checkPops = async (application: string) => {
     const response = await getApi('check-popsrecord', application)
-    const result = response.result
+    const result = response
 
     return parseInt(result) > 0
   }
