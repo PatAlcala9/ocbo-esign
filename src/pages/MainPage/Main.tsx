@@ -172,6 +172,8 @@ export default () => {
       await postPops(division, application)
       const popsResult = await checkPops(application)
 
+      console.log('popsResult', popsResult)
+
       if (popsResult) {
         signed = await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT APPROVED AND SIGNED', '172', 'OCCOPAPPROVEDSIGNED', 1)
         updateDocflow(division, application, 'FOR OCCUPANCY RECOMMENDING APPROVAL')
@@ -251,7 +253,7 @@ export default () => {
 
   const checkPops = async (application: string) => {
     const response = await getApi('check-popsrecord', application)
-    const result = response.result
+    const result = response
 
     return parseInt(result) > 0
   }
