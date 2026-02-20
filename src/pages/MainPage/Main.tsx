@@ -141,7 +141,7 @@ export default () => {
     }
 
     if (division === 'electrical') {
-      postPops(division, application)
+      await postPops(division, application)
       const popsResult = await checkPops(application)
 
       if (popsResult) {
@@ -169,7 +169,7 @@ export default () => {
       const additionalResult = await getApi('check-bldgadditional-approval', application)
       bldgadditional = additionalResult > 0
 
-      postPops(division, application)
+      await postPops(division, application)
       const popsResult = await checkPops(application)
 
       if (popsResult) {
