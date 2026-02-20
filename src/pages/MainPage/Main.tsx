@@ -253,7 +253,7 @@ export default () => {
     const response = await getApi('check-popsrecord', application)
     const result = response.result
 
-    return result > 0
+    return parseInt(result) > 0
   }
 
   // const calculateAmounts = () => {
