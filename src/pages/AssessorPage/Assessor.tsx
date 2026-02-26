@@ -450,12 +450,12 @@ export default () => {
   const postTransaction = async (application: string) => {
     const id = await geteSignId(employeeId())
     const today = await getDateTime()
-    const formatedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
+    const formattedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
 
     await postApi('post-esigntransaction', {
       data: parseInt(id, 10),
       data2: application,
-      data3: formatedDate,
+      data3: formattedDate,
     })
   }
 
