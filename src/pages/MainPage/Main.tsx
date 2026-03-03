@@ -62,6 +62,7 @@ export default () => {
   const [configNotification, setConfigNotification] = createSignal(false)
   const [isIncomplete, setIsIncomplete] = createSignal(false)
   const [isLoading, setIsLoading] = createSignal(false)
+  const [loadingText, setLoadingText] = createSignal('')
 
   let bldgadditional = false
 
@@ -98,6 +99,7 @@ export default () => {
       return
     }
     setIsLoading(true)
+    setLoadingText('Downloading Data')
 
     await getPassword()
 
@@ -165,6 +167,9 @@ export default () => {
       setErrorMessage('No Connection on Server')
       return
     }
+
+    setIsLoading(true)
+    setLoadingText('Processing Data')
 
     if (division === 'electrical') {
       // const isPaid = BACKEND.includes('localhost') ? await checkStatusPopsLocal(application) : await statusPopsOp(application)
@@ -253,6 +258,7 @@ export default () => {
         setErrorMessage('Error on posting on POPS Server, please try again')
         return
       }
+      setIsLoading(false)
     }
   }
 
@@ -770,7 +776,7 @@ export default () => {
                     <Padding top={2} bottom={0} right={10} left={10}>
                       <Column gap={1}>
                         <AiOutlineLoading3Quarters class="loading-spinner" size={42} opacity={0.8} />
-                        <span>Downloading Data</span>
+                        <span>{loadingText()}</span>
                       </Column>
                     </Padding>
                   </Show>
