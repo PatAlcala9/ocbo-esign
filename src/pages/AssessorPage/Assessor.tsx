@@ -271,6 +271,7 @@ export default () => {
           setApplicationListBuilding(filteredApplications)
           setNameListBuilding(filteredNames)
         }
+        setIsLoading(false)
         return
       }
 
