@@ -172,9 +172,6 @@ export default () => {
     setLoadingText('Processing Data')
 
     if (division === 'electrical') {
-      // const isPaid = BACKEND.includes('localhost') ? await checkStatusPopsLocal(application) : await statusPopsOp(application)
-      // let isPaid
-
       if (BACKEND.includes('localhost')) {
         const status = await checkStatusPopsLocal(application)
         if (status.result > 0) popsExist = true
