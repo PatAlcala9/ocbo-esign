@@ -34,10 +34,10 @@
     "solidjs-use": "^2.3.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.5",
+    "@biomejs/biome": "^2.4.6",
     "@nanostores/solid": "^1.1.1",
     "@types/crypto-js": "^4.2.2",
-    "@types/node": "^24.11.0",
+    "@types/node": "^24.11.2",
     "sass-embedded": "^1.97.3",
     "typescript": "~5.8.3",
     "vite": "^7.3.1",
