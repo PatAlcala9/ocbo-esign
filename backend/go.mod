@@ -1,6 +1,6 @@
 module ocbo-esign-backend
 
-go 1.26.0
+go 1.26.1
 
 require (
 	github.com/gin-contrib/cors v1.7.6
