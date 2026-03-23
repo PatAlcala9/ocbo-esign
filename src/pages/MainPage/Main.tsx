@@ -404,12 +404,12 @@ export default () => {
     }
   }
 
-  const checkPops = async (application: string) => {
-    const response = await getApi('check-popsrecord', application)
-    const result = response
+  // const checkPops = async (application: string) => {
+  //   const response = await getApi('check-popsrecord', application)
+  //   const result = response
 
-    return parseInt(result) > 0
-  }
+  //   return parseInt(result) > 0
+  // }
 
   // const calculateAmounts = () => {
   //   const amounts: string[] = amountList()
