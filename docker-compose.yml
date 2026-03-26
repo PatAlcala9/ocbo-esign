@@ -1,6 +1,7 @@
 services:
-  e-sign:
-    container_name: e-sign
+  esign:
+    container_name: esign
+    image: ocbo/esign:latest
     restart: unless-stopped
     build:
       context: .
