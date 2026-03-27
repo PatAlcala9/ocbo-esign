@@ -3,7 +3,7 @@ Description=OCBO e-Sign
 
 [Container]
 ContainerName=esign
-Image=localhost/esign_e-sign
+Image=localhost/esign:latest
 PublishPort=8089:8080
 
 [Service]
