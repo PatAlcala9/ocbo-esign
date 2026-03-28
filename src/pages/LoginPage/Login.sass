@@ -26,10 +26,39 @@
 
   &__title
     font-weight: bold
-    padding: 0 0 0.25rem 0
+    font-size: 1.25rem
+    padding: 0 0 0.5rem 0
 
   &__info
     padding: 0 0 0.15rem 0
+
+  &__subinfo
+    padding: 0 0 0.15rem 4.45rem
+    font-size: 0.75rem
+
+    &__last
+      @extend .modal-tooltip__subinfo
+      padding: 0 0 .55rem 4.45rem
+
+  &__category
+    padding: 0.15rem 0.55rem
+    border-radius: 0.5rem
+    background-color: #000000
+    font-size: 0.65rem
+    width: 3.25rem
+    text-align: center
+
+    &__red
+      @extend .modal-tooltip__category
+      background-color: #731313
+
+    &__green
+      @extend .modal-tooltip__category
+      background-color: #13731b
+
+    &__yellow
+      @extend .modal-tooltip__category
+      background-color: #6b7313
 
   &__note
     font-weight: bold
