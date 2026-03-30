@@ -413,6 +413,7 @@ export default () => {
         await updateOpForApproval(division, application)
         setLoadingText('Processing for Re-approval')
         await clearEsignTransactions(application)
+        await clearEsignLock(application)
       } else if (division === 'occupancy') {
         await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT VOIDED', '174', 'OCCOPVOIDED', 1)
         //UNFINISH
@@ -579,6 +580,18 @@ export default () => {
     if (parseInt(check) > 0) {
       deleteTran = await deleteApi('delete-esigntransactions', { data: application })
       return deleteTran
+    } else {
+      return 0
+    }
+  }
+
+  const clearEsignLock = async (application: string) => {
+    let deleteLock
+    const check = await getApi('check-esignlock', application)
+
+    if (parseInt(check) > 0) {
+      deleteLock = await deleteApi('delete-esignlock', { data: application })
+      return deleteLock
     } else {
       return 0
     }
