@@ -1,6 +1,6 @@
 import { useNavigate } from '@solidjs/router'
 import { IoChevronBack } from 'solid-icons/io'
-import { createEffect, createSignal } from 'solid-js'
+import { createEffect, createSignal, onMount } from 'solid-js'
 import { Show } from 'solid-js/web'
 import { Box, Button, Column, Combobox, Display, Input, Link, Logo, Modal, Padding, Page, Radio, Row, Clickable } from '../../components'
 import { _employeeId, _employeeName } from '../../stores/employee'
@@ -77,9 +77,19 @@ export default () => {
     sessionStorage.setItem('name', _employeeName.get())
   }
 
+  const closeChangesNotification = () => {
+    setOpenChanges(false)
+    sessionStorage.setItem('auto_open_changes', 'false')
+  }
+
   createEffect(() => {
     if (role() === 'Approver') setName(APPROVERNAME)
     else if (role() !== 'Approver' && name() === APPROVERNAME) setName('')
+  })
+
+  onMount(() => {
+    const auto = sessionStorage.getItem('auto_open_changes')
+    if (!auto) setOpenChanges(true)
   })
 
   return (
@@ -272,64 +282,62 @@ export default () => {
         </Modal>
       </div>*/}
 
-      <div onClick={() => setOpenChanges(false)}>
-        <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="35rem">
+      <div onClick={closeChangesNotification}>
+        <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
+          <h3 class="modal-h3">Changelog</h3>
+          <h5 class="modal-h5">Latest update: March 30, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
               <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Login</span>
                 <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__red">Removed</span>
+                  <span class="modal-tooltip__category__red">Removal</span>
                   <span class="modal-tooltip__info">Removed version selection of encryption.</span>
                 </Row>
 
-                <span class="modal-tooltip__subinfo">* All active users are using version 2.</span>
+                <span class="modal-tooltip__subinfo">* All active users are already using version 2; selection is no longer needed.</span>
               </div>
-              
+
               <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Both Printing and Approval</span>
                 <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__yellow">Info</span>
+                  <span class="modal-tooltip__category__yellow">Explain</span>
                   <span class="modal-tooltip__info">Loading</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* Clicking too fast lead to .</span>
-                <span class="modal-tooltip__subinfo__last">* Use this if the original order of payment is lost.</span>
+                <span class="modal-tooltip__subinfo">* To prevent double entry and incomplete transactions.</span>
+                <span class="modal-tooltip__subinfo">* Clicking on another application while background processes are still actively running</span>
+                <span class="modal-tooltip__subinfo modal-tooltip__nextline">was the main cause of transaction problems.</span>
+                <span class="modal-tooltip__subinfo__last">* Adding loading screen was the fix.</span>
               </div>
 
               <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Printing</span>
                 <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__yellow">Info</span>
+                  <span class="modal-tooltip__category__yellow">Explain</span>
                   <span class="modal-tooltip__info">Reprint (No Change)</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* Reprints a duplicate of the order of payment without any changes to its data.</span>
-                <span class="modal-tooltip__subinfo__last">* Use this if the original order of payment is lost.</span>
+                <span class="modal-tooltip__subinfo">* Reprints a duplicate of Order of Payment without any changes to its data.</span>
+
+                <span class="modal-tooltip__subinfo__last modal-tooltip__bold">* Use this if the original Order of Payment is lost or you want to print an extra copy.</span>
 
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
                   <span class="modal-tooltip__info">Void (Back to Approval)</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* Returns the application back to approval.</span>
-                <span class="modal-tooltip__subinfo">* Deletes the existing order of payment to make room for the newly generated one.</span>
-                <span class="modal-tooltip__subinfo">* All applications listed are unpaid and safe to remove.</span>
-                <span class="modal-tooltip__subinfo">* Use this if duplicate values occur or there is any mistake in its data.</span>
+                <span class="modal-tooltip__subinfo">* All listed applications are unpaid and can be safely re-approved.</span>
+                <span class="modal-tooltip__subinfo modal-tooltip__bold">* Use this if duplicate values occur or there is any mistake in its data.</span>
               </div>
 
               <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Approval</span>
                 <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__yellow">Info</span>
-                  <span class="modal-tooltip__info">Data Lock</span>
-                </Row>
-                <span class="modal-tooltip__subinfo">* To avoid .</span>
-                <span class="modal-tooltip__subinfo">* Use this if the original order of payment is lost.</span>
-                
-                <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
-                  <span class="modal-tooltip__info">Data Lock</span>
+                  <span class="modal-tooltip__info">Order of Payment Data Lock</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* To avoid .</span>
-                <span class="modal-tooltip__subinfo">* Use this if the original order of payment is lost.</span>
+                <span class="modal-tooltip__subinfo">* An encrypted copy of the Order of Payment is created when approved.</span>
+                <span class="modal-tooltip__subinfo">* Protection against alteration of data after approval.</span>
+                <span class="modal-tooltip__subinfo">* If the Order of Payment is voided and re-approved, locked data will be overridden.</span>
               </div>
 
               <Row>
