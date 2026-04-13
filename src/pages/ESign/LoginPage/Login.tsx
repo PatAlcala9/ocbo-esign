@@ -2,9 +2,9 @@ import { useNavigate } from '@solidjs/router'
 import { IoChevronBack } from 'solid-icons/io'
 import { createEffect, createSignal, onMount } from 'solid-js'
 import { Show } from 'solid-js/web'
-import { Box, Button, Column, Combobox, Display, Input, Link, Logo, Modal, Padding, Page, Radio, Row, Clickable } from '../../components'
-import { _employeeId, _employeeName } from '../../stores/employee'
-import { checkConnection, getApi, securePassword } from '../../utils/functions'
+import { Box, Button, Column, Combobox, Display, Input, Link, Logo, Modal, Padding, Page, Radio, Row, Clickable } from '../../../components'
+import { _employeeId, _employeeName } from '../../../stores/employee'
+import { checkConnection, getApi, securePassword } from '../../../utils/functions'
 // import { VsQuestion } from 'solid-icons/vs'
 import './Login.sass'
 
@@ -21,7 +21,7 @@ export default () => {
   const [errorMessage, setErrorMessage] = createSignal('')
   const [connected, setConnected] = createSignal(true)
   // const [encryptionVersion, setEncryptionVersion] = createSignal('v2')
-  const [openTooltip, setOpenTooltip] = createSignal(false)
+  // const [openTooltip, setOpenTooltip] = createSignal(false)
   const [openChanges, setOpenChanges] = createSignal(false)
 
   const login = async () => {
@@ -89,7 +89,7 @@ export default () => {
 
   onMount(() => {
     const auto = sessionStorage.getItem('auto_open_changes')
-    if (!auto) setOpenChanges(true)
+    if (!auto) setOpenChanges(false)
   })
 
   return (

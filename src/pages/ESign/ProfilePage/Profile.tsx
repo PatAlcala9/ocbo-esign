@@ -1,7 +1,7 @@
 import './Profile.sass'
-import { Logo, Link, Page, Row, Padding, Column, Box } from '../../components'
+import { Logo, Link, Page, Row, Padding, Column, Box } from '../../../components'
 import { IoChevronBack } from 'solid-icons/io'
-import { _employeeName, _employeeId } from '../../stores/employee'
+import { _employeeName, _employeeId } from '../../../stores/employee'
 
 export default () => (
   <>
@@ -29,9 +29,9 @@ export default () => (
             <Row content='left'>
               <Box curved thickness={2} padding="2.25rem" color="#253849be" background="#04040660" width='500px'>
                 <Column> Username:
-               <span>Username:</span>
-               </Column>
-              
+                  <span>Username:</span>
+                </Column>
+
 
               </Box>
             </Row>

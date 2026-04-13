@@ -5,12 +5,12 @@ import dayjs from 'dayjs'
 import { IoChevronBack } from 'solid-icons/io'
 import { createEffect, createSignal } from 'solid-js'
 import { Show } from 'solid-js/web'
-import { Box, Button, Column, Combobox, Display, Input, Link, Logo, Modal, Padding, Page, QR, Row } from '../../components'
-import { checkConnection, getApi, postApi } from '../../utils/functions'
+import { Box, Button, Column, Combobox, Display, Input, Link, Logo, Modal, Padding, Page, QR, Row } from '../../../components'
+import { checkConnection, getApi, postApi } from '../../../utils/functions'
 import './Register.sass'
 
 export default () => {
-  const APPROVERNAME = sessionStorage.getItem('head')
+  const APPROVERNAME = sessionStorage.getItem('head')!
   const assessors = JSON.parse(sessionStorage.getItem('assessors')!)
   const roles = ['ASSESSOR', 'APPROVER']
 
