@@ -3,11 +3,9 @@ import { Suspense } from 'solid-js/web'
 
 const App: Component<{ children: Element }> = (props) => {
   return (
-    <>
-      <main>
-        <Suspense>{props.children}</Suspense>
-      </main>
-    </>
+    <main>
+      <Suspense>{props.children}</Suspense>
+    </main>
   )
 }
 
