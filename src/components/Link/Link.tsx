@@ -1,5 +1,4 @@
 import './Link.sass'
-// import { A } from '@solidjs/router'
 
 interface Props {
   to: string
