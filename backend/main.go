@@ -223,6 +223,35 @@ func connect() {
 				"result":  array,
 				"result2": array2,
 			})
+			
+		case "get-listopapproval-mechanical":
+			var result2 string
+
+			array := []string{}
+			array2 := []string{}
+
+			results, err := db.Query(`SELECT IFNULL(m.mechApplicationNo, '') AS result, IF(c.firstName IS NULL OR c.firstName = '', c.lastName, CONCAT(c.firstName, ' ', IF(c.middleInitial IS NULL OR c.middleInitial = '', '', CONCAT(c.middleInitial, '. ')), c.lastName) ) AS result2
+			                          FROM mechanical m JOIN customer c ON m.customerid = c.customerid JOIN mechanicaldocflowtxn md ON m.mechanicalid = md.mechanicalid JOIN (SELECT mechanicalid, MAX(mechanicaldocflowtxnid) AS latest_mechanicaldocflowtxnid FROM mechanicaldocflowtxn GROUP BY mechanicalid) latest_doc ON md.mechanicalid = latest_doc.mechanicalid AND md.mechanicaldocflowtxnid = latest_doc.latest_mechanicaldocflowtxnid
+																WHERE remarks = ? AND is_approve = 0 ORDER BY md.txndate DESC`, "FOR MECHANICAL ORDER OF PAYMENT APPROVAL")
+			if err != nil {
+				c.AbortWithError(http.StatusBadRequest, err)
+				c.String(http.StatusBadRequest, err.Error())
+				return
+			}
+			for results.Next() {
+				err = results.Scan(&result, &result2)
+				if err != nil {
+					c.AbortWithError(http.StatusBadRequest, err)
+					c.String(http.StatusBadRequest, err.Error())
+					return
+				}
+				array = append(array, result)
+				array2 = append(array2, result2)
+			}
+			c.JSON(http.StatusOK, gin.H{
+				"result":  array,
+				"result2": array2,
+			})
 
 		case "get-listopprinting-building":
 			var result2 string
@@ -951,6 +980,46 @@ func connect() {
 				"result5": array5,
 				"result6": array6,
 			})
+			
+		case "get-opdetails-mechanical":
+			var result2, result3, result4, result5, result6 string
+			array := []string{}
+			array2 := []string{}
+			array3 := []string{}
+			array4 := []string{}
+			array5 := []string{}
+			array6 := []string{}
+
+			results, err := db.Query(`SELECT IFNULL(m.locationofmech, '') AS result, CONCAT(IFNULL(m.typeofoccupancy, ''), ' - ', IFNULL(m.scopeofwork, '')) AS result2, IFNULL(em.employeename, '') AS result3, IFNULL(o.amount, '') AS result4, IFNULL(o.opDate, '') AS result5, IFNULL(m.mechanicalid, 0) AS result6 
+			                          FROM mechanical m JOIN mechanical_orderofpayment o ON m.mechanicalid = o.mechanicalid JOIN employee em ON o.assessedbyid = em.employeeid
+																WHERE m.mechApplicationNo = ?`, data)
+			if err != nil {
+				c.AbortWithError(http.StatusBadRequest, err)
+				c.String(http.StatusBadRequest, err.Error())
+				return
+			}
+			for results.Next() {
+				err = results.Scan(&result, &result2, &result3, &result4, &result5, &result6)
+				if err != nil {
+					c.AbortWithError(http.StatusBadRequest, err)
+					c.String(http.StatusBadRequest, err.Error())
+					return
+				}
+				array = append(array, result)
+				array2 = append(array2, result2)
+				array3 = append(array3, result3)
+				array4 = append(array4, result4)
+				array5 = append(array5, result5)
+				array6 = append(array6, result6)
+			}
+			c.JSON(http.StatusOK, gin.H{
+				"result":  array,
+				"result2": array2,
+				"result3": array3,
+				"result4": array4,
+				"result5": array5,
+				"result6": array6,
+			})
 
 		case "get-paymentname":
 			err := db.QueryRow("SELECT IFNULL(accountdescription, '') AS result FROM ref_bldgcomputationsheet WHERE ref_bldgcomputationsheetid = ?", data).Scan(&result)
@@ -1301,6 +1370,56 @@ func connect() {
 				"result8": array8,
 				"result9": array9,
 			})
+			
+		case "get-popsdetails-mechanical":
+			var result2, result3, result4, result5, result6, result7, result8, result9 string
+			array := []string{}
+			array2 := []string{}
+			array3 := []string{}
+			array4 := []string{}
+			array5 := []string{}
+			array6 := []string{}
+			array7 := []string{}
+			array8 := []string{}
+			array9 := []string{}
+
+			results, err := db.Query(`SELECT IFNULL(m.mechApplicationNo, '') AS result, IFNULL(c.customerid, 0) AS result2, IFNULL(IF(c.firstName IS NULL OR c.firstName = '', c.lastName, CONCAT(c.firstName, ' ', IF(c.middleInitial IS NULL OR c.middleInitial = '', '', CONCAT(c.middleInitial, '. ')), c.lastName)), '') AS result3,
+			                          IFNULL(m.locationofmech, '') AS result4, IFNULL(op.amount, '') AS result5, IFNULL(op.amt_Gflgu, '') AS result6, IFNULL(op.amt_Gfdpwh, '') AS result7, IFNULL(op.amt_Tfbo, '') AS result8, IFNULL(ref.accountcode, '') AS result9
+																FROM mechanical m JOIN customer c ON m.customerid = c.customerid JOIN mechanical_orderofpayment op ON m.mechanicalid = op.mechanicalid JOIN ref_bldgcomputationsheet ref ON op.ref_bldgcomputationsheetid = ref.ref_bldgcomputationsheetid
+																WHERE m.mechanicalid = (SELECT mechanicalid FROM mechanical WHERE mechApplicationNo = ?)`, data)
+			if err != nil {
+				c.AbortWithError(http.StatusBadRequest, err)
+				c.String(http.StatusBadRequest, err.Error())
+				return
+			}
+			for results.Next() {
+				err = results.Scan(&result, &result2, &result3, &result4, &result5, &result6, &result7, &result8, &result9)
+				if err != nil {
+					c.AbortWithError(http.StatusBadRequest, err)
+					c.String(http.StatusBadRequest, err.Error())
+					return
+				}
+				array = append(array, result)
+				array2 = append(array2, result2)
+				array3 = append(array3, result3)
+				array4 = append(array4, result4)
+				array5 = append(array5, result5)
+				array6 = append(array6, result6)
+				array7 = append(array7, result7)
+				array8 = append(array8, result8)
+				array9 = append(array9, result9)
+			}
+			c.JSON(http.StatusOK, gin.H{
+				"result":  array,
+				"result2": array2,
+				"result3": array3,
+				"result4": array4,
+				"result5": array5,
+				"result6": array6,
+				"result7": array7,
+				"result8": array8,
+				"result9": array9,
+			})
 
 		case "check-bldgadditional-approval":
 			err := db.QueryRow("SELECT COUNT(building_orderofpaymentid) AS result FROM building_orderofpayment WHERE occupancyid = (SELECT occupancyid FROM occupancy WHERE controlNo = ?) AND for_approval = 1 AND is_approve = 0 AND popstransmitted = 0 AND is_paid = 0 AND is_delete = 0", data).Scan(&result)
@@ -1454,9 +1573,31 @@ func connect() {
 			c.JSON(http.StatusOK, gin.H{
 				"result": result,
 			})
+			
+		case "get-opdata-occupancy":
+				err := db.QueryRow(`SELECT IFNULL(CONCAT(occupancyid, '-', assessedbyid, '-', reviewedbyid, '-', SUM(ref_bldgcomputationsheetid), '-', SUM(amount)),'') AS result FROM occupancy_orderofpayment WHERE occupancyid = (SELECT occupancyid FROM occupancy WHERE controlNo = ?)`, data).Scan(&result)
+				if err != nil {
+					c.AbortWithError(http.StatusBadRequest, err)
+					c.String(http.StatusBadRequest, err.Error())
+					return
+				}
+				c.JSON(http.StatusOK, gin.H{
+					"result": result,
+				})
 
 		case "get-opdata-electrical":
 			err := db.QueryRow(`SELECT IFNULL(CONCAT(electricalid, '-', assessedbyid, '-', reviewedbyid, '-', SUM(ref_bldgcomputationsheetid), '-', SUM(amount)),'') AS result FROM electrical_orderofpayment_new WHERE electricalid = (SELECT electricalid FROM electrical WHERE electricalNo = ?)`, data).Scan(&result)
+			if err != nil {
+				c.AbortWithError(http.StatusBadRequest, err)
+				c.String(http.StatusBadRequest, err.Error())
+				return
+			}
+			c.JSON(http.StatusOK, gin.H{
+				"result": result,
+			})
+			
+		case "get-opdata-mechanical":
+			err := db.QueryRow(`SELECT IFNULL(CONCAT(mechanicalid, '-', assessedbyid, '-', reviewedbyid, '-', SUM(ref_bldgcomputationsheetid), '-', SUM(amount)),'') AS result FROM mechanical_orderofpayment WHERE mechanicalid = (SELECT mechanicalid FROM mechanical WHERE mechApplicationNo = ?)`, data).Scan(&result)
 			if err != nil {
 				c.AbortWithError(http.StatusBadRequest, err)
 				c.String(http.StatusBadRequest, err.Error())
@@ -1830,6 +1971,56 @@ func connect() {
 		}
 
 	})
+	
+	router.POST("/api/post-newstatus-mechanical", middleware.TokenChecker(), func(c *gin.Context) {
+		type NewstatusData struct {
+			Data  int    `json:"data"`  //mechanicalid
+			Data2 string `json:"data2"` //txndate
+			Data3 string `json:"data3"` //remarks
+			Data4 string `json:"data4"` //is_tag
+			Data5 string `json:"data5"` //tagword
+			Data6 int    `json:"data6"` //is_approve
+			Data7 int    `json:"data7"` //employeeid
+		}
+		var newstatusData NewstatusData
+		if err := c.ShouldBindJSON(&newstatusData); err != nil {
+			c.String(http.StatusBadRequest, "Invalid request body")
+			return
+		}
+
+		c.Writer.Header().Set("X-XSS-Protection", "1; mode=block")
+		c.Writer.Header().Set("X-Content-Type-Options", "nosniff")
+		c.Writer.Header().Set("X-DNS-Prefetch-Control", "off")
+		c.Writer.Header().Set("X-Frame-Options", "DENY")
+		c.Writer.Header().Set("X-Download-Options", "noopen")
+		c.Writer.Header().Set("Referrer-Policy", "no-referrer")
+		c.Writer.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self';")
+		c.Writer.Header().Set("X-Server", "OCBO Server")
+
+		dbpost, err := db.Prepare(`INSERT INTO mechanicaldocflowtxn (mechanicaldocflowtxnid, mechanicalid, txndate, remarks, is_tag, tagword, is_approve, employeeid, is_delete) 
+                              VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, 0)`)
+		if err != nil {
+			panic(err.Error())
+		}
+		defer dbpost.Close()
+
+		exec, err := dbpost.Exec(newstatusData.Data, newstatusData.Data2, newstatusData.Data3, newstatusData.Data4, newstatusData.Data5, newstatusData.Data6, newstatusData.Data7)
+		if err != nil {
+			panic(err.Error())
+		}
+
+		affect, err := exec.RowsAffected()
+		if err != nil {
+			panic(err.Error())
+		}
+
+		if affect > 0 {
+			c.String(http.StatusOK, "Success on Setting New Status")
+		} else {
+			c.String(http.StatusInternalServerError, "Failed on Setting New Status")
+		}
+
+	})
 
 	router.POST("/api/update-docflow-occupancy", middleware.TokenChecker(), func(c *gin.Context) {
 		type UpdateDocflowData struct {
@@ -1881,6 +2072,55 @@ func connect() {
 	})
 
 	router.POST("/api/update-docflow-electrical", middleware.TokenChecker(), func(c *gin.Context) {
+		type UpdateDocflowData struct {
+			Data  string `json:"data"`
+			Data2 string `json:"data2"`
+		}
+		var updateDocflowData UpdateDocflowData
+		if err := c.ShouldBindJSON(&updateDocflowData); err != nil {
+			c.String(http.StatusBadRequest, "Invalid request body")
+			return
+		}
+
+		c.Writer.Header().Set("X-XSS-Protection", "1; mode=block")
+		c.Writer.Header().Set("X-Content-Type-Options", "nosniff")
+		c.Writer.Header().Set("X-DNS-Prefetch-Control", "off")
+		c.Writer.Header().Set("X-Frame-Options", "DENY")
+		c.Writer.Header().Set("X-Download-Options", "noopen")
+		c.Writer.Header().Set("Referrer-Policy", "no-referrer")
+		c.Writer.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self';")
+		c.Writer.Header().Set("X-Server", "OCBO Server")
+
+		dbpost, err := db.Prepare("UPDATE electricaldocflowtxn SET is_approve = 1 WHERE remarks = ? AND electricalid = (SELECT electricalid FROM electrical WHERE electricalNo = ?)")
+		if err != nil {
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, "Internal Server Error")
+			return
+		}
+		defer dbpost.Close()
+
+		exec, err := dbpost.Exec(updateDocflowData.Data, updateDocflowData.Data2)
+		if err != nil {
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, "Internal Server Error")
+			return
+		}
+
+		affect, err := exec.RowsAffected()
+		if err != nil {
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, "Internal Server Error")
+			return
+		}
+
+		if affect > 0 {
+			c.String(http.StatusOK, "Success on Updating Docflow on Electrical")
+		} else {
+			c.String(http.StatusInternalServerError, "Failed on Updating Docflow on Electrical")
+		}
+	})
+	
+	router.POST("/api/update-docflow-mechanical", middleware.TokenChecker(), func(c *gin.Context) {
 		type UpdateDocflowData struct {
 			Data  string `json:"data"`
 			Data2 string `json:"data2"`
