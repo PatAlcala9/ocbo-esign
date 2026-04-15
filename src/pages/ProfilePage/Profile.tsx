@@ -1,7 +1,7 @@
 import './Profile.sass'
-import { Logo, Link, Page, Row, Padding, Column, Box } from '../../../components'
+import { Logo, Link, Page, Row, Padding, Column, Box } from '../../components'
 import { IoChevronBack } from 'solid-icons/io'
-import { _employeeName, _employeeId } from '../../../stores/employee'
+import { _employeeName, _employeeId } from '../../stores/employee'
 
 export default () => (
   <>

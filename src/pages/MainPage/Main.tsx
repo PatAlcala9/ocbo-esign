@@ -6,8 +6,8 @@ import { FiLogOut } from 'solid-icons/fi'
 import { VsRefresh } from 'solid-icons/vs'
 import { createEffect, createSignal, onMount } from 'solid-js'
 import { Show } from 'solid-js/web'
-import { Box, Button, Clickable, Column, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row } from '../../../components/'
-import { checkConnection, deleteApi, getApi, getApiMulti, getDateTime, lockData, postApi, saveNewName, saveNewPassword, securePassword, voidPopsApi, voidApi, statusPopsApi } from '../../../utils/functions'
+import { Box, Button, Clickable, Column, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row } from '../../components/'
+import { checkConnection, deleteApi, getApi, getApiMulti, getDateTime, lockData, postApi, saveNewName, saveNewPassword, securePassword, voidPopsApi, voidApi, statusPopsApi } from '../../utils/functions'
 import { AiOutlineLoading3Quarters } from 'solid-icons/ai'
 import { RiDocumentFileCloseFill } from 'solid-icons/ri'
 import './Main.sass'
@@ -41,6 +41,8 @@ export default () => {
   const [nameListElectrical, setNameListElectrical] = createSignal<string[]>([])
   const [applicationListOccupancy, setApplicationListOccupancy] = createSignal<string[]>([])
   const [nameListOccupancy, setNameListOccupancy] = createSignal<string[]>([])
+  const [applicationListMechanical, setApplicationListMechanical] = createSignal<string[]>([])
+  const [nameListMechanical, setNameListMechanical] = createSignal<string[]>([])
 
   const [errorMessage, setErrorMessage] = createSignal('')
   const [connected, setConnected] = createSignal(true)
@@ -75,6 +77,10 @@ export default () => {
     const responseO = await getApiMulti('get-listopapproval-occupancy')
     setApplicationListOccupancy(responseO.result)
     setNameListOccupancy(responseO.result2)
+
+    const responseM = await getApiMulti('get-listopapproval-mechanical')
+    setApplicationListMechanical(responseM.result)
+    setNameListMechanical(responseM.result2)
   }
 
   const getListForApprovalElectrical = async () => {
@@ -87,6 +93,12 @@ export default () => {
     const responseO = await getApiMulti('get-listopapproval-occupancy')
     setApplicationListOccupancy(responseO.result)
     setNameListOccupancy(responseO.result2)
+  }
+
+  const getListForApprovalMechanical = async () => {
+    const responseM = await getApiMulti('get-listopapproval-mechanical')
+    setApplicationListMechanical(responseM.result)
+    setNameListMechanical(responseM.result2)
   }
 
   const load = async (division: string) => {
@@ -103,9 +115,10 @@ export default () => {
 
     if (division === 'electrical') {
       await getListForApprovalElectrical()
-    }
-    if (division === 'occupancy') {
+    } else if (division === 'occupancy') {
       await getListForApprovalOccupancy()
+    } else if (division === 'mechanical') {
+      await getListForApprovalMechanical()
     } else {
       await getListForApproval()
     }
@@ -113,12 +126,16 @@ export default () => {
   }
 
   const getopdetails = async (division: string, applicationNo: string) => {
-    let op
-    if (division === 'electrical') {
-      op = await getApiMulti('get-opdetails-electrical', applicationNo)
-    } else if (division === 'occupancy') {
-      op = await getApiMulti('get-opdetails-occupancy', applicationNo)
-    }
+    // let op
+    // if (division === 'electrical') {
+    //   op = await getApiMulti('get-opdetails-electrical', applicationNo)
+    // } else if (division === 'occupancy') {
+    //   op = await getApiMulti('get-opdetails-occupancy', applicationNo)
+    // } else if (division === 'mechanical') {
+    //   op = await getApiMulti('get-opdetails-mechanical', applicationNo)
+    // }
+
+    const op = await getApiMulti(`get-opdetails-${division}`, applicationNo)
 
     if (isDetailsComplete(op.result, op.result2, op.result3, op.result4, op.result5, op.result6)) {
       setIsIncomplete(false)
@@ -251,6 +268,23 @@ export default () => {
           setApprovedApplication(application)
           setApproved(true)
         }
+      } else if (division === 'mechanical') {
+        setLoadingText(`Pushing ${application} for printing`)
+        signed = await setNewStatus(division, 'MECHANICAL ORDER OF PAYMENT APPROVED AND SIGNED', '175', 'MECHCOPAPPROVEDSIGNED', 1)
+
+        updateDocflow(division, application, 'FOR MECHANICAL ORDER OF PAYMENT APPROVAL')
+        if (!signed) return
+
+        forprinting = await setNewStatus(division, 'FOR MECHANICAL ORDER OF PAYMENT PRINTING', '112', 'MECHOPPRINT', 0)
+        if (!forprinting) return
+
+        updateOrderofpayment = await updateOp(division)
+
+        if (updateOrderofpayment) {
+          postTransaction()
+          setApprovedApplication(application)
+          setApproved(true)
+        }
       }
     } else {
       setIsLoading(false)
@@ -327,15 +361,19 @@ export default () => {
 
     if (division === 'electrical') {
       forassessment = await setNewStatus(division, 'FOR ELECTRICAL ASSESSMENT', '88', 'ELECASSESSMENT', 0)
-    } else {
+    } else if (division === 'occupancy') {
       forassessment = await setNewStatus(division, 'OCCUPANCY ASSESSMENT', '21', 'OCASSESSMENT', 0)
+    } else if (division === 'mechanical') {
+      forassessment = await setNewStatus(division, 'FOR MECHANICAL ASSESSMENT', '105', 'MECHASSESSMENT', 0)
     }
     if (!forassessment) return
 
     if (division === 'electrical') {
       updateDocflow(division, application, 'FOR ELECTRICAL ORDER OF PAYMENT APPROVAL')
-    } else {
+    } else if (division === 'occupancy') {
       updateDocflow(division, application, 'FOR OCCUPANCY RECOMMENDING APPROVAL')
+    } else if (division === 'mechanical') {
+      updateDocflow(division, application, 'FOR MECHANICAL ORDER OF PAYMENT APPROVAL')
     }
 
     await deleteOrderofPayment(division, id)
@@ -360,11 +398,12 @@ export default () => {
     const formattedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
     const statusid = parseInt(applicationId().toString())
 
-    if (division === 'electrical') {
-      return await postApi('post-newstatus-electrical', { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(ID) })
-    } else {
-      return await postApi('post-newstatus-occupancy', { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(ID) })
-    }
+    // if (division === 'electrical') {
+    //   return await postApi('post-newstatus-electrical', { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(ID) })
+    // } else if (division === 'oc') {
+    //   return await postApi('post-newstatus-occupancy', { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(ID) })
+    // }
+    return await postApi(`post-newstatus-${division}`, { data: statusid, data2: formattedDate, data3: status, data4: tag, data5: tagword, data6: parseInt(approved.toString()), data7: parseInt(ID) })
   }
 
   const updateOp = async (division: string) => {
@@ -384,6 +423,8 @@ export default () => {
       response = await getApiMulti('get-popsdetails-electrical', application)
     } else if (division === 'occupancy') {
       response = await getApiMulti('get-popsdetails-occupancy', application)
+    } else if (division === 'mechanical') {
+      response = await getApiMulti('get-popsdetails-mechanical', application)
     }
 
     const customerid = response.result2[0]
@@ -491,6 +532,8 @@ export default () => {
       await load('electrical')
     } else if (division === 'occupancy') {
       await load('occupancy')
+    } else if (division === 'mechanical') {
+      await load('mechanical')
     } else {
       await load('all')
     }
@@ -645,6 +688,9 @@ export default () => {
                     <Tabs.Trigger class="tabs__trigger" value="electrical">
                       Electrical
                     </Tabs.Trigger>
+                    <Tabs.Trigger class="tabs__trigger" value="mechanical">
+                      Mechanical
+                    </Tabs.Trigger>
                     <Tabs.Indicator class="tabs__indicator" />
                   </Tabs.List>
                 </Row>
@@ -678,11 +724,19 @@ export default () => {
               <Tabs.Content class="tabs__content" value="occupancy">
                 <Row>
                   <Padding top={2} bottom={2} right={0} left={0}>
-                    <h3>Ready for Approval and Signing Occupancy Order of Payments</h3>
+                    {/*<h3>Ready for Approval and Signing Occupancy Order of Payments</h3>*/}
+
+                    <Box curved thickness={0} background="#602a2abf" padding="1rem 2rem">
+                      <Column>
+                        <h2>Temporarily Deactivated</h2>
+                        <h3>Printing has not yet been tested</h3>
+                        <h5>Development and Testing have been paused to prioritize Mechanical Division</h5>
+                      </Column>
+                    </Box>
                   </Padding>
                 </Row>
 
-                <Padding top={0} bottom={0} right={9} left={0}>
+                {/*<Padding top={0} bottom={0} right={9} left={0}>
                   <Row content="right">
                     <Button label="Refresh Data" edges="curved" design="bo-primary" icon={VsRefresh} onClick={() => refresh('occupancy')}></Button>
                   </Row>
@@ -762,7 +816,7 @@ export default () => {
                       ))}
                     </tbody>
                   </table>
-                </Row>
+                </Row>*/}
               </Tabs.Content>
               <Tabs.Content class="tabs__content" value="electrical">
                 <Row>
@@ -892,6 +946,154 @@ export default () => {
                     </Show>
 
                     <Show when={applicationListElectrical().length === 0}>
+                      <Padding top={2} bottom={0} left={0} right={0}>
+                        <Box thickness={1} padding="4rem 2rem" curved color="rgba(250, 250, 250, 0.3)">
+                          <Column gap={1}>
+                            <RiDocumentFileCloseFill size={50} />
+                            <span>No Application to Approve found</span>
+                          </Column>
+                        </Box>
+                      </Padding>
+                    </Show>
+                  </Show>
+                </Row>
+              </Tabs.Content>
+              <Tabs.Content class="tabs__content" value="mechanical">
+                {/*<Row>
+                  <Padding top={2} bottom={0} left={0} right={0}>
+                    <Box curved thickness={0} background="#602a2abf" padding="1rem 2rem">
+                      <h2>Under Development</h2>
+                    </Box>
+                  </Padding>
+                </Row>*/}
+
+                <Row>
+                  <Padding top={2} bottom={2} right={0} left={0}>
+                    <h3>Ready for Approval and Signing Mechanical Order of Payments</h3>
+                  </Padding>
+                </Row>
+
+                <Padding top={0} bottom={0} right={9} left={0}>
+                  <Row content="right">
+                    <Button label="Refresh Data" edges="curved" design="bo-primary" icon={VsRefresh} onClick={() => refresh('mechanical')}></Button>
+                  </Row>
+                </Padding>
+
+                <Row>
+                  <Show when={isLoading()}>
+                    <Padding top={2} bottom={0} right={10} left={10}>
+                      <Column gap={1}>
+                        <AiOutlineLoading3Quarters class="loading-spinner" size={42} opacity={0.8} />
+                        <span>{loadingText()}</span>
+                      </Column>
+                    </Padding>
+                  </Show>
+                  <Show when={!isLoading()}>
+                    <Show when={applicationListMechanical().length > 0}>
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>Application Number</th>
+                            <th>Name</th>
+                            <th style="text-align: center">Show Details</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {applicationListMechanical().map((item: string, index: number) => (
+                            <tr>
+                              <td>{item}</td>
+                              <td>{nameListMechanical()[index]}</td>
+
+                              <td>
+                                <ModalButton
+                                  class="modal"
+                                  label="Show Details"
+                                  design="bo-link"
+                                  background="#121e2acc"
+                                  color="#ffffffec"
+                                  function={async () => {
+                                    await getopdetails('mechanical', item)
+                                  }}
+                                >
+                                  <Show when={isIncomplete()}>
+                                    <Padding top={0} left={2} right={2} bottom={0}>
+                                      <span class="modal__application-number">{item}</span>
+
+                                      <Padding top={1} left={0} right={0} bottom={0}>
+                                        <Column padding="0 0 1rem 0">
+                                          <Box curved thickness={3} color="#c85656" padding="1rem">
+                                            <h2 class="incomplete__error">Signing Error</h2>
+                                          </Box>
+                                          <h3 class="incomplete__error">Missing Data Detected</h3>
+                                        </Column>
+
+                                        <div class="incomplete">
+                                          <Column>
+                                            <span class="incomplete__text">Some required information is missing from the application details</span>
+                                            <span class="incomplete__text">Please return to Assessment to complete the required fields</span>
+                                          </Column>
+                                        </div>
+                                      </Padding>
+                                      <Column padding="1rem 0 0 0">
+                                        <Button wide label="Return to Assessment" edges="curved" design="bo-primary" onClick={() => returnAssessment('mechanical', item)} />
+                                        <span class="modal__cancel">Click anywhere to cancel</span>
+                                      </Column>
+                                    </Padding>
+                                  </Show>
+
+                                  <Show when={!isIncomplete()}>
+                                    <Padding top={0} left={2} right={2} bottom={0}>
+                                      <span class="modal__application-number">{item}</span>
+
+                                      <Padding top={1} left={0} right={0} bottom={0}>
+                                        <section class="modal__row">
+                                          <span class="modal__row__label">Name of Applicant:</span>
+                                          <span class="modal__row__detail">{nameListMechanical()[index]}</span>
+                                        </section>
+
+                                        <section class="modal__row">
+                                          <span class="modal__row__label">Location:</span>
+                                          <span class="modal__row__detail">{location()}</span>
+                                        </section>
+
+                                        <section class="modal__row">
+                                          <span class="modal__row__label">Type:</span>
+                                          <span class="modal__row__detail">{type().toUpperCase()}</span>
+                                        </section>
+
+                                        <section class="modal__row">
+                                          <span class="modal__row__label">Assessed By:</span>
+                                          <span class="modal__row__detail">{assessor()}</span>
+                                        </section>
+
+                                        <section class="modal__row">
+                                          <span class="modal__row__label">Date Assessed:</span>
+                                          <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
+                                        </section>
+
+                                        <section class="modal__row">
+                                          <span class="modal__row__label">Total Fee:</span>
+                                          <span class="modal__row__detail__price">
+                                            {PESO} {totalOp()}
+                                          </span>
+                                        </section>
+                                      </Padding>
+
+                                      <Column padding="2rem 0 0 0">
+                                        <Button wide label="Approve" edges="curved" design="bo-primary" onClick={() => approveHandler('mechanical', item)} />
+                                        <span class="modal__cancel">Click anywhere to cancel</span>
+                                      </Column>
+                                    </Padding>
+                                  </Show>
+                                </ModalButton>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </Show>
+
+                    <Show when={applicationListMechanical().length === 0}>
                       <Padding top={2} bottom={0} left={0} right={0}>
                         <Box thickness={1} padding="4rem 2rem" curved color="rgba(250, 250, 250, 0.3)">
                           <Column gap={1}>
