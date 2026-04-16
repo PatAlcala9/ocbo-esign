@@ -409,10 +409,12 @@ export default () => {
   const updateOp = async (division: string) => {
     if (division === 'electrical') {
       return await postApi('update-opapproved-electrical', { data: parseInt(applicationId().toString()) })
-    } else {
+    } else if (division === 'occupancy') {
       const occupancy = await postApi('update-opapproved-occupancy', { data: parseInt(applicationId().toString()) })
       if (bldgadditional) await postApi('update-opapproved-bldgadditional', { data: parseInt(applicationId().toString()) })
       return occupancy
+    } else {
+      return await postApi('update-opapproved-mechanical', { data: parseInt(applicationId().toString()) })
     }
   }
 
