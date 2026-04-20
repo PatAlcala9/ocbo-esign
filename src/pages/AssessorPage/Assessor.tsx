@@ -55,6 +55,8 @@ export default () => {
   const [nameListOccupancy, setNameListOccupancy] = createSignal<string[]>([])
   const [applicationListBuilding, setApplicationListBuilding] = createSignal<string[]>([])
   const [nameListBuilding, setNameListBuilding] = createSignal<string[]>([])
+  const [applicationListMechanical, setApplicationListMechanical] = createSignal<string[]>([])
+  const [nameListMechanical, setNameListMechanical] = createSignal<string[]>([])
 
   const [errorMessage, setErrorMessage] = createSignal('')
   const [connected, setConnected] = createSignal(true)
@@ -74,6 +76,7 @@ export default () => {
   const [isBuilding, setIsBuilding] = createSignal(false)
   const [isOccupancy, setIsOccupancy] = createSignal(false)
   const [isElectrical, setIsElectrical] = createSignal(false)
+  const [isMechanical, setIsMechanical] = createSignal(false)
 
   const [employeeId, setEmployeeId] = createSignal(0)
   const [employeeName, setEmployeeName] = createSignal('')
@@ -81,7 +84,6 @@ export default () => {
   const [filter, setFilter] = createSignal('')
 
   const listType = ['Print', 'Reprint (No Change)', 'Void (Back to Approval)']
-  // const listType = ['Print', 'Reprint (No Change)']
   const [selectedType, setSelectedType] = createSignal('Print')
 
   const [voidError, setVoidError] = createSignal(false)
@@ -195,6 +197,7 @@ export default () => {
     if (isBuilding()) await getListForPrinting('building')
     if (isOccupancy()) await getListForPrinting('occupancy')
     if (isElectrical()) await getListForPrinting('electrical')
+    if (isMechanical()) await getListForPrinting('mechanical')
   }
 
   const checkDivision = async () => {
@@ -206,6 +209,9 @@ export default () => {
 
     const electrical = await checkAccess('ELECTRICAL ASSESSMENT')
     setIsElectrical(electrical)
+
+    const mechanical = await checkAccess('MECHANICAL ASSESSMENT')
+    setIsMechanical(mechanical)
   }
 
   const getopdetails = async (division: string, applicationNo: string) => {
@@ -540,6 +546,7 @@ export default () => {
     if (isBuilding()) await getListForPrinting('building')
     if (isOccupancy()) await getListForPrinting('occupancy')
     if (isElectrical()) await getListForPrinting('electrical')
+    if (isMechanical()) await getListForPrinting('mechanical')
   }
 
   const logout = () => {
@@ -663,6 +670,7 @@ export default () => {
       if (isBuilding()) await getListForPrinting('building')
       if (isOccupancy()) await getListForPrinting('occupancy')
       if (isElectrical()) await getListForPrinting('electrical')
+      if (isMechanical()) await getListForPrinting('mechanical')
     }
   })
 
@@ -671,10 +679,12 @@ export default () => {
       if (isBuilding()) await getListForPrinting('building')
       if (isOccupancy()) await getListForPrinting('occupancy')
       if (isElectrical()) await getListForPrinting('electrical')
+      if (isMechanical()) await getListForPrinting('mechanical')
     } else if (filter() === '') {
       if (isBuilding()) await getListForPrinting('building')
       if (isOccupancy()) await getListForPrinting('occupancy')
       if (isElectrical()) await getListForPrinting('electrical')
+      if (isMechanical()) await getListForPrinting('mechanical')
     }
   })
 
@@ -736,6 +746,11 @@ export default () => {
                   <Show when={isElectrical()}>
                     <Tabs.Trigger class="tabs__trigger" value="electrical">
                       Electrical
+                    </Tabs.Trigger>
+                  </Show>
+                  <Show when={isMechanical()}>
+                    <Tabs.Trigger class="tabs__trigger" value="mechanical">
+                      Mechanical
                     </Tabs.Trigger>
                   </Show>
                   <Tabs.Indicator class="tabs__indicator" />
@@ -1041,6 +1056,121 @@ export default () => {
                                     </Show>
                                     <Show when={selectedType().includes('Void')}>
                                       <Button wide label="Void" edges="curved" design="bo-primary" onClick={() => rePrintHandler('electrical', item)}></Button>
+                                    </Show>
+                                    <span class="modal__cancel">Click anywhere to cancel</span>
+                                  </Row>
+                                </Padding>
+                              </ModalButton>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </Show>
+                </Row>
+              </Tabs.Content>
+              <Tabs.Content class="tabs__content" value="mechanical">
+                <Row>
+                  <Padding top={2} bottom={2} right={0} left={0}>
+                    <h3>Ready for Signing and Printing Mechanical Order of Payments</h3>
+                  </Padding>
+                </Row>
+
+                <Padding top={0} bottom={0} right={9} left={9}>
+                  <Row content="split">
+                    <Input value={filter()} onChange={setFilter} placeholder="Filter Application Number" />
+                    <Row gap={0.5}>
+                      <Combobox options={listType} value={selectedType()} onChange={setSelectedType} placeholder="Select Type" width="250px" />
+                      <Button label="Refresh Data" edges="curved" design="bo-primary" icon={VsRefresh} onClick={refresh}></Button>
+                    </Row>
+                  </Row>
+                </Padding>
+
+                <Row>
+                  <Show when={isLoading()}>
+                    <Padding top={2} bottom={0} right={10} left={10}>
+                      <Column gap={1}>
+                        <AiOutlineLoading3Quarters class="loading-spinner" size={42} opacity={0.8} />
+                        <span>{loadingText()}</span>
+                      </Column>
+                    </Padding>
+                  </Show>
+
+                  <Show when={!isLoading()}>
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Application Number</th>
+                          <th>Name</th>
+                          <th style="text-align: center">Show Details</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {applicationListMechanical().map((item: string, index: number) => (
+                          <tr>
+                            <td>{item}</td>
+                            <td>{nameListMechanical()[index]}</td>
+
+                            <td>
+                              <ModalButton
+                                class="modal"
+                                label="Show Details"
+                                design="bo-link"
+                                background="#121e2acc"
+                                color="#ffffffec"
+                                function={async () => {
+                                  await getopdetails('mechanical', item)
+                                }}
+                              >
+                                <Padding top={0} left={2} right={2} bottom={0}>
+                                  <span class="modal__application-number">{item}</span>
+
+                                  <Padding top={1} left={0} right={0} bottom={0}>
+                                    <section class="modal__row">
+                                      <span class="modal__row__label">Name of Applicant:</span>
+                                      <span class="modal__row__detail">{nameListMechanical()[index]}</span>
+                                    </section>
+
+                                    <section class="modal__row">
+                                      <span class="modal__row__label">Location:</span>
+                                      <span class="modal__row__detail">{location()}</span>
+                                    </section>
+
+                                    <section class="modal__row">
+                                      <span class="modal__row__label">Type:</span>
+                                      <span class="modal__row__detail">{type().toUpperCase()}</span>
+                                    </section>
+
+                                    <section class="modal__row">
+                                      <span class="modal__row__label">Assessed By:</span>
+                                      <span class="modal__row__detail">{assessor()}</span>
+                                    </section>
+
+                                    <section class="modal__row">
+                                      <span class="modal__row__label">Date Assessed:</span>
+                                      <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
+                                    </section>
+
+                                    <section class="modal__row">
+                                      <span class="modal__row__label">Total Fee:</span>
+                                      <span class="modal__row__detail__price">
+                                        {PESO}{' '}
+                                        {totalOp().toLocaleString('en-US', {
+                                          minimumFractionDigits: 2,
+                                        })}
+                                      </span>
+                                    </section>
+                                  </Padding>
+
+                                  <Row padding="2rem 0 0 0">
+                                    <Show when={selectedType() === 'Print'}>
+                                      <Button wide label="Print" edges="curved" design="bo-primary" onClick={() => printHandler('mechanical', item)}></Button>
+                                    </Show>
+                                    <Show when={selectedType().includes('Reprint')}>
+                                      <Button wide label="Reprint" edges="curved" design="bo-primary" onClick={() => rePrintHandler('mechanical', item)}></Button>
+                                    </Show>
+                                    <Show when={selectedType().includes('Void')}>
+                                      <Button wide label="Void" edges="curved" design="bo-primary" onClick={() => rePrintHandler('mechanical', item)}></Button>
                                     </Show>
                                     <span class="modal__cancel">Click anywhere to cancel</span>
                                   </Row>
