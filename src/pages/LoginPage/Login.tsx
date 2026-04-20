@@ -89,7 +89,7 @@ export default () => {
 
   onMount(() => {
     const auto = sessionStorage.getItem('auto_open_changes')
-    if (!auto) setOpenChanges(false)
+    if (!auto) setOpenChanges(true)
   })
 
   return (
@@ -285,10 +285,10 @@ export default () => {
       <div onClick={closeChangesNotification}>
         <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
           <h3 class="modal-h3">Changelog</h3>
-          <h5 class="modal-h5">Latest update: March 30, 2026</h5>
+          <h5 class="modal-h5">Latest update: April 20, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
-              <div class="modal-tooltip__group">
+              {/*<div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Login</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__red">Removal</span>
@@ -296,9 +296,18 @@ export default () => {
                 </Row>
 
                 <span class="modal-tooltip__subinfo">* All active users are already using version 2; selection is no longer needed.</span>
-              </div>
+              </div>*/}
 
               <div class="modal-tooltip__group">
+                <span class="modal-tooltip__title">Approval</span>
+                <Row content="left" gap={0.5}>
+                  <span class="modal-tooltip__category__green">New</span>
+                  <span class="modal-tooltip__info">Mechanical Division</span>
+                </Row>
+                <span class="modal-tooltip__subinfo">* The mechanical division system is currently being developed (IIPS, eSign, New Permit Generator).</span>
+              </div>
+
+              {/*<div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Both Printing and Approval</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__yellow">Explain</span>
@@ -308,36 +317,23 @@ export default () => {
                 <span class="modal-tooltip__subinfo">* Clicking on another application while background processes are still actively running</span>
                 <span class="modal-tooltip__subinfo modal-tooltip__nextline">was the main cause of transaction problems.</span>
                 <span class="modal-tooltip__subinfo__last">* Adding loading screen was the fix.</span>
-              </div>
+              </div>*/}
 
               <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Printing</span>
                 <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__yellow">Explain</span>
-                  <span class="modal-tooltip__info">Reprint (No Change)</span>
+                  <span class="modal-tooltip__category__yellow">Patch</span>
+                  <span class="modal-tooltip__info">Minor Performance Improvement</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* Reprints a duplicate of Order of Payment without any changes to its data.</span>
+                <span class="modal-tooltip__subinfo">* The printing has slightly improved due to optimizations in the backend.</span>
 
-                <span class="modal-tooltip__subinfo__last modal-tooltip__bold">* Use this if the original Order of Payment is lost or you want to print an extra copy.</span>
-
-                <Row content="left" gap={0.5}>
+                {/*<Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
                   <span class="modal-tooltip__info">Void (Back to Approval)</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* Returns the application back to approval.</span>
                 <span class="modal-tooltip__subinfo">* All listed applications are unpaid and can be safely re-approved.</span>
-                <span class="modal-tooltip__subinfo modal-tooltip__bold">* Use this if duplicate values occur or there is any mistake in its data.</span>
-              </div>
-
-              <div class="modal-tooltip__group">
-                <span class="modal-tooltip__title">Approval</span>
-                <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__green">New</span>
-                  <span class="modal-tooltip__info">Order of Payment Data Lock</span>
-                </Row>
-                <span class="modal-tooltip__subinfo">* An encrypted copy of the Order of Payment is created when approved.</span>
-                <span class="modal-tooltip__subinfo">* Protection against alteration of data after approval.</span>
-                <span class="modal-tooltip__subinfo">* If the Order of Payment is voided and re-approved, locked data will be overridden.</span>
+                <span class="modal-tooltip__subinfo modal-tooltip__bold">* Use this if duplicate values occur or there is any mistake in its data.</span>*/}
               </div>
 
               <Row>
