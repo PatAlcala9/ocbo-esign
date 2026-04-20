@@ -32,7 +32,7 @@ import {
   _type,
   _units,
 } from '../../stores/pdfinfo.ts'
-import { checkConnection, createPdfElectrical, createPdfOccupancy, deleteApi, getApi, getApiMulti, getDateTime, postApi, saveNewName, saveNewPassword, securePassword, statusPopsApi, voidPopsApi, voidApi } from '../../utils/functions/index.ts'
+import { checkConnection, createPdfElectrical, createPdfOccupancy, createPdfMechanical, deleteApi, getApi, getApiMulti, getDateTime, postApi, saveNewName, saveNewPassword, securePassword, statusPopsApi, voidPopsApi, voidApi } from '../../utils/functions/index.ts'
 import { AiOutlineLoading3Quarters } from 'solid-icons/ai'
 import './Assessor.sass'
 
@@ -220,12 +220,14 @@ export default () => {
     // if (division === 'occupancy') op = await getApiMulti('get-opdetails-occupancy', applicationNo)
     // if (division === 'electrical') op = await getApiMulti('get-opdetails-electrical', applicationNo)
 
-    let additionalResult
-    if (selectedType() === 'Print') {
-      additionalResult = await getApi('check-bldgadditional-printing', applicationNo)
-    } else additionalResult = await getApi('check-bldgadditional-reprinting', applicationNo)
+    if (division === 'occupancy') {
+      let additionalResult
+      if (selectedType() === 'Print') {
+        additionalResult = await getApi('check-bldgadditional-printing', applicationNo)
+      } else additionalResult = await getApi('check-bldgadditional-reprinting', applicationNo)
 
-    bldgadditional = additionalResult > 0
+      bldgadditional = additionalResult > 0
+    }
 
     const op = await getApiMulti(`get-opdetails-${division}`, applicationNo)
 
@@ -278,9 +280,12 @@ export default () => {
         } else if (division === 'occupancy') {
           setApplicationListOccupancy(filteredApplications)
           setNameListOccupancy(filteredNames)
-        } else {
+        } else if (division === 'building') {
           setApplicationListBuilding(filteredApplications)
           setNameListBuilding(filteredNames)
+        } else {
+          setApplicationListMechanical(filteredApplications)
+          setNameListMechanical(filteredNames)
         }
         setIsLoading(false)
         return
@@ -292,9 +297,12 @@ export default () => {
       } else if (division === 'occupancy') {
         setApplicationListOccupancy(response.result)
         setNameListOccupancy(response.result2)
-      } else {
+      } else if (division === 'building') {
         setApplicationListBuilding(response.result)
         setNameListBuilding(response.result2)
+      } else {
+        setApplicationListMechanical(response.result)
+        setNameListMechanical(response.result2)
       }
       setIsLoading(false)
     } catch (error) {
@@ -334,7 +342,7 @@ export default () => {
     setLoadingText(`Processing ${application}`)
     if (division === 'electrical') {
       await setNewStatus(division, 'ELECTRICAL ORDER OF PAYMENT PRINTED', '171', 'ELECOPPRINTED', 1)
-      await setNewStatus(division, 'ELECTRICAL ORDERPAYMENT RELEASED', '97', 'ELECRELEASED', 1)
+      await setNewStatus(division, 'ELECTRICAL ORDER OF PAYMENT RELEASED', '97', 'ELECOPRELEASED', 1)
       await setNewStatus(division, 'FOR ELECTRICAL OFFICIAL RECEIPT VALIDATION', '98', 'ELECORVALIDATE', 0)
       await updateDocflow(division, application, 'FOR ELECTRICAL ORDER OF PAYMENT PRINTING')
     } else if (division === 'occupancy') {
@@ -342,6 +350,11 @@ export default () => {
       await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT RELEASED', '174', 'OCCOPRELEASED', 1)
       await setNewStatus(division, 'ORDER OF PAYMENT RELEASE FOR BUREAU OF FIRE', '24', 'OCOOPRELEASE', 0)
       await updateDocflow(division, application, 'APPROVED FOR PRINTING OF BUREAU OF FIRE AND ORDER OF PAYMENT')
+    } else {
+      await setNewStatus(division, 'MECHANICAL ORDER OF PAYMENT PRINTED', '182', 'MECHOPPRINTED', 1)
+      await setNewStatus(division, 'MECHANICAL ORDER OF PAYMENT RELEASED', '183', 'MECHOPRELEASED', 1)
+      await setNewStatus(division, 'FOR MECHANICAL OFFICIAL RECEIPT VALIDATION', '98', 'ELECORVALIDATE', 0)
+      await updateDocflow(division, application, 'FOR MECHANICAL ORDER OF PAYMENT PRINTING')
     }
 
     updateOrderofpayment = await updateOp(division)
@@ -356,6 +369,8 @@ export default () => {
         createPdfElectrical()
       } else if (division === 'occupancy') {
         createPdfOccupancy()
+      } else if (division === 'mechanical') {
+        createPdfMechanical()
       } else console.log('building')
     }
     setIsLoading(false)
@@ -423,6 +438,23 @@ export default () => {
         await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT VOIDED', '174', 'OCCOPVOIDED', 1)
         //UNFINISH
         await updateDocflow(division, application, 'APPROVED FOR PRINTING OF BUREAU OF FIRE AND ORDER OF PAYMENT')
+      } else {
+        await setNewStatus(division, 'MECHANICAL ORDER OF PAYMENT VOIDED', '184', 'MECHOPVOIDED', 1)
+        await setNewStatus(division, 'FOR MECHANICAL ORDER OF PAYMENT APPROVAL', '111', 'MECHOPAPPROVE', 0)
+
+        const checkOpPrinting = await checkDocflow(division, application, 'FOR MECHANICAL ORDER OF PAYMENT PRINTING')
+        if (checkOpPrinting) {
+          await updateDocflow(division, application, 'FOR MECHANICAL ORDER OF PAYMENT PRINTING')
+        }
+        const checkOrValidation = await checkDocflow(division, application, 'FOR MECHANICAL OFFICIAL RECEIPT VALIDATION')
+        if (checkOrValidation) {
+          await updateDocflow(division, application, 'FOR MECHANICAL OFFICIAL RECEIPT VALIDATION')
+        }
+        // await updateDocflow(division, application, 'FOR ELECTRICAL OFFICIAL RECEIPT VALIDATION')
+        await updateOpForApproval(division, application)
+        setLoadingText('Clearing transactions and locked data')
+        await clearEsignTransactions(application)
+        await clearEsignLock(application)
       }
 
       setLoadingText('Voiding POPS record')
@@ -444,6 +476,8 @@ export default () => {
         createPdfElectrical()
       } else if (division === 'occupancy') {
         createPdfOccupancy()
+      } else if (division === 'mechanical') {
+        createPdfMechanical()
       } else console.log('building')
     }
     setIsLoading(false)
