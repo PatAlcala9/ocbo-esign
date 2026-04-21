@@ -182,9 +182,13 @@ export default () => {
     setLoadingText('Checking POPS record')
 
     if (BACKEND.includes('localhost')) {
+      // try {
       const status = await checkStatusPopsLocal(application)
       if (status.result > 0) popsExist = true
       if (status.result2 > 0) popsPaid = true
+      // } catch {
+      //   setIsLoading(false)
+      // }
     } else {
       const status = await await statusPopsOp(application)
       if (status.message === 'Success') popsExist = true
@@ -952,7 +956,7 @@ export default () => {
                         <Box thickness={1} padding="4rem 2rem" curved color="rgba(250, 250, 250, 0.3)">
                           <Column gap={1}>
                             <RiDocumentFileCloseFill size={50} />
-                            <span>No Application to Approve found</span>
+                            <span>No electrical applications available for approval</span>
                           </Column>
                         </Box>
                       </Padding>
@@ -1100,7 +1104,7 @@ export default () => {
                         <Box thickness={1} padding="4rem 2rem" curved color="rgba(250, 250, 250, 0.3)">
                           <Column gap={1}>
                             <RiDocumentFileCloseFill size={50} />
-                            <span>No Application to Approve found</span>
+                            <span>No mechanical applications available for approval</span>
                           </Column>
                         </Box>
                       </Padding>
