@@ -34,6 +34,7 @@ import {
 } from '../../stores/pdfinfo.ts'
 import { checkConnection, createPdfElectrical, createPdfOccupancy, createPdfMechanical, deleteApi, getApi, getApiMulti, getDateTime, postApi, saveNewName, saveNewPassword, securePassword, statusPopsApi, voidPopsApi, voidApi } from '../../utils/functions/index.ts'
 import { AiOutlineLoading3Quarters } from 'solid-icons/ai'
+import { RiDocumentFileCloseFill } from 'solid-icons/ri'
 import './Assessor.sass'
 
 const PESO = import.meta.env.VITE_PESO
@@ -264,7 +265,7 @@ export default () => {
   const getListForPrinting = async (division: string) => {
     try {
       setIsLoading(true)
-      setLoadingText('Downloading Data')
+      setLoadingText('Getting List to Print')
       let response: any
       if (selectedType() === 'Print') response = await getApiMulti(`get-listopprinting-${division}`)
       else response = await getApiMulti(`get-listopreprinting-${division}`)
@@ -1016,90 +1017,103 @@ export default () => {
                   </Show>
 
                   <Show when={!isLoading()}>
-                    <table class="table">
-                      <thead>
-                        <tr>
-                          <th>Application Number</th>
-                          <th>Name</th>
-                          <th style="text-align: center">Show Details</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {applicationListElectrical().map((item: string, index: number) => (
+                    <Show when={applicationListElectrical().length > 0}>
+                      <table class="table">
+                        <thead>
                           <tr>
-                            <td>{item}</td>
-                            <td>{nameListElectrical()[index]}</td>
-
-                            <td>
-                              <ModalButton
-                                class="modal"
-                                label="Show Details"
-                                design="bo-link"
-                                background="#121e2acc"
-                                color="#ffffffec"
-                                function={async () => {
-                                  await getopdetails('electrical', item)
-                                }}
-                              >
-                                <Padding top={0} left={2} right={2} bottom={0}>
-                                  <span class="modal__application-number">{item}</span>
-
-                                  <Padding top={1} left={0} right={0} bottom={0}>
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Name of Applicant:</span>
-                                      <span class="modal__row__detail">{nameListElectrical()[index]}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Location:</span>
-                                      <span class="modal__row__detail">{location()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Type:</span>
-                                      <span class="modal__row__detail">{type().toUpperCase()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Assessed By:</span>
-                                      <span class="modal__row__detail">{assessor()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Date Assessed:</span>
-                                      <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Total Fee:</span>
-                                      <span class="modal__row__detail__price">
-                                        {PESO}{' '}
-                                        {totalOp().toLocaleString('en-US', {
-                                          minimumFractionDigits: 2,
-                                        })}
-                                      </span>
-                                    </section>
-                                  </Padding>
-
-                                  <Row padding="2rem 0 0 0">
-                                    <Show when={selectedType() === 'Print'}>
-                                      <Button wide label="Print" edges="curved" design="bo-primary" onClick={() => printHandler('electrical', item)}></Button>
-                                    </Show>
-                                    <Show when={selectedType().includes('Reprint')}>
-                                      <Button wide label="Reprint" edges="curved" design="bo-primary" onClick={() => rePrintHandler('electrical', item)}></Button>
-                                    </Show>
-                                    <Show when={selectedType().includes('Void')}>
-                                      <Button wide label="Void" edges="curved" design="bo-primary" onClick={() => rePrintHandler('electrical', item)}></Button>
-                                    </Show>
-                                    <span class="modal__cancel">Click anywhere to cancel</span>
-                                  </Row>
-                                </Padding>
-                              </ModalButton>
-                            </td>
+                            <th>Application Number</th>
+                            <th>Name</th>
+                            <th style="text-align: center">Show Details</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {applicationListElectrical().map((item: string, index: number) => (
+                            <tr>
+                              <td>{item}</td>
+                              <td>{nameListElectrical()[index]}</td>
+
+                              <td>
+                                <ModalButton
+                                  class="modal"
+                                  label="Show Details"
+                                  design="bo-link"
+                                  background="#121e2acc"
+                                  color="#ffffffec"
+                                  function={async () => {
+                                    await getopdetails('electrical', item)
+                                  }}
+                                >
+                                  <Padding top={0} left={2} right={2} bottom={0}>
+                                    <span class="modal__application-number">{item}</span>
+
+                                    <Padding top={1} left={0} right={0} bottom={0}>
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Name of Applicant:</span>
+                                        <span class="modal__row__detail">{nameListElectrical()[index]}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Location:</span>
+                                        <span class="modal__row__detail">{location()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Type:</span>
+                                        <span class="modal__row__detail">{type().toUpperCase()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Assessed By:</span>
+                                        <span class="modal__row__detail">{assessor()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Date Assessed:</span>
+                                        <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Total Fee:</span>
+                                        <span class="modal__row__detail__price">
+                                          {PESO}{' '}
+                                          {totalOp().toLocaleString('en-US', {
+                                            minimumFractionDigits: 2,
+                                          })}
+                                        </span>
+                                      </section>
+                                    </Padding>
+
+                                    <Row padding="2rem 0 0 0">
+                                      <Show when={selectedType() === 'Print'}>
+                                        <Button wide label="Print" edges="curved" design="bo-primary" onClick={() => printHandler('electrical', item)}></Button>
+                                      </Show>
+                                      <Show when={selectedType().includes('Reprint')}>
+                                        <Button wide label="Reprint" edges="curved" design="bo-primary" onClick={() => rePrintHandler('electrical', item)}></Button>
+                                      </Show>
+                                      <Show when={selectedType().includes('Void')}>
+                                        <Button wide label="Void" edges="curved" design="bo-primary" onClick={() => rePrintHandler('electrical', item)}></Button>
+                                      </Show>
+                                      <span class="modal__cancel">Click anywhere to cancel</span>
+                                    </Row>
+                                  </Padding>
+                                </ModalButton>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </Show>
+
+                    <Show when={applicationListElectrical().length === 0}>
+                      <Padding top={2} bottom={0} left={0} right={0}>
+                        <Box thickness={1} padding="4rem 2rem" curved color="rgba(250, 250, 250, 0.3)">
+                          <Column gap={1}>
+                            <RiDocumentFileCloseFill size={50} />
+                            <span>No electrical applications available for printing</span>
+                          </Column>
+                        </Box>
+                      </Padding>
+                    </Show>
                   </Show>
                 </Row>
               </Tabs.Content>
@@ -1131,90 +1145,103 @@ export default () => {
                   </Show>
 
                   <Show when={!isLoading()}>
-                    <table class="table">
-                      <thead>
-                        <tr>
-                          <th>Application Number</th>
-                          <th>Name</th>
-                          <th style="text-align: center">Show Details</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {applicationListMechanical().map((item: string, index: number) => (
+                    <Show when={applicationListMechanical().length > 0}>
+                      <table class="table">
+                        <thead>
                           <tr>
-                            <td>{item}</td>
-                            <td>{nameListMechanical()[index]}</td>
-
-                            <td>
-                              <ModalButton
-                                class="modal"
-                                label="Show Details"
-                                design="bo-link"
-                                background="#121e2acc"
-                                color="#ffffffec"
-                                function={async () => {
-                                  await getopdetails('mechanical', item)
-                                }}
-                              >
-                                <Padding top={0} left={2} right={2} bottom={0}>
-                                  <span class="modal__application-number">{item}</span>
-
-                                  <Padding top={1} left={0} right={0} bottom={0}>
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Name of Applicant:</span>
-                                      <span class="modal__row__detail">{nameListMechanical()[index]}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Location:</span>
-                                      <span class="modal__row__detail">{location()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Type:</span>
-                                      <span class="modal__row__detail">{type().toUpperCase()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Assessed By:</span>
-                                      <span class="modal__row__detail">{assessor()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Date Assessed:</span>
-                                      <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
-                                    </section>
-
-                                    <section class="modal__row">
-                                      <span class="modal__row__label">Total Fee:</span>
-                                      <span class="modal__row__detail__price">
-                                        {PESO}{' '}
-                                        {totalOp().toLocaleString('en-US', {
-                                          minimumFractionDigits: 2,
-                                        })}
-                                      </span>
-                                    </section>
-                                  </Padding>
-
-                                  <Row padding="2rem 0 0 0">
-                                    <Show when={selectedType() === 'Print'}>
-                                      <Button wide label="Print" edges="curved" design="bo-primary" onClick={() => printHandler('mechanical', item)}></Button>
-                                    </Show>
-                                    <Show when={selectedType().includes('Reprint')}>
-                                      <Button wide label="Reprint" edges="curved" design="bo-primary" onClick={() => rePrintHandler('mechanical', item)}></Button>
-                                    </Show>
-                                    <Show when={selectedType().includes('Void')}>
-                                      <Button wide label="Void" edges="curved" design="bo-primary" onClick={() => rePrintHandler('mechanical', item)}></Button>
-                                    </Show>
-                                    <span class="modal__cancel">Click anywhere to cancel</span>
-                                  </Row>
-                                </Padding>
-                              </ModalButton>
-                            </td>
+                            <th>Application Number</th>
+                            <th>Name</th>
+                            <th style="text-align: center">Show Details</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {applicationListMechanical().map((item: string, index: number) => (
+                            <tr>
+                              <td>{item}</td>
+                              <td>{nameListMechanical()[index]}</td>
+
+                              <td>
+                                <ModalButton
+                                  class="modal"
+                                  label="Show Details"
+                                  design="bo-link"
+                                  background="#121e2acc"
+                                  color="#ffffffec"
+                                  function={async () => {
+                                    await getopdetails('mechanical', item)
+                                  }}
+                                >
+                                  <Padding top={0} left={2} right={2} bottom={0}>
+                                    <span class="modal__application-number">{item}</span>
+
+                                    <Padding top={1} left={0} right={0} bottom={0}>
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Name of Applicant:</span>
+                                        <span class="modal__row__detail">{nameListMechanical()[index]}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Location:</span>
+                                        <span class="modal__row__detail">{location()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Type:</span>
+                                        <span class="modal__row__detail">{type().toUpperCase()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Assessed By:</span>
+                                        <span class="modal__row__detail">{assessor()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Date Assessed:</span>
+                                        <span class="modal__row__detail">{dateOp().toUpperCase()}</span>
+                                      </section>
+
+                                      <section class="modal__row">
+                                        <span class="modal__row__label">Total Fee:</span>
+                                        <span class="modal__row__detail__price">
+                                          {PESO}{' '}
+                                          {totalOp().toLocaleString('en-US', {
+                                            minimumFractionDigits: 2,
+                                          })}
+                                        </span>
+                                      </section>
+                                    </Padding>
+
+                                    <Row padding="2rem 0 0 0">
+                                      <Show when={selectedType() === 'Print'}>
+                                        <Button wide label="Print" edges="curved" design="bo-primary" onClick={() => printHandler('mechanical', item)}></Button>
+                                      </Show>
+                                      <Show when={selectedType().includes('Reprint')}>
+                                        <Button wide label="Reprint" edges="curved" design="bo-primary" onClick={() => rePrintHandler('mechanical', item)}></Button>
+                                      </Show>
+                                      <Show when={selectedType().includes('Void')}>
+                                        <Button wide label="Void" edges="curved" design="bo-primary" onClick={() => rePrintHandler('mechanical', item)}></Button>
+                                      </Show>
+                                      <span class="modal__cancel">Click anywhere to cancel</span>
+                                    </Row>
+                                  </Padding>
+                                </ModalButton>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </Show>
+
+                    <Show when={applicationListMechanical().length === 0}>
+                      <Padding top={2} bottom={0} left={0} right={0}>
+                        <Box thickness={1} padding="4rem 2rem" curved color="rgba(250, 250, 250, 0.3)">
+                          <Column gap={1}>
+                            <RiDocumentFileCloseFill size={50} />
+                            <span>No mechanical applications available for printing</span>
+                          </Column>
+                        </Box>
+                      </Padding>
+                    </Show>
                   </Show>
                 </Row>
               </Tabs.Content>
