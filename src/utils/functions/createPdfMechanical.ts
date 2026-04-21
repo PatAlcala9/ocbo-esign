@@ -199,10 +199,22 @@ export default async () => {
     yPosition += 4
   })
 
-  doc.text('x1', 140, 82)
-  doc.text('x1', 140, 86)
-  doc.text('=', 148, 82)
-  doc.text('=', 148, 86)
+  // doc.text('x1', 140, 82)
+  // doc.text('x1', 140, 86)
+  // doc.text('=', 148, 82)
+  // doc.text('=', 148, 86)
+  
+  yPosition = 82
+  AMOUNTS.forEach(() => {
+    doc.text(`x1`, 140, yPosition)
+    yPosition += 4
+  })
+  
+  yPosition = 82
+  AMOUNTS.forEach(() => {
+    doc.text(`=`, 148, yPosition)
+    yPosition += 4
+  })
 
   yPosition = 82
   AMOUNTS.forEach((amount) => {
@@ -211,7 +223,6 @@ export default async () => {
   })
 
   let newYPosition = yPosition
-  console.log(newYPosition)
 
   doc.line(156, newYPosition, 170, newYPosition)
 
