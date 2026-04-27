@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -2012,6 +2013,7 @@ func connect() {
 		}
 		var registrationData RegistrationData
 		if err := c.ShouldBindJSON(&registrationData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2027,24 +2029,30 @@ func connect() {
 
 		dbpost, err := db.Prepare("INSERT INTO esign (esignid, employeeid, password, signature, image) VALUES (NULL, ?, ?, ?, ?)")
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(registrationData.Data, registrationData.Data2, registrationData.Data3, registrationData.Data4)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
-			c.String(http.StatusOK, "Success on Registrating e-Sign")
+			c.String(http.StatusOK, "Success on Registration")
 		} else {
-			c.String(http.StatusInternalServerError, "Failed on Registrating e-Sign")
+			c.String(http.StatusInternalServerError, "Failed on Registration")
 		}
 
 	})
@@ -2061,6 +2069,7 @@ func connect() {
 		}
 		var newstatusData NewstatusData
 		if err := c.ShouldBindJSON(&newstatusData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2077,18 +2086,24 @@ func connect() {
 		dbpost, err := db.Prepare(`INSERT INTO occupancydocflowtxn (occupancydocflowtxnid, occupancyreceivingid, txndate, remarks, is_tag, tagword, is_approve, employeeid, is_compliance, comments)
                               VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, 0, NULL)`)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(newstatusData.Data, newstatusData.Data2, newstatusData.Data3, newstatusData.Data4, newstatusData.Data5, newstatusData.Data6, newstatusData.Data7)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2111,6 +2126,7 @@ func connect() {
 		}
 		var newstatusData NewstatusData
 		if err := c.ShouldBindJSON(&newstatusData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2127,18 +2143,24 @@ func connect() {
 		dbpost, err := db.Prepare(`INSERT INTO electricaldocflowtxn (electricaldocflowtxnid, electricalid, txndate, remarks, comments, is_tag, tagword, is_approve, employeeid, is_delete) 
                               VALUES (NULL, ?, ?, ?, NULL, ?, ?, ?, ?, 0)`)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(newstatusData.Data, newstatusData.Data2, newstatusData.Data3, newstatusData.Data4, newstatusData.Data5, newstatusData.Data6, newstatusData.Data7)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2161,6 +2183,7 @@ func connect() {
 		}
 		var newstatusData NewstatusData
 		if err := c.ShouldBindJSON(&newstatusData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2177,18 +2200,24 @@ func connect() {
 		dbpost, err := db.Prepare(`INSERT INTO mechanicaldocflowtxn (mechanicaldocflowtxnid, mechanicalid, txndate, remarks, is_tag, tagword, is_approve, employeeid, is_delete) 
                               VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, 0)`)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(newstatusData.Data, newstatusData.Data2, newstatusData.Data3, newstatusData.Data4, newstatusData.Data5, newstatusData.Data6, newstatusData.Data7)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2206,6 +2235,7 @@ func connect() {
 		}
 		var updateDocflowData UpdateDocflowData
 		if err := c.ShouldBindJSON(&updateDocflowData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2222,7 +2252,7 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE occupancydocflowtxn SET is_approve = 1 WHERE remarks = ? AND occupancyreceivingid = (SELECT occupancyid FROM occupancy WHERE controlNo = ?)")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
@@ -2230,14 +2260,14 @@ func connect() {
 		exec, err := dbpost.Exec(updateDocflowData.Data, updateDocflowData.Data2)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -2255,6 +2285,7 @@ func connect() {
 		}
 		var updateDocflowData UpdateDocflowData
 		if err := c.ShouldBindJSON(&updateDocflowData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2271,7 +2302,7 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE electricaldocflowtxn SET is_approve = 1 WHERE remarks = ? AND electricalid = (SELECT electricalid FROM electrical WHERE electricalNo = ?)")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
@@ -2279,14 +2310,14 @@ func connect() {
 		exec, err := dbpost.Exec(updateDocflowData.Data, updateDocflowData.Data2)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -2304,7 +2335,7 @@ func connect() {
 		}
 		var updateDocflowData UpdateDocflowData
 		if err := c.ShouldBindJSON(&updateDocflowData); err != nil {
-			c.AbortWithError(http.StatusBadRequest, err)
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2321,7 +2352,7 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE mechanicaldocflowtxn SET is_approve = 1 WHERE remarks = ? AND mechanicalid = (SELECT mechanicalid FROM mechanical WHERE mechApplicationNo = ?)")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
@@ -2329,14 +2360,14 @@ func connect() {
 		exec, err := dbpost.Exec(updateDocflowData.Data, updateDocflowData.Data2)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -2353,6 +2384,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2368,18 +2400,24 @@ func connect() {
 
 		dbpost, err := db.Prepare("UPDATE occupancy_orderofpayment SET popstransmitted = 1, is_release = 1 WHERE occupancyid = ? AND for_approval = 1 AND is_paid = 0 AND is_approve = 1")
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2395,6 +2433,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2410,18 +2449,24 @@ func connect() {
 
 		dbpost, err := db.Prepare("UPDATE electrical_orderofpayment_new SET popstransmitted = 1, is_release = 1 WHERE electricalid = ? AND for_approval = 1 AND is_paid = 0 AND is_approve = 1")
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2437,6 +2482,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2452,18 +2498,24 @@ func connect() {
 
 		dbpost, err := db.Prepare("UPDATE mechanical_orderofpayment SET popstransmitted = 1, is_release = 1 WHERE mechanicalid = ? AND for_approval = 1 AND is_paid = 0 AND is_approve = 1")
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2479,6 +2531,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2494,18 +2547,24 @@ func connect() {
 
 		dbpost, err := db.Prepare("UPDATE electrical_orderofpayment_new SET popstransmitted = 1, is_release = 1 WHERE electricalid = ? AND for_approval = 1 AND is_paid = 0 AND is_approve = 1")
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2523,6 +2582,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2538,18 +2598,24 @@ func connect() {
 
 		dbpost, err := db.Prepare("INSERT INTO esign_transactions (esign_transactionsid, esignid, referenceNo, date_signed) VALUES (NULL, ?, ?, ?)")
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(updateOpData.Data, updateOpData.Data2, updateOpData.Data3)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2577,7 +2643,7 @@ func connect() {
 		}
 		var postPopDate PostPopData
 		if err := c.ShouldBindJSON(&postPopDate); err != nil {
-			c.AbortWithError(http.StatusBadRequest, err)
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2639,6 +2705,7 @@ func connect() {
 		}
 		var postPopDate PostPopData
 		if err := c.ShouldBindJSON(&postPopDate); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2655,18 +2722,24 @@ func connect() {
 		dbpost, err := db.Prepare(`INSERT INTO orderpaydetail (OrderPayId, OPRefId, OPSysId, OPDate, AcctRefId, AcctFullName, AcctAddress, AccountCode, AmountBasic, OPPostedBy, OPPostDate, OfficeCode, Amt_GFLGU, Amt_GFDPWH, Amt_TFBO, TranRefId)
                               VALUES (NULL, ?, 'IIPS', ?, ?, ?, ?, ?, ?, ?, ?, 8751, ?, ?, ?, ?)`)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(postPopDate.Data, postPopDate.Data2, postPopDate.Data3, postPopDate.Data4, postPopDate.Data5, postPopDate.Data6, postPopDate.Data7, postPopDate.Data8, postPopDate.Data9, postPopDate.Data10, postPopDate.Data11, postPopDate.Data12, postPopDate.Data13)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2682,7 +2755,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
-			c.AbortWithError(http.StatusBadRequest, err)
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2699,7 +2772,7 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE occupancy_orderofpayment SET is_approve = 1 WHERE occupancyid = ? AND for_approval = 1 AND is_paid = 0")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
@@ -2707,14 +2780,14 @@ func connect() {
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -2731,7 +2804,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
-			c.AbortWithError(http.StatusBadRequest, err)
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2748,7 +2821,7 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE building_orderofpayment SET is_approve = 1 WHERE occupancyid = ? AND for_approval = 1 AND is_paid = 0")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
@@ -2756,14 +2829,14 @@ func connect() {
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -2780,7 +2853,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
-			c.AbortWithError(http.StatusBadRequest, err)
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2797,7 +2870,7 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE electrical_orderofpayment_new SET is_approve = 1 WHERE electricalid = ? AND for_approval = 1 AND is_paid = 0")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
@@ -2805,14 +2878,14 @@ func connect() {
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -2829,7 +2902,7 @@ func connect() {
 		}
 		var updateOpData UpdateOpData
 		if err := c.ShouldBindJSON(&updateOpData); err != nil {
-			c.AbortWithError(http.StatusBadRequest, err)
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2846,7 +2919,7 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE mechanical_orderofpayment SET is_approve = 1 WHERE mechanicalid = ? AND for_approval = 1 AND is_paid = 0")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
@@ -2854,14 +2927,14 @@ func connect() {
 		exec, err := dbpost.Exec(updateOpData.Data)
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -2879,6 +2952,7 @@ func connect() {
 		}
 		var newnameData NewnameData
 		if err := c.ShouldBindJSON(&newnameData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2895,19 +2969,23 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE employee SET employeename = ? WHERE employeeid = ?")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(newnameData.Data2, newnameData.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -2925,6 +3003,7 @@ func connect() {
 		}
 		var newnameData NewnameData
 		if err := c.ShouldBindJSON(&newnameData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -2941,25 +3020,80 @@ func connect() {
 		dbpost, err := db.Prepare("UPDATE esign SET password = ? WHERE employeeid = ?")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(newnameData.Data2, newnameData.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
 			c.String(http.StatusOK, "Success on Changing Password")
 		} else {
 			c.String(http.StatusInternalServerError, "Failed on Changing Password")
+		}
+
+	})
+
+	router.POST("/api/update-signature", middleware.TokenChecker(), func(c *gin.Context) {
+		type NewnameData struct {
+			Data  int    `json:"data"`  //employeeid
+			Data2 string `json:"data2"` //new signature
+		}
+		var newnameData NewnameData
+		if err := c.ShouldBindJSON(&newnameData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
+			c.String(http.StatusBadRequest, "Invalid request body")
+			return
+		}
+
+		c.Writer.Header().Set("X-XSS-Protection", "1; mode=block")
+		c.Writer.Header().Set("X-Content-Type-Options", "nosniff")
+		c.Writer.Header().Set("X-DNS-Prefetch-Control", "off")
+		c.Writer.Header().Set("X-Frame-Options", "DENY")
+		c.Writer.Header().Set("X-Download-Options", "noopen")
+		c.Writer.Header().Set("Referrer-Policy", "no-referrer")
+		c.Writer.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self';")
+		c.Writer.Header().Set("X-Server", "OCBO Server")
+
+		dbpost, err := db.Prepare("UPDATE esign SET image = ? WHERE employeeid = ?")
+		if err != nil {
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
+		}
+		defer dbpost.Close()
+
+		exec, err := dbpost.Exec(newnameData.Data2, newnameData.Data)
+		if err != nil {
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		affect, err := exec.RowsAffected()
+		if err != nil {
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		if affect > 0 {
+			c.String(http.StatusOK, "Success on Changing Signature")
+		} else {
+			c.String(http.StatusInternalServerError, "Failed on Changing Signature")
 		}
 
 	})
@@ -2987,19 +3121,23 @@ func connect() {
 		dbpost, err := db.Prepare("INSERT INTO esign_lock (esign_lockid, referenceNo, lock_code) VALUES (NULL, ?, ?)")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(savelockData.Data, savelockData.Data2)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -3015,6 +3153,7 @@ func connect() {
 		}
 		var forapprovalData forApprovalData
 		if err := c.ShouldBindJSON(&forapprovalData); err != nil {
+			c.AbortWithError(http.StatusBadRequest, errors.New("Invalid request body"))
 			c.String(http.StatusBadRequest, "Invalid request body")
 			return
 		}
@@ -3127,19 +3266,23 @@ func connect() {
 	// 	dbpost, err := db.Prepare("INSERT INTO esign_lock (esign_lockid, referenceNo, lock_code) VALUES (NULL, ?, ?)")
 	// 	if err != nil {
 	// 		c.AbortWithError(http.StatusInternalServerError, err)
-	// 		c.String(http.StatusInternalServerError, "Internal Server Error")
+	// 		c.String(http.StatusInternalServerError, err.Error())
 	// 		return
 	// 	}
 	// 	defer dbpost.Close()
 
 	// 	exec, err := dbpost.Exec(returnapprovalData.Data)
 	// 	if err != nil {
-	// 		panic(err.Error())
+	// 		c.AbortWithError(http.StatusInternalServerError, err)
+	// c.String(http.StatusInternalServerError, err.Error())
+	// return
 	// 	}
 
 	// 	affect, err := exec.RowsAffected()
 	// 	if err != nil {
-	// 		panic(err.Error())
+	// 		c.AbortWithError(http.StatusInternalServerError, err)
+	// c.String(http.StatusInternalServerError, err.Error())
+	// return
 	// 	}
 
 	// 	if affect > 0 {
@@ -3172,7 +3315,7 @@ func connect() {
 		checkErr := db.QueryRow("SELECT is_paid FROM electrical_orderofpayment_new WHERE electricalid = ?", deleteOp.Data).Scan(&isPaid)
 		if checkErr != nil {
 			c.AbortWithError(http.StatusInternalServerError, checkErr)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -3184,19 +3327,23 @@ func connect() {
 		dbpost, err := db.Prepare("DELETE FROM electrical_orderofpayment_new WHERE electricalid = ? AND is_paid = 0")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(deleteOp.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -3229,7 +3376,7 @@ func connect() {
 		checkErr := db.QueryRow("SELECT is_paid FROM occupancy_orderofpayment WHERE occupancyid = ?", deleteOp.Data).Scan(&isPaid)
 		if checkErr != nil {
 			c.AbortWithError(http.StatusInternalServerError, checkErr)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -3241,19 +3388,23 @@ func connect() {
 		dbpost, err := db.Prepare("DELETE FROM occupancy_orderofpayment WHERE occupancyid = ? AND is_paid = 0")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(deleteOp.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -3286,7 +3437,7 @@ func connect() {
 		checkErr := dbpop.QueryRow("SELECT COUNT(OrderPayId) AS resultId, COUNT(AFNum) AS resultCount FROM orderpaydetail WHERE OPRefId = ?", deleteOpLocal.Data).Scan(&resultId, &resultCount)
 		if checkErr != nil {
 			c.AbortWithError(http.StatusInternalServerError, checkErr)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 
@@ -3299,19 +3450,23 @@ func connect() {
 			dbpost, err := dbpop.Prepare("DELETE FROM orderpaydetail WHERE OPRefId = ?")
 			if err != nil {
 				c.AbortWithError(http.StatusInternalServerError, err)
-				c.String(http.StatusInternalServerError, "Internal Server Error")
+				c.String(http.StatusInternalServerError, err.Error())
 				return
 			}
 			defer dbpost.Close()
 
 			exec, err := dbpost.Exec(deleteOpLocal.Data)
 			if err != nil {
-				panic(err.Error())
+				c.AbortWithError(http.StatusInternalServerError, err)
+				c.String(http.StatusInternalServerError, err.Error())
+				return
 			}
 
 			affect, err := exec.RowsAffected()
 			if err != nil {
-				panic(err.Error())
+				c.AbortWithError(http.StatusInternalServerError, err)
+				c.String(http.StatusInternalServerError, err.Error())
+				return
 			}
 
 			if affect > 0 {
@@ -3345,19 +3500,23 @@ func connect() {
 		dbpost, err := db.Prepare("DELETE FROM esign_transactions WHERE referenceNo = ?")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(deleteOpLocal.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
@@ -3389,19 +3548,23 @@ func connect() {
 		dbpost, err := db.Prepare("DELETE FROM esign_lock WHERE referenceNo = ?")
 		if err != nil {
 			c.AbortWithError(http.StatusInternalServerError, err)
-			c.String(http.StatusInternalServerError, "Internal Server Error")
+			c.String(http.StatusInternalServerError, err.Error())
 			return
 		}
 		defer dbpost.Close()
 
 		exec, err := dbpost.Exec(deleteLock.Data)
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		affect, err := exec.RowsAffected()
 		if err != nil {
-			panic(err.Error())
+			c.AbortWithError(http.StatusInternalServerError, err)
+			c.String(http.StatusInternalServerError, err.Error())
+			return
 		}
 
 		if affect > 0 {
