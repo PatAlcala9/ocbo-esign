@@ -41,7 +41,10 @@ export default () => {
   }
 
   const clearCache = async () => {
-    caches.keys()
+    const cacheNames = await caches.keys()
+    for (let i = 0; i < cacheNames.length; i++) {
+      await caches.delete(cacheNames[i])
+    }
   }
 
   onMount(async () => {
