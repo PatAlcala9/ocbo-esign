@@ -1,4 +1,5 @@
 import { Tabs } from '@kobalte/core/tabs'
+import { FileField } from '@kobalte/core/file-field'
 import { useNavigate } from '@solidjs/router'
 import dayjs from 'dayjs'
 import { FaSolidThumbsUp, FaSolidUserGear } from 'solid-icons/fa'
@@ -32,7 +33,7 @@ import {
   _type,
   _units,
 } from '../../stores/pdfinfo.ts'
-import { checkConnection, createPdfElectrical, createPdfOccupancy, createPdfMechanical, deleteApi, getApi, getApiMulti, getDateTime, postApi, saveNewName, saveNewPassword, securePassword, statusPopsApi, voidPopsApi, voidApi } from '../../utils/functions/index.ts'
+import { checkConnection, createPdfElectrical, createPdfOccupancy, createPdfMechanical, deleteApi, getApi, getApiMulti, getDateTime, postApi, saveNewName, saveNewPassword, saveNewSignature, securePassword, statusPopsApi, voidPopsApi, voidApi } from '../../utils/functions/index.ts'
 import { AiOutlineLoading3Quarters } from 'solid-icons/ai'
 import { RiDocumentFileCloseFill } from 'solid-icons/ri'
 import './Assessor.sass'
@@ -42,6 +43,7 @@ const BACKEND = import.meta.env.VITE_BACKEND
 
 export default () => {
   const navigate = useNavigate()
+  const [file, setFile] = createSignal<File[]>()
 
   const [totalOp, setTotalOp] = createSignal(0)
   const [assessor, setAssessor] = createSignal('')
@@ -191,14 +193,48 @@ export default () => {
   //   setTfbo(tfboList)
   // }
 
-  const closeNotification = async () => {
+  const closeNotification = async (application: string) => {
     setPrinted(false)
     setVoidNotification(false)
-    await checkDivision()
-    if (isBuilding()) await getListForPrinting('building')
-    if (isOccupancy()) await getListForPrinting('occupancy')
-    if (isElectrical()) await getListForPrinting('electrical')
-    if (isMechanical()) await getListForPrinting('mechanical')
+
+    if (!selectedType().includes('Reprint')) {
+      await checkDivision()
+
+      if (isBuilding()) reloadExcept('building', application)
+      if (isOccupancy()) reloadExcept('occupancy', application)
+      if (isElectrical()) reloadExcept('electrical', application)
+      if (isMechanical()) reloadExcept('mechanical', application)
+    }
+  }
+
+  const reloadExcept = async (division: string, application: string) => {
+    if (division === 'electrical') {
+      const newApplicationListElectrical = applicationListElectrical().filter((item) => item !== application)
+      const applicationIndexElectrical = applicationListElectrical().findIndex((x) => x === application)
+      const newNameListElectrical = nameListElectrical()
+        .map((item, index) => (index === applicationIndexElectrical ? null : item))
+        .filter((item) => item !== null)
+
+      setApplicationListElectrical(newApplicationListElectrical)
+      setNameListElectrical(newNameListElectrical)
+    } else if (division === 'mechanical') {
+      const newApplicationListMechanical = applicationListMechanical().filter((item) => item !== application)
+      const applicationIndexMechanical = applicationListMechanical().findIndex((x) => x === application)
+      const newNameListMechanical = nameListMechanical()
+        .map((item, index) => (index === applicationIndexMechanical ? null : item))
+        .filter((item) => item !== null)
+
+      setApplicationListMechanical(newApplicationListMechanical)
+      setNameListMechanical(newNameListMechanical)
+    } else {
+      // const newApplicationListOccupancy = applicationListOccupancy().filter((item) => item !== application)
+      // const applicationIndexOccupancy = applicationListOccupancy().findIndex((x) => x === application)
+      // const newNameListOccupancy = nameListOccupancy()
+      //   .map((item, index) => (index === applicationIndexOccupancy ? null : item))
+      //   .filter((item) => item !== null)
+      // setApplicationListOccupancy(newApplicationListOccupancy)
+      // setNameListOccupancy(newNameListOccupancy)
+    }
   }
 
   const checkDivision = async () => {
@@ -361,11 +397,12 @@ export default () => {
     updateOrderofpayment = await updateOp(division)
 
     if (updateOrderofpayment) {
-      postTransaction(application)
+      setLoadingText('Creating new transaction record')
+      await postTransaction(application)
       setPrintedApplication(application)
       setPrinted(true)
 
-      setLoadingText(`Generating PDF`)
+      setLoadingText('Generating PDF')
       if (division === 'electrical') {
         createPdfElectrical()
       } else if (division === 'occupancy') {
@@ -639,9 +676,26 @@ export default () => {
     }
   }
 
+  const convertBase64 = (blob: Blob) => {
+    return new Promise((resolve, _) => {
+      const reader = new FileReader()
+      reader.onloadend = () => resolve(reader.result)
+      reader.readAsDataURL(blob)
+    })
+  }
+
   const saveConfig = async () => {
+    let base64image = ''
     if (configNewName() !== '') await saveNewName(parseInt(employeeId().toString()), configNewName())
     if (configNewPassword() !== '') await saveNewPassword(parseInt(employeeId().toString()), configNewEncPassword())
+
+    if (file() !== undefined) {
+      const blob = new Blob(file())
+      const base64 = await convertBase64(blob)
+      base64image = base64 as string
+
+      await saveNewSignature(parseInt(employeeId().toString()), base64image)
+    }
 
     setConfigNotification(true)
   }
@@ -1250,7 +1304,7 @@ export default () => {
         </Padding>
       </Page>
 
-      <div onClick={closeNotification}>
+      <div onClick={() => closeNotification(printedApplication())}>
         <Modal trigger={printed()} background="#123220ff" color="#cdfbe1f0" opacity={0.8}>
           <Padding top={1} bottom={1} left={2} right={2}>
             <Column>
@@ -1316,7 +1370,7 @@ export default () => {
         </Modal>
       </div>
 
-      <Modal trigger={openConfig()} background="#16212c" color="#ffffffed" opacity={0.8} width="30rem">
+      <Modal trigger={openConfig()} background="#16212c" color="#ffffffed" opacity={0.8} width="40rem">
         <Padding top={1} bottom={1} left={4} right={4}>
           <section class="config">
             <div class="config__row">
@@ -1342,6 +1396,26 @@ export default () => {
                 <span style="padding: 0.75rem 0 0 0">New Encrypted Password:</span>
                 <span>{configNewEncPassword()}</span>
               </Show>
+            </div>
+
+            <div class="config__edit">
+              <span class="config__edit__title">Change Signature</span>
+              <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".jpg, .jpeg, .png, .webp, .avif">
+                <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
+                <FileField.HiddenInput />
+                <FileField.ItemList class="filefield__itemList">
+                  {() => (
+                    <FileField.Item class="filefield__item">
+                      <FileField.ItemPreviewImage class="filefield__itemPreviewImage" />
+                      <FileField.ItemName class="filefield__itemName" />
+                      <FileField.ItemSize class="filefield__itemSize" />
+                      <FileField.ItemDeleteTrigger class="filefield__itemDeleteTrigger" onClick={() => setFile()}>
+                        Delete
+                      </FileField.ItemDeleteTrigger>
+                    </FileField.Item>
+                  )}
+                </FileField.ItemList>
+              </FileField>
             </div>
 
             <Show when={configError() !== ''}>
@@ -1377,7 +1451,7 @@ export default () => {
         </Modal>
       </div>
 
-      <div onClick={closeNotification}>
+      <div onClick={() => closeNotification(printedApplication())}>
         <Modal trigger={voidNotification() === true} background="#123220ff" color="#cdfbe1f0" opacity={0.8}>
           <Padding top={1} bottom={1} left={2} right={2}>
             <Column>
