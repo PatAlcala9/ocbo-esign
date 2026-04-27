@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('page loaded correctly', async ({ page }) => {
-  await page.goto('http://localhost:4321')
+  await page.goto('http://localhost:5173')
 
   await expect(page).toHaveTitle('FWT')
 
