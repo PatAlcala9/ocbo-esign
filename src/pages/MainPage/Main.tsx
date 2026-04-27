@@ -2,12 +2,13 @@ import { Tabs } from '@kobalte/core/tabs'
 import { useNavigate } from '@solidjs/router'
 import dayjs from 'dayjs'
 import { FaSolidThumbsUp, FaSolidUserGear } from 'solid-icons/fa'
+import { FileField } from '@kobalte/core/file-field'
 import { FiLogOut } from 'solid-icons/fi'
 import { VsRefresh } from 'solid-icons/vs'
 import { createEffect, createSignal, onMount } from 'solid-js'
 import { Show } from 'solid-js/web'
 import { Box, Button, Clickable, Column, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row } from '../../components/'
-import { checkConnection, deleteApi, getApi, getApiMulti, getDateTime, lockData, postApi, saveNewName, saveNewPassword, securePassword, voidPopsApi, voidApi, statusPopsApi } from '../../utils/functions'
+import { checkConnection, deleteApi, getApi, getApiMulti, getDateTime, lockData, postApi, saveNewName, saveNewPassword, saveNewSignature, securePassword, voidPopsApi, voidApi, statusPopsApi } from '../../utils/functions'
 import { AiOutlineLoading3Quarters } from 'solid-icons/ai'
 import { RiDocumentFileCloseFill } from 'solid-icons/ri'
 import './Main.sass'
@@ -19,6 +20,7 @@ const BACKEND = import.meta.env.VITE_BACKEND
 
 export default () => {
   const navigate = useNavigate()
+  const [file, setFile] = createSignal<File[]>()
 
   const [totalOp, setTotalOp] = createSignal('')
   const [assessor, setAssessor] = createSignal('')
@@ -39,8 +41,8 @@ export default () => {
 
   const [applicationListElectrical, setApplicationListElectrical] = createSignal<string[]>([])
   const [nameListElectrical, setNameListElectrical] = createSignal<string[]>([])
-  const [applicationListOccupancy, setApplicationListOccupancy] = createSignal<string[]>([])
-  const [nameListOccupancy, setNameListOccupancy] = createSignal<string[]>([])
+  // const [applicationListOccupancy, setApplicationListOccupancy] = createSignal<string[]>([])
+  // const [nameListOccupancy, setNameListOccupancy] = createSignal<string[]>([])
   const [applicationListMechanical, setApplicationListMechanical] = createSignal<string[]>([])
   const [nameListMechanical, setNameListMechanical] = createSignal<string[]>([])
 
@@ -74,9 +76,9 @@ export default () => {
     setApplicationListElectrical(responseE.result)
     setNameListElectrical(responseE.result2)
 
-    const responseO = await getApiMulti('get-listopapproval-occupancy')
-    setApplicationListOccupancy(responseO.result)
-    setNameListOccupancy(responseO.result2)
+    // const responseO = await getApiMulti('get-listopapproval-occupancy')
+    // setApplicationListOccupancy(responseO.result)
+    // setNameListOccupancy(responseO.result2)
 
     const responseM = await getApiMulti('get-listopapproval-mechanical')
     setApplicationListMechanical(responseM.result)
@@ -89,11 +91,11 @@ export default () => {
     setNameListElectrical(responseE.result2)
   }
 
-  const getListForApprovalOccupancy = async () => {
-    const responseO = await getApiMulti('get-listopapproval-occupancy')
-    setApplicationListOccupancy(responseO.result)
-    setNameListOccupancy(responseO.result2)
-  }
+  // const getListForApprovalOccupancy = async () => {
+  //   const responseO = await getApiMulti('get-listopapproval-occupancy')
+  //   setApplicationListOccupancy(responseO.result)
+  //   setNameListOccupancy(responseO.result2)
+  // }
 
   const getListForApprovalMechanical = async () => {
     const responseM = await getApiMulti('get-listopapproval-mechanical')
@@ -104,7 +106,7 @@ export default () => {
   const load = async (division: string) => {
     setConnected(await checkConnection())
     if (connected() === false) {
-      setErrorMessage('Could not gather list of applications')
+      setErrorMessage('Failed to fetch application list')
       return
     }
 
@@ -116,13 +118,42 @@ export default () => {
     if (division === 'electrical') {
       await getListForApprovalElectrical()
     } else if (division === 'occupancy') {
-      await getListForApprovalOccupancy()
+      // await getListForApprovalOccupancy()
     } else if (division === 'mechanical') {
       await getListForApprovalMechanical()
     } else {
       await getListForApproval()
     }
     setIsLoading(false)
+  }
+
+  const reloadExcept = async (application: string) => {
+    const newApplicationListElectrical = applicationListElectrical().filter((item) => item !== application)
+    const applicationIndexElectrical = applicationListElectrical().findIndex((x) => x === application)
+    const newNameListElectrical = nameListElectrical()
+      .map((item, index) => (index === applicationIndexElectrical ? null : item))
+      .filter((item) => item !== null)
+
+    setApplicationListElectrical(newApplicationListElectrical)
+    setNameListElectrical(newNameListElectrical)
+
+    const newApplicationListMechanical = applicationListMechanical().filter((item) => item !== application)
+    const applicationIndexMechanical = applicationListMechanical().findIndex((x) => x === application)
+    const newNameListMechanical = nameListMechanical()
+      .map((item, index) => (index === applicationIndexMechanical ? null : item))
+      .filter((item) => item !== null)
+
+    setApplicationListMechanical(newApplicationListMechanical)
+    setNameListMechanical(newNameListMechanical)
+
+    // const newApplicationListOccupancy = applicationListOccupancy().filter((item) => item !== application)
+    // const applicationIndexOccupancy = applicationListOccupancy().findIndex((x) => x === application)
+    // const newNameListOccupancy = nameListOccupancy()
+    //   .map((item, index) => (index === applicationIndexOccupancy ? null : item))
+    //   .filter((item) => item !== null)
+
+    // setApplicationListOccupancy(newApplicationListOccupancy)
+    // setNameListOccupancy(newNameListOccupancy)
   }
 
   const getopdetails = async (division: string, applicationNo: string) => {
@@ -245,6 +276,7 @@ export default () => {
         updateOrderofpayment = await updateOp(division)
 
         if (updateOrderofpayment) {
+          setLoadingText('Adding new transaction record')
           postTransaction()
           setApprovedApplication(application)
           setApproved(true)
@@ -268,6 +300,7 @@ export default () => {
         updateOrderofpayment = await updateOp(division)
 
         if (updateOrderofpayment) {
+          setLoadingText('Adding new transaction record')
           postTransaction()
           setApprovedApplication(application)
           setApproved(true)
@@ -285,6 +318,7 @@ export default () => {
         updateOrderofpayment = await updateOp(division)
 
         if (updateOrderofpayment) {
+          setLoadingText('Adding new transaction record')
           postTransaction()
           setApprovedApplication(application)
           setApproved(true)
@@ -483,9 +517,9 @@ export default () => {
   //   setTfbo(tfboList)
   // }
 
-  const closeNotification = async () => {
+  const closeNotification = async (application: string) => {
     setApproved(false)
-    await load('all')
+    await reloadExcept(application)
   }
 
   const removeEmployee = () => {
@@ -578,9 +612,26 @@ export default () => {
     setConfigNewEncPassword(encNewPassword)
   }
 
+  const convertBase64 = (blob: Blob) => {
+    return new Promise((resolve, _) => {
+      const reader = new FileReader()
+      reader.onloadend = () => resolve(reader.result)
+      reader.readAsDataURL(blob)
+    })
+  }
+
   const saveConfig = async () => {
+    let base64image = ''
     if (configNewName() !== '') await saveNewName(parseInt(ID), configNewName())
     if (configNewPassword() !== '') await saveNewPassword(parseInt(ID), configNewEncPassword())
+
+    if (file() !== undefined) {
+      const blob = new Blob(file())
+      const base64 = await convertBase64(blob)
+      base64image = base64 as string
+
+      await saveNewSignature(parseInt(employeeId().toString()), base64image)
+    }
 
     setConfigNotification(true)
   }
@@ -1139,7 +1190,7 @@ export default () => {
         </Modal>
       </div> */}
 
-      <div onClick={closeNotification}>
+      <div onClick={() => closeNotification(approvedApplication())}>
         <Modal trigger={approved()} background="#123220ff" color="#cdfbe1f0" opacity={0.8}>
           <Padding top={1} bottom={1} left={2} right={2}>
             <Column>
@@ -1183,7 +1234,7 @@ export default () => {
         </Modal>
       </div>
 
-      <Modal trigger={openConfig()} background="#16212c" color="#ffffffed" opacity={0.8} width="30rem">
+      <Modal trigger={openConfig()} background="#16212c" color="#ffffffed" opacity={0.8} width="40rem">
         <Padding top={1} bottom={1} left={4} right={4}>
           <section class="config">
             <div class="config__row">
@@ -1209,6 +1260,26 @@ export default () => {
                 <span style="padding: 0.75rem 0 0 0">New Encrypted Password:</span>
                 <span>{configNewEncPassword()}</span>
               </Show>
+            </div>
+
+            <div class="config__edit">
+              <span class="config__edit__title">Change Signature</span>
+              <FileField class="filefield" maxFiles={1} onFileAccept={(data) => setFile(data)} accept=".jpg, .jpeg, .png, .webp, .avif">
+                <FileField.Dropzone class="filefield__dropzone">Drag and drop or click to upload file</FileField.Dropzone>
+                <FileField.HiddenInput />
+                <FileField.ItemList class="filefield__itemList">
+                  {() => (
+                    <FileField.Item class="filefield__item">
+                      <FileField.ItemPreviewImage class="filefield__itemPreviewImage" />
+                      <FileField.ItemName class="filefield__itemName" />
+                      <FileField.ItemSize class="filefield__itemSize" />
+                      <FileField.ItemDeleteTrigger class="filefield__itemDeleteTrigger" onClick={() => setFile()}>
+                        Delete
+                      </FileField.ItemDeleteTrigger>
+                    </FileField.Item>
+                  )}
+                </FileField.ItemList>
+              </FileField>
             </div>
 
             <Show when={configError() !== ''}>
