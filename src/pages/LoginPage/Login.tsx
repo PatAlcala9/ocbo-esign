@@ -285,14 +285,14 @@ export default () => {
       <div onClick={closeChangesNotification}>
         <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
           <h3 class="modal-h3">Changelog</h3>
-          <h5 class="modal-h5">Latest update: April 27, 2026</h5>
+          <h5 class="modal-h5">Latest update: April 28, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
               <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Approval and Printing</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
-                  <span class="modal-tooltip__info">Optimized data reloading</span>
+                  <span class="modal-tooltip__info">Optimized Data Reloading</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* After approval or printing, the reload process was optimized to speed up</span>
                 <span class="modal-tooltip__subinfo modal-tooltip__nextline">loading the application list.</span>
@@ -314,9 +314,18 @@ export default () => {
                 <span class="modal-tooltip__title">Config</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
-                  <span class="modal-tooltip__info">Added re-upload signature</span>
+                  <span class="modal-tooltip__info">Added Re-upload Signature</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* An option to change your signature is now available.</span>
+              </div>
+              
+              <div class="modal-tooltip__group">
+                <span class="modal-tooltip__title">All Pages</span>
+                <Row content="left" gap={0.5}>
+                  <span class="modal-tooltip__category__green">New</span>
+                  <span class="modal-tooltip__info">Animation on Pop-up Messages</span>
+                </Row>
+                <span class="modal-tooltip__subinfo">* A smooth animation has been added when a message is displayed.</span>
               </div>
 
               <Row>
