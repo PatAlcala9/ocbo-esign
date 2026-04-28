@@ -18,7 +18,7 @@ export default (props: Props) => {
       <Show when={props.trigger}>
         <div class="modal">
           <Show when={props.border}>
-            <div class="modal__content" style={`background-color: ${props.background}; color: ${props.color}; border: 2px solid ${props.border}; opacity: ${props.opacity || 1}; width: ${props.width || 'auto'}`}>
+            <div  class="modal__content" style={`background-color: ${props.background}; color: ${props.color}; border: 2px solid ${props.border}; opacity: ${props.opacity || 1}; width: ${props.width || 'auto'}`}>
               {props.children}
             </div>
           </Show>
@@ -29,7 +29,7 @@ export default (props: Props) => {
             </div>
           </Show>
         </div>
-      </Show >
+      </Show>
     </>
   )
 }
