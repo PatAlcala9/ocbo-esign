@@ -285,48 +285,44 @@ export default () => {
       <div onClick={closeChangesNotification}>
         <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
           <h3 class="modal-h3">Changelog</h3>
-          <h5 class="modal-h5">Latest update: April 28, 2026</h5>
+          <h5 class="modal-h5">Latest update: May 14, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
               <div class="modal-tooltip__group">
-                <span class="modal-tooltip__title">Approval and Printing</span>
+                <span class="modal-tooltip__title">Approval</span>
                 <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__green">New</span>
-                  <span class="modal-tooltip__info">Optimized Data Reloading</span>
+                  <span class="modal-tooltip__category__yellow">Patch</span>
+                  <span class="modal-tooltip__info">List Reordered</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* After approval or printing, the reload process was optimized to speed up</span>
-                <span class="modal-tooltip__subinfo modal-tooltip__nextline">loading the application list.</span>
+                <span class="modal-tooltip__subinfo">* The list of applications ready for approval has been rearranged in ascending order.</span>
+              </div>
+
+              <div class="modal-tooltip__group">
+                <span class="modal-tooltip__title">Backend</span>
+                <Row content="left" gap={0.5}>
+                  <span class="modal-tooltip__category__yellow">Patch</span>
+                  <span class="modal-tooltip__info">Improved Token Checker</span>
+                </Row>
+                <span class="modal-tooltip__subinfo">* Checking of security tokens is now 40% faster.</span>
               </div>
 
               {/*<div class="modal-tooltip__group">
-                <span class="modal-tooltip__title">Both Printing and Approval</span>
-                <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__yellow">Explain</span>
-                  <span class="modal-tooltip__info">Loading</span>
-                </Row>
-                <span class="modal-tooltip__subinfo">* To prevent double entry and incomplete transactions.</span>
-                <span class="modal-tooltip__subinfo">* Clicking on another application while background processes are still actively running</span>
-                <span class="modal-tooltip__subinfo modal-tooltip__nextline">was the main cause of transaction problems.</span>
-                <span class="modal-tooltip__subinfo__last">* Adding loading screen was the fix.</span>
-              </div>*/}
-
-              <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Config</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
                   <span class="modal-tooltip__info">Added Re-upload Signature</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* An option to change your signature is now available.</span>
-              </div>
-              
-              <div class="modal-tooltip__group">
+              </div>*/}
+
+              {/*<div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">All Pages</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
                   <span class="modal-tooltip__info">Animation on Pop-up Messages</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* A smooth animation has been added when a message is displayed.</span>
-              </div>
+              </div>*/}
 
               <Row>
                 <span class="close-text">Click anywhere to close</span>
