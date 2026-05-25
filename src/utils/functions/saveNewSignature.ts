@@ -1,8 +1,8 @@
 import { postApi } from './index.ts'
 
-export default async(id: number, name: string) => {
+export default async(id: number, signature: string) => {
     await postApi('update-signature', {
-      data: id,
-      data2: name
+      data: signature,
+      data2: id
     })
   }
