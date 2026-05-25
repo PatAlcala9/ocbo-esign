@@ -301,10 +301,10 @@ export default () => {
                 <span class="modal-tooltip__title">Backend</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
-                  <span class="modal-tooltip__info">Added Concurrency Processing</span>
+                  <span class="modal-tooltip__info">Added Concurrency Support</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* The API can now handle multiple concurrent requests at the same time.</span>
-                <span class="modal-tooltip__subinfo">* Handling of data traffic is enhanced by processing several tasks</span>
+                <span class="modal-tooltip__subinfo">* Handling of data traffic is now enhanced by processing several tasks</span>
                 <span class="modal-tooltip__subinfo modal-tooltip__nextline">simultaneously with minimal latency.</span>
               </div>
 
