@@ -285,25 +285,27 @@ export default () => {
       <div onClick={closeChangesNotification}>
         <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
           <h3 class="modal-h3">Changelog</h3>
-          <h5 class="modal-h5">Latest update: May 14, 2026</h5>
+          <h5 class="modal-h5">Latest update: May 25, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
-              <div class="modal-tooltip__group">
+              {/*<div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Approval</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__yellow">Patch</span>
                   <span class="modal-tooltip__info">List Reordered</span>
                 </Row>
                 <span class="modal-tooltip__subinfo">* The list of applications ready for approval has been rearranged in ascending order.</span>
-              </div>
+              </div>*/}
 
               <div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Backend</span>
                 <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__yellow">Patch</span>
-                  <span class="modal-tooltip__info">Improved Token Checker</span>
+                  <span class="modal-tooltip__category__green">New</span>
+                  <span class="modal-tooltip__info">Added Concurrency Processing</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* Checking of security tokens is now 40% faster.</span>
+                <span class="modal-tooltip__subinfo">* The API can now handle multiple concurrent requests at the same time.</span>
+                <span class="modal-tooltip__subinfo">* Handling of data traffic is enhanced by processing several tasks</span>
+                <span class="modal-tooltip__subinfo modal-tooltip__nextline">simultaneously with minimal latency.</span>
               </div>
 
               {/*<div class="modal-tooltip__group">
