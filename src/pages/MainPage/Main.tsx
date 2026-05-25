@@ -289,7 +289,7 @@ export default () => {
         signed = await setNewStatus(division, 'OCCUPANCY ORDER OF PAYMENT APPROVED AND SIGNED', '172', 'OCCOPAPPROVEDSIGNED', 1)
         updateDocflow(division, application, 'FOR OCCUPANCY RECOMMENDING APPROVAL')
         if (bldgadditional) {
-          const neededToUpdate = await checkApproval(application, 'FOR ADDITIONAL ORDER OF PAYMENT RECOMMENDING APPROVAL')
+          const neededToUpdate = await checkIfApprovalOccupancy(application, 'FOR ADDITIONAL ORDER OF PAYMENT RECOMMENDING APPROVAL')
           if (!neededToUpdate) updateDocflow(division, application, 'FOR ADDITIONAL ORDER OF PAYMENT RECOMMENDING APPROVAL')
         }
         if (!signed) return
@@ -579,8 +579,8 @@ export default () => {
     }
   }
 
-  const checkApproval = async (application: string, status: string) => {
-    const response = await getApi('check-approval', status, application)
+  const checkIfApprovalOccupancy = async (application: string, status: string) => {
+    const response = await getApi('check-ifapproval-occupancy', status, application)
     return response
   }
 
