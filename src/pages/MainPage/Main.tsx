@@ -7,7 +7,7 @@ import { FiLogOut } from 'solid-icons/fi'
 import { VsRefresh } from 'solid-icons/vs'
 import { createEffect, createSignal, onMount } from 'solid-js'
 import { Show } from 'solid-js/web'
-import { Box, Button, Clickable, Column, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row } from '../../components/'
+import { Box, Button, Clickable, Column, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row, Card } from '../../components/'
 import { checkConnection, deleteApi, getApi, getApiMulti, getDateTime, lockData, postApi, saveNewName, saveNewPassword, saveNewSignature, securePassword, voidPopsApi, voidApi, statusPopsApi } from '../../utils/functions'
 import { AiOutlineLoading3Quarters } from 'solid-icons/ai'
 import { RiDocumentFileCloseFill } from 'solid-icons/ri'
@@ -899,7 +899,13 @@ export default () => {
                   </Show>
                   <Show when={!isLoading()}>
                     <Show when={applicationListElectrical().length > 0}>
-                      <table class="table">
+                      <Row gap={1}>
+                        {applicationListElectrical().map((item: string, index: number) => (
+                          <Card division="Electrical" applicationNo={item} name={nameListElectrical()[index]}></Card>
+                        ))}
+                      </Row>
+
+                      {/*<table class="table">
                         <thead>
                           <tr>
                             <th>Application Number</th>
@@ -999,7 +1005,7 @@ export default () => {
                             </tr>
                           ))}
                         </tbody>
-                      </table>
+                      </table>*/}
                     </Show>
 
                     <Show when={applicationListElectrical().length === 0}>
