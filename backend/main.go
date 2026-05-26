@@ -2625,7 +2625,7 @@ func connect() {
 		}
 	})
 
-	router.POST("/api/post-pops", func(c *gin.Context) {
+	router.POST("/api/post-pops", middleware.TokenChecker(), func(c *gin.Context) {
 		type PostPopData struct {
 			Data   string `json:"data"`   //applicationNo
 			Data2  string `json:"data2"`  //date
@@ -2687,7 +2687,7 @@ func connect() {
 		}
 	})
 
-	router.POST("/api/post-pops-local", func(c *gin.Context) {
+	router.POST("/api/post-pops-local", middleware.TokenChecker(), func(c *gin.Context) {
 		type PostPopData struct {
 			Data   string `json:"data"`   //applicationNo
 			Data2  string `json:"data2"`  //date
@@ -2749,7 +2749,7 @@ func connect() {
 		}
 	})
 
-	router.POST("/api/update-opapproved-occupancy", func(c *gin.Context) {
+	router.POST("/api/update-opapproved-occupancy", middleware.TokenChecker(), func(c *gin.Context) {
 		type UpdateOpData struct {
 			Data int `json:"data"`
 		}
