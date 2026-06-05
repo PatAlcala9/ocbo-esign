@@ -2,38 +2,38 @@
 @use '/src/styles/fonts.sass' as fonts
 @use 'sass:color'
 
-$bulmaPrimary: rgb(0, 235, 199)
-$bulmaPrimaryText: rgb(0, 31, 26)
-$bulmaLink: rgb(92, 111, 255)
-$bulmaLinkText: rgb(245, 246, 255)
-$bulmaInfo: rgb(128, 217, 255)
-$bulmaInfoText: rgb(0, 36, 51)
-$bulmaSuccess: rgb(91, 205, 154)
-$bulmaSuccessText: rgb(10, 31, 21)
-$bulmaWarning: rgb(255, 191, 41)
-$bulmaWarningText: rgb(41, 29, 0)
-$bulmaDanger: rgb(255, 128, 153)
-$bulmaDangerText: rgb(26, 0, 5)
-$bulmaLight: rgb(255, 255, 255)
-$bulmaLightText: rgb(46, 51, 61)
-$bulmaDark: rgb(57, 63, 76)
-$bulmaDarkText: rgb(243, 244, 246)
-$bulmaText: rgb(31, 34, 41)
-$bulmaTextText: rgb(235, 236, 240)
-$bulmaGhost: rgba(0,0,0,0)
-$bulmaGhostText: rgb(66, 88, 255)
+$bulmaPrimary: rgba(0, 235, 199, 0.8)
+$bulmaPrimaryText: rgba(0, 31, 26, 0.8)
+$bulmaLink: rgba(92, 111, 255, 0.8)
+$bulmaLinkText: rgba(245, 246, 255, 0.8)
+$bulmaInfo: rgba(128, 217, 255, 0.8)
+$bulmaInfoText: rgba(0, 36, 51, 0.8)
+$bulmaSuccess: rgba(91, 205, 154, 0.8)
+$bulmaSuccessText: rgba(10, 31, 21, 0.8)
+$bulmaWarning: rgba(255, 191, 41, 0.8)
+$bulmaWarningText: rgba(41, 29, 0, 0.8)
+$bulmaDanger: rgba(255, 128, 153, 0.8)
+$bulmaDangerText: rgba(26, 0, 5, 0.8)
+$bulmaLight: rgba(255, 255, 255, 0.8)
+$bulmaLightText: rgba(46, 51, 61, 0.8)
+$bulmaDark: rgba(57, 63, 76, 0.8)
+$bulmaDarkText: rgba(243, 244, 246, 0.8)
+$bulmaText: rgba(31, 34, 41, 0.8)
+$bulmaTextText: rgba(235, 236, 240, 0.8)
+$bulmaGhost: rgba(0,0,0,0.8)
+$bulmaGhostText: rgba(66, 88, 255, 0.8)
 
-$bootstrapTextLight: rgb(255, 255, 253)
-$bootstrapTextDark: rgb(0, 0, 2)
-$bootstrapTextLink: rgb(139, 185, 254)
-$bootstrapPrimary: rgb(13, 110, 253)
-$bootstrapSecondary: rgb(92, 99, 106)
-$bootstrapSuccess: rgb(21, 115, 71)
-$bootstrapDanger: rgb(187, 45, 59)
-$bootstrapWarning: rgb(255, 202, 44)
-$bootstrapInfo: rgb(49, 210, 242)
-$bootstrapLight: rgb(211, 212, 213)
-$bootstrapDark: rgb(33, 37, 41)
+$bootstrapTextLight: rgba(255, 255, 253, 0.8)
+$bootstrapTextDark: rgba(0, 0, 2, 0.8)
+$bootstrapTextLink: rgba(139, 185, 254, 0.8)
+$bootstrapPrimary: rgba(13, 110, 253, 0.8)
+$bootstrapSecondary: rgba(92, 99, 106, 0.8)
+$bootstrapSuccess: rgba(21, 115, 71, 0.8)
+$bootstrapDanger: rgba(187, 45, 59, 0.8)
+$bootstrapWarning: rgba(255, 202, 44, 0.8)
+$bootstrapInfo: rgba(49, 210, 242, 0.8)
+$bootstrapLight: rgba(211, 212, 213, 0.8)
+$bootstrapDark: rgba(33, 37, 41, 0.8)
 
 .button
   background-color: vars.$primaryColor
@@ -221,3 +221,20 @@ $bootstrapDark: rgb(33, 37, 41)
   &:hover
     color: color.adjust($bootstrapTextLink, $lightness: 5%)
     background-color: transparent
+
+.bo-outline-primary
+  @extend .button
+  font-family: 'Segoe UI', fonts.$Roboto
+  background-color: transparent
+  color: $bootstrapTextLight
+  border: 1px solid $bootstrapPrimary
+  font-size: 1rem
+  border-radius: 0.375rem
+  font-weight: 400
+  padding: 0.5rem 1.25rem
+  height: 2.5rem
+  margin: 0.25rem 0.125rem
+
+  &:hover
+    background-color: rgba($bootstrapPrimary, 0.2)
+    border: 1px solid color.adjust($bootstrapPrimary, $lightness: 5%)
