@@ -1,4 +1,3 @@
-
 import './Button.sass'
 import type { JSXElement } from 'solid-js'
 import { Row } from '../index'
@@ -9,7 +8,7 @@ interface Props {
   to?: string
   onClick?: () => void
   edges?: 'curved' | 'rounded' | 'flat'
-  design?: 'bu-primary' | 'bu-link' | 'bu-info' | 'bu-success' | 'bu-warning' | 'bu-danger' | 'bu-dark' | 'bu-light' | 'bu-text' | 'bu-ghost' | 'bo-primary' | 'bo-secondary' | 'bo-success' | 'bo-danger' | 'bo-warning' | 'bo-info' | 'bo-light' | 'bo-dark' | 'bo-link'| 'bo-outline-primary'
+  design?: 'bu-primary' | 'bu-link' | 'bu-info' | 'bu-success' | 'bu-warning' | 'bu-danger' | 'bu-dark' | 'bu-light' | 'bu-text' | 'bu-ghost' | 'bo-primary' | 'bo-secondary' | 'bo-success' | 'bo-danger' | 'bo-warning' | 'bo-info' | 'bo-light' | 'bo-dark' | 'bo-link' | 'bo-outline-primary'
   submit?: boolean
   newtab?: boolean
   width?: number
@@ -18,6 +17,8 @@ interface Props {
   children?: JSXElement
   background?: string
   color?: string
+  prefetch?: boolean
+  onMouseOver?: () => void
 }
 
 const getBorderRadius = (edge: Props['edges']) => {
@@ -76,14 +77,26 @@ export default (props: Props) => {
             </Show>
 
             <Show when={!props.submit}>
-              <button class={props.design} onClick={props.onClick} style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
-                <Row gap={0.5}>
-                  <Show when={props.icon}>
-                    <span>{Icon && <Icon size={24} />}</span>
-                  </Show>
-                  {props.label || 'Click Me!'}
-                </Row>
-              </button>
+              <Show when={!props.prefetch}>
+                <button class={props.design} onClick={props.onClick} style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
+                  <Row gap={0.5}>
+                    <Show when={props.icon}>
+                      <span>{Icon && <Icon size={24} />}</span>
+                    </Show>
+                    {props.label || 'Click Me!'}
+                  </Row>
+                </button>
+              </Show>
+              <Show when={props.prefetch}>
+                <button class={props.design} onMouseEnter={props.onMouseOver} onClick={props.onClick} style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
+                  <Row gap={0.5}>
+                    <Show when={props.icon}>
+                      <span>{Icon && <Icon size={24} />}</span>
+                    </Show>
+                    {props.label || 'Click Me!'}
+                  </Row>
+                </button>
+              </Show>
             </Show>
           </Match>
           <Match when={!props.design}>
@@ -97,12 +110,22 @@ export default (props: Props) => {
             </Show>
 
             <Show when={!props.submit}>
-              <button class="button" onClick={props.onClick} style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
-                <Show when={props.icon}>
-                  <span>{Icon && <Icon size={24} />}</span>
-                </Show>
-                {props.label || 'Click Me!'}
-              </button>
+              <Show when={!props.prefetch}>
+                <button class="button" onClick={props.onClick} style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
+                  <Show when={props.icon}>
+                    <span>{Icon && <Icon size={24} />}</span>
+                  </Show>
+                  {props.label || 'Click Me!'}
+                </button>
+              </Show>
+              <Show when={props.prefetch}>
+                <button class="button" onMouseEnter={props.onMouseOver} onClick={props.onClick} style={`${borderRadius}; width: ${props.wide ? '100%' : props.width}`}>
+                  <Show when={props.icon}>
+                    <span>{Icon && <Icon size={24} />}</span>
+                  </Show>
+                  {props.label || 'Click Me!'}
+                </button>
+              </Show>
             </Show>
           </Match>
         </Switch>

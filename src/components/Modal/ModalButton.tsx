@@ -16,6 +16,7 @@ interface Props {
   wide?: boolean
   class?: string
   function?: () => Promise<void>
+  prefetch?: boolean
 }
 
 export default (props: Props) => {
@@ -28,14 +29,32 @@ export default (props: Props) => {
     setIsOpen(true)
   }
 
+  const openHandlerPrefetch = async () => {
+    if (props.function) {
+      await props.function()
+    }
+    // setIsOpen(true)
+  }
+
+  const openHandlerAfterPrefetch = async () => {
+    // if (props.function) {
+    //   await props.function()
+    // }
+    setIsOpen(true)
+  }
+
   const closeHandler = () => {
     setIsOpen(false)
   }
 
   return (
     <>
-      <Show when={!isOpen()}>
+      <Show when={!isOpen() && !props.prefetch}>
         <Button label={props.label} edges={props.edges} design={props.design} onClick={openHandler} />
+      </Show>
+
+      <Show when={!isOpen() && props.prefetch}>
+        <Button label={props.label} edges={props.edges} design={props.design} onMouseOver={openHandlerPrefetch} onClick={openHandlerAfterPrefetch} prefetch />
       </Show>
 
       <Show when={isOpen()}>
