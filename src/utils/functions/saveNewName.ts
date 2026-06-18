@@ -1,7 +1,7 @@
 import { postApi } from './index.ts'
 
 export default async(id: number, name: string) => {
-    await postApi('ezZA-04_MYXo4KhG9A8QEkqZa', {
+    await postApi('48e0a71f62-66874b9687', {
       data: name,
       data2: id
     })

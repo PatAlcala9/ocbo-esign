@@ -4,7 +4,7 @@ const API = import.meta.env.VITE_BACKEND
 
 export default async () => {
   try {
-    const check = await ofetch(API + 'Pp4h5ZwIstV4C4BDErhBl1Xrg')
+    const check = await ofetch(API + '3e9e21e59c08b2d5780b')
     const result = check.result
     return result
   } catch {
