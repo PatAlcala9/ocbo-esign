@@ -19,7 +19,7 @@ export default async (api: string, body: Object) => {
         'OCBO-Token': hash,
       },
       retry: 3,
-      retryDelay: 500,
+      retryDelay: 200,
       retryStatusCodes: [400, 404, 405, 500, 502],
       method: 'POST',
       body: body,
