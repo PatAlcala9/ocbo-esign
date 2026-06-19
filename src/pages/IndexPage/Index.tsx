@@ -16,26 +16,26 @@ let headId: string
 
 export default () => {
   const getAssessors = async () => {
-    const assessors = await getApi('get-list-assessors')
+    const assessors = await getApi('e60dbde84b2a5307d399')
     assessorsNameList = [...assessors]
     sessionStorage.setItem('assessors', JSON.stringify([...assessorsNameList]))
   }
 
   const getRegistered = async () => {
-    const registered = await getApi('get-list-registered')
+    const registered = await getApi('289da0205ab91ea94824')
     registeredNameList = [...registered]
 
     sessionStorage.setItem('registered', JSON.stringify([...registeredNameList]))
   }
 
   const getHead = async () => {
-    const response = await getApi('get-headname')
+    const response = await getApi('5a211530266757b41510')
     headName = response
     sessionStorage.setItem('head', headName)
   }
 
   const getHeadId = async () => {
-    const response = await getApi('get-headid')
+    const response = await getApi('81af1f8ce65c9194a0f0')
     headId = response
     sessionStorage.setItem('headid', headId)
   }

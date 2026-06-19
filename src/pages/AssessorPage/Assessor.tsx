@@ -98,7 +98,7 @@ export default () => {
   let bldgadditional = false
 
   const checkAccess = async (access: string) => {
-    const response = await getApi('check-access', access, employeeId())
+    const response = await getApi('f54889f1a495bc025dbd', access, employeeId())
     const result = response
     if (result > 0) return true
     else return false
@@ -106,8 +106,24 @@ export default () => {
 
   const getPrintDetails = async (division: string, id: number) => {
     let response
-    if (selectedType() === 'Print') response = await getApiMulti(`get-printdetails-${division}`, id)
-    else response = await getApiMulti(`get-reprintdetails-${division}`, id)
+    // if (selectedType() === 'Print') response = await getApiMulti(`get-printdetails-${division}`, id)
+    // else response = await getApiMulti(`get-reprintdetails-${division}`, id)
+
+    if (selectedType() === 'Print') {
+      if (division === 'electrical') {
+        response = await getApiMulti('d4b559313807a7e36ac2', id)
+      } else if (division === 'mechanical') {
+        response = await getApiMulti('af6aabfae3c621c2ef9d', id)
+      } else if (division === 'occupancy') {
+        response = await getApiMulti('598e37a2d3ef520624c4', id)
+      }
+    } else {
+      if (division === 'electrical') {
+        response = await getApiMulti('2661e689e5e4bdd3bd15', id)
+      } else if (division === 'mechanical') {
+        response = await getApiMulti('97ee2bff2f1c8acde640', id)
+      }
+    }
 
     const applicationno = response.result
     const date = response.result2
@@ -140,8 +156,26 @@ export default () => {
 
   const getPrintDetailsFees = async (division: string, id: number) => {
     let response
-    if (selectedType() === 'Print') response = await getApiMulti(`get-printdetailsfees-${division}`, id)
-    else response = await getApiMulti(`get-reprintdetailsfees-${division}`, id)
+    // if (selectedType() === 'Print') response = await getApiMulti(`get-printdetailsfees-${division}`, id)
+    // else response = await getApiMulti(`get-reprintdetailsfees-${division}`, id)
+
+    if (selectedType() === 'Print') {
+      if (division === 'electrical') {
+        response = await getApiMulti('24e54b36a6839124d656', id)
+      } else if (division === 'mechanical') {
+        response = await getApiMulti('c059cbc6422a7fbf03d3', id)
+      } else if (division === 'occupancy') {
+        response = await getApiMulti('ad40831ec5f67ced2c0f', id)
+      }
+    } else {
+      if (division === 'electrical') {
+        response = await getApiMulti('3f62a629957a34823aab', id)
+      } else if (division === 'mechanical') {
+        response = await getApiMulti('638308520f650991708f', id)
+      } else if (division === 'occupancy') {
+        response = await getApiMulti('b3cbb6b1ce9cda16fa03', id)
+      }
+    }
 
     const feeList = response.result
     const accountCodeList = response.result2
@@ -154,7 +188,7 @@ export default () => {
     _additional.set(false)
 
     if (division === 'occupancy' && bldgadditional) {
-      const response = await getApiMulti('get-printdetailsfees-bldgadditional', id)
+      const response = await getApiMulti('efa81075e2a0c0c12415', id)
       const feeList = response.result
       const accountCodeList = response.result2
       const amountList = response.result3
@@ -260,13 +294,21 @@ export default () => {
     if (division === 'occupancy') {
       let additionalResult
       if (selectedType() === 'Print') {
-        additionalResult = await getApi('check-bldgadditional-printing', applicationNo)
-      } else additionalResult = await getApi('check-bldgadditional-reprinting', applicationNo)
+        additionalResult = await getApi('3037a5adace94528ccf4', applicationNo)
+      } else additionalResult = await getApi('60067c5e12316eed92ab', applicationNo)
 
       bldgadditional = additionalResult > 0
     }
 
-    const op = await getApiMulti(`get-opdetails-${division}`, applicationNo)
+    // const op = await getApiMulti(`get-opdetails-${division}`, applicationNo)
+    let op
+    if (division === 'electrical') {
+      op = await getApiMulti('533b63af79c27bb782f3', applicationNo)
+    } else if (division === 'mechanical') {
+      op = await getApiMulti('ab0aec88a5615fd28f48', applicationNo)
+    } else if (division === 'occupancy') {
+      op = await getApiMulti('185caa987eba4376ba0d', applicationNo)
+    }
 
     setLocation(op.result[0])
     setType(op.result2[0])
@@ -303,8 +345,29 @@ export default () => {
       setIsLoading(true)
       setLoadingText('Getting List to Print')
       let response: any
-      if (selectedType() === 'Print') response = await getApiMulti(`get-listopprinting-${division}`)
-      else response = await getApiMulti(`get-listopreprinting-${division}`)
+      // if (selectedType() === 'Print') response = await getApiMulti(`get-listopprinting-${division}`)
+      // else response = await getApiMulti(`get-listopreprinting-${division}`)
+
+      if (selectedType() === 'Print') {
+        if (division === 'building') {
+          response = await getApiMulti('fd07a63e41d623e9eeac')
+        } else if (division === 'electrical') {
+          response = await getApiMulti('3a6b7c295ec69763503d')
+        } else if (division === 'mechanical') {
+          response = await getApiMulti('d8b4f6ed40f0fc0808b7')
+        } else if (division === 'occupancy') {
+          response = await getApiMulti('e1a16fbc5401bbd10a5f')
+        }
+      } else {
+        // response = await getApiMulti(`get-listopreprinting-${division}`)
+        if (division === 'electrical') {
+          response = await getApiMulti('d3a1370fc767ed2a63f9')
+        } else if (division === 'mechanical') {
+          response = await getApiMulti('e47591599e22f3ca9864')
+        } else if (division === 'occupancy') {
+          response = await getApiMulti('70a6646fc9559aebfe66')
+        }
+      }
 
       if (filter() !== '' && filter().trim().length !== 0) {
         const filteredApplications = response.result.filter((item: string) => item.includes(filter()))
@@ -522,9 +585,23 @@ export default () => {
   }
 
   const updateOp = async (division: string) => {
-    const post = await postApi(`update-opprinted-${division}`, {
-      data: parseInt(applicationId().toString(), 10),
-    })
+    // const post = await postApi(`update-opprinted-${division}`, {
+    //   data: parseInt(applicationId().toString(), 10),
+    // })
+    let post
+    if (division === 'electrical') {
+      post = await postApi('48e0a71f62-7e98f574d2', {
+        data: parseInt(applicationId().toString(), 10),
+      })
+    } else if (division === 'mechanical') {
+      post = await postApi('48e0a71f62-6f0d9f6b57', {
+        data: parseInt(applicationId().toString(), 10),
+      })
+    } else if (division === 'occupancy') {
+      post = await postApi('48e0a71f62-ca2a04993b', {
+        data: parseInt(applicationId().toString(), 10),
+      })
+    }
     return post
   }
 
@@ -533,37 +610,94 @@ export default () => {
     const formattedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
     const statusid = parseInt(applicationId().toString(), 10)
 
-    const post = await postApi(`post-newstatus-${division}`, {
-      data: statusid,
-      data2: formattedDate,
-      data3: status,
-      data4: tag,
-      data5: tagword,
-      data6: parseInt(approved.toString(), 10),
-      data7: parseInt(employeeId().toString(), 10),
-    })
+    // const post = await postApi(`post-newstatus-${division}`, {
+    //   data: statusid,
+    //   data2: formattedDate,
+    //   data3: status,
+    //   data4: tag,
+    //   data5: tagword,
+    //   data6: parseInt(approved.toString(), 10),
+    //   data7: parseInt(employeeId().toString(), 10),
+    // })
+
+    let post
+    if (division === 'electrical') {
+      post = await postApi('4cd315b87a-901cde1e64', {
+        data: statusid,
+        data2: formattedDate,
+        data3: status,
+        data4: tag,
+        data5: tagword,
+        data6: parseInt(approved.toString(), 10),
+        data7: parseInt(employeeId().toString(), 10),
+      })
+    } else if (division === 'mechanical') {
+      post = await postApi('4cd315b87a-34b8064d45', {
+        data: statusid,
+        data2: formattedDate,
+        data3: status,
+        data4: tag,
+        data5: tagword,
+        data6: parseInt(approved.toString(), 10),
+        data7: parseInt(employeeId().toString(), 10),
+      })
+    } else if (division === 'occupancy') {
+      post = await postApi('4cd315b87a-8f2df1a3b4', {
+        data: statusid,
+        data2: formattedDate,
+        data3: status,
+        data4: tag,
+        data5: tagword,
+        data6: parseInt(approved.toString(), 10),
+        data7: parseInt(employeeId().toString(), 10),
+      })
+    }
     return post
   }
 
   const updateDocflow = async (division: string, application: string, status: string) => {
-    await postApi(`update-docflow-${division}`, {
-      data: status,
-      data2: application,
-    })
+    // await postApi(`update-docflow-${division}`, {
+    //   data: status,
+    //   data2: application,
+    // })
+    if (division === 'electrical') {
+      await postApi('48e0a71f62-0604d816c0', {
+        data: status,
+        data2: application,
+      })
+    } else if (division === 'mechanical') {
+      await postApi('48e0a71f62-d465ed3536', {
+        data: status,
+        data2: application,
+      })
+    } else if (division === 'occupancy') {
+      await postApi('48e0a71f62-12e025162c', {
+        data: status,
+        data2: application,
+      })
+    }
   }
 
   const checkDocflow = async (division: string, application: string, status: string) => {
-    const response = await getApi(`check-docflowprinting-${division}`, application, status)
+    // const response = await getApi(`check-docflowprinting-${division}`, application, status)
+    let response
+    if (division === 'electrical') {
+      response = await getApi('d12ee69c9b3488317dea', application, status)
+    } else if (division === 'mechanical') {
+      response = await getApi('c4023dbc59923126c646', application, status)
+    } else if (division === 'occupancy') {
+      response = await getApi('6b923b6527147ac1ef9c', application, status)
+    }
     return parseInt(response) === 0
   }
 
   const getSignatureImage = async (id: number) => {
     try {
-      const response = await getApi('get-signatureimage', id)
+      const response = await getApi('8a69ed635862b0554748', id)
       const image = response
       _signatureAssessor.set(image)
 
-      const response2 = await getApi('get-signatureimage', 276)
+      const response2 = await getApi('8a69ed635862b0554748', 276)
       const image2 = response2
       _signatureApprover.set(image2)
       return true
@@ -574,7 +708,7 @@ export default () => {
 
   const geteSignId = async (id: number) => {
     try {
-      const response = await getApi('get-esignid', id)
+      const response = await getApi('773ed4450f9a5809fad7', id)
       const result = response
       return result
     } catch {
@@ -587,7 +721,7 @@ export default () => {
     const today = await getDateTime()
     const formattedDate = dayjs(today).format('YYYY-MM-DD HH:mm:ss')
 
-    await postApi('post-esigntransaction', {
+    await postApi('4cd315b87a-781a6781ad', {
       data: parseInt(id, 10),
       data2: application,
       data3: formattedDate,
@@ -595,12 +729,19 @@ export default () => {
   }
 
   const getApprovedDate = async (id: number, application: string) => {
-    const response = await getApi('get-signeddate', id, application)
+    const response = await getApi('d31b9704d7c5d43704b6', id, application)
     _approvedDate.set(response)
   }
 
   const getAssessedDate = async (division: string, id: number) => {
-    const response = await getApi(`get-signeddateassessed-${division}`, id)
+    let response
+    if (division === 'electrical') {
+      response = await getApi('59eb416ec6d3ac517333', id)
+    } else if (division === 'mechanical') {
+      response = await getApi('d1abe72bab9358720de3', id)
+    } else if (division === 'occupancy') {
+      response = await getApi('bfa5c727a91d85cd2d62', id)
+    }
     _assessedDate.set(response)
   }
 
@@ -633,12 +774,12 @@ export default () => {
   }
 
   const voidPopsOpLocal = async (application: string) => {
-    const response = await voidApi('void-op-local', { data: application })
+    const response = await voidApi('fe377458d5-527793ef64', { data: application })
     return response
   }
 
   const checkStatusPopsLocal = async (application: string) => {
-    const response = await getApiMulti('check-statuspops-local', application)
+    const response = await getApiMulti('1431ee20d8f6a0a03c74', application)
     return response
   }
 
@@ -648,16 +789,25 @@ export default () => {
   }
 
   const updateOpForApproval = async (division: string, application: string) => {
-    const response = await postApi(`update-opforapproval-${division}`, { data: application })
+    // const response = await postApi(`update-opforapproval-${division}`, { data: application })
+    // return response
+    let response
+    if (division === 'electrical') {
+      response = await postApi('48e0a71f62-fec3115def', { data: application })
+    } else if (division === 'mechanical') {
+      response = await postApi('48e0a71f62-2a0be34424', { data: application })
+    } else if (division === 'occupancy') {
+      response = await postApi('48e0a71f62-55f1420782', { data: application })
+    }
     return response
   }
 
   const clearEsignTransactions = async (application: string) => {
     let deleteTran
-    const check = await getApi('check-esigntransaction', application)
+    const check = await getApi('64c815f47a10cebb3513', application)
 
     if (parseInt(check) > 0) {
-      deleteTran = await deleteApi('delete-esigntransactions', { data: application })
+      deleteTran = await deleteApi('f78dea0eb4-0636b91776', { data: application })
       return deleteTran
     } else {
       return 0
@@ -666,10 +816,10 @@ export default () => {
 
   const clearEsignLock = async (application: string) => {
     let deleteLock
-    const check = await getApi('check-esignlock', application)
+    const check = await getApi('18864f0e595c1ac9227ff', application)
 
     if (parseInt(check) > 0) {
-      deleteLock = await deleteApi('delete-esignlock', { data: application })
+      deleteLock = await deleteApi('f78dea0eb4-59a376080e', { data: application })
       return deleteLock
     } else {
       return 0
@@ -724,13 +874,12 @@ export default () => {
   }
 
   const getPassword = async () => {
-    const response = await getApi('get-password', employeeId())
+    const response = await getApi('49dd42b9454f27280be0', employeeId())
     setConfigEncPassword(response)
   }
 
   const updateDisplayName = async () => {
-    const response = await getApiMulti('get-employeename', employeeId())
-    console.log(response.result)
+    const response = await getApiMulti('13aa78de07dbcc7acc12', employeeId())
     sessionStorage.setItem('name', response.result)
     setEmployeeName(response.result)
   }

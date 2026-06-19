@@ -32,7 +32,7 @@ export default () => {
 
   const getEmployeeId = async (val: string) => {
     setName(val)
-    const id = await getApi('get-employeeid', val)
+    const id = await getApi('bd85b3fd3f45316eda64', val)
     globalId = parseInt(id)
     await checkRegistered(val)
   }
@@ -67,7 +67,7 @@ export default () => {
     const base64 = await convertBase64(blob)
     setBase64image(base64 as string)
 
-    await postApi('post-registration', { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 })
+    await postApi('4cd315b87a-31cb2f5dcb', { data: globalId, data2: globalHashPassword, data3: signature(), data4: base64 })
   }
 
   const getDate = () => {
@@ -93,7 +93,7 @@ export default () => {
 
   const checkRegistered = async (name: string) => {
     try {
-      const registered = await getApi('check-registered', name)
+      const registered = await getApi('b510fedf6baafb232a3a', name)
       if (registered > 0) {
         setAllow(1)
       } else {
@@ -107,7 +107,7 @@ export default () => {
   const getAssessors = async (): Promise<string[]> => {
     let assessorsNameList: string[] = []
 
-    const assessors = await getApi('get-list-assessors')
+    const assessors = await getApi('e60dbde84b2a5307d399')
     assessorsNameList = [...assessors]
     return [...assessorsNameList]
   }
@@ -124,7 +124,7 @@ export default () => {
   createEffect(async () => {
     if (role() === 'APPROVER') {
       try {
-        const registered = await getApi('check-registered', APPROVERNAME)
+        const registered = await getApi('b510fedf6baafb232a3a', APPROVERNAME)
         if (registered > 0) {
           setAllow(1)
         } else {
