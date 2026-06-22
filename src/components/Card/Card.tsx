@@ -12,20 +12,33 @@ interface Props {
   applicationNo: string
   name: string
   onSelect?: (applicationNo: string, checked: boolean) => void
+  onClick?: () => void
+  onHover?: () => void
 }
 
 export default (props: Props) => {
   const [checked, setChecked] = createSignal(false)
 
-  const handleToggle = (isChecked: boolean) => {
-    setChecked(isChecked)
-    if (props.onSelect) {
-      props.onSelect(props.applicationNo, isChecked)
-    }
+  // const handleToggle = (isChecked: boolean) => {
+  //   setChecked(isChecked)
+  //   // if (props.onSelect) {
+  //   //   props.onSelect(props.applicationNo, isChecked)
+  //   // }
+  //   if (checked() === true) {
+  //     console.log('AA')
+  //   }
+  // }
+
+  const handleMouseEnter = () => {
+    setChecked(true)
+  }
+
+  const handleMouseLeave = () => {
+    setChecked(false)
   }
 
   return (
-    <section class="card" onClick={() => handleToggle(!checked())}>
+    <section class="card" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onClick={props.onClick}>
       <Show when={checked()}>
         <Box color="rgba(210, 215, 222, 0.4)" thickness={2} curved padding="1rem 4rem 1rem 1rem" background="rgba(22, 22, 26, 0.7)">
           <Column gap={1} content="top" alignment="left">
