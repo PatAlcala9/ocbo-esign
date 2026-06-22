@@ -7,6 +7,8 @@ import { _employeeId, _employeeName } from '../../stores/employee'
 import { checkConnection, getApi, securePassword } from '../../utils/functions'
 // import { VsQuestion } from 'solid-icons/vs'
 import './Login.sass'
+import getListForApproval from '../../utils/functions/getListForApproval'
+import { _listElectricalApplications, _listElectricalNames, _listMechanicalApplications, _listMechanicalNames, _listOccupancyApplications, _listOccupancyNames } from '../../stores/prefetch'
 
 export default () => {
   const APPROVERNAME = sessionStorage.getItem('head')!
@@ -31,8 +33,8 @@ export default () => {
       return
     }
 
-    const employeeid = await getApi('get-employeeid', name())
-    const dbpassword = await getApi('get-password', employeeid)
+    const employeeid = await getApi('bd85b3fd3f45316eda64', name())
+    const dbpassword = await getApi('49dd42b9454f27280be0', employeeid)
     const hashPassword = await securePassword(password(), 'v2')
 
     if (dbpassword === '0') {
@@ -82,6 +84,30 @@ export default () => {
     sessionStorage.setItem('auto_open_changes', 'false')
   }
 
+  const getListForApprovalElectrical = async () => {
+    const [applications, names] = await getListForApproval('electrical')
+    _listElectricalApplications.set(applications)
+    _listElectricalNames.set(names)
+  }
+
+  const getListForApprovalOccupancy = async () => {
+    const [applications, names] = await getListForApproval('occupancy')
+    _listOccupancyApplications.set(applications)
+    _listOccupancyNames.set(names)
+  }
+
+  const getListForApprovalMechanical = async () => {
+    const [applications, names] = await getListForApproval('mechanical')
+    _listMechanicalApplications.set(applications)
+    _listMechanicalNames.set(names)
+  }
+
+  const preFetch = async () => {
+    await getListForApprovalElectrical()
+    await getListForApprovalOccupancy()
+    await getListForApprovalMechanical()
+  }
+
   createEffect(() => {
     if (role() === 'Approver') setName(APPROVERNAME)
     else if (role() !== 'Approver' && name() === APPROVERNAME) setName('')
@@ -90,6 +116,7 @@ export default () => {
   onMount(() => {
     const auto = sessionStorage.getItem('auto_open_changes')
     if (!auto) setOpenChanges(true)
+    preFetch()
   })
 
   return (
@@ -285,27 +312,32 @@ export default () => {
       <div onClick={closeChangesNotification}>
         <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
           <h3 class="modal-h3">Changelog</h3>
-          <h5 class="modal-h5">Latest update: May 25, 2026</h5>
+          <h5 class="modal-h5">Latest update: June 22, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
-              {/*<div class="modal-tooltip__group">
-                <span class="modal-tooltip__title">Approval</span>
-                <Row content="left" gap={0.5}>
-                  <span class="modal-tooltip__category__yellow">Patch</span>
-                  <span class="modal-tooltip__info">List Reordered</span>
-                </Row>
-                <span class="modal-tooltip__subinfo">* The list of applications ready for approval has been rearranged in ascending order.</span>
-              </div>*/}
-
               <div class="modal-tooltip__group">
-                <span class="modal-tooltip__title">Backend</span>
+                <span class="modal-tooltip__title">API</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__green">New</span>
-                  <span class="modal-tooltip__info">Added Concurrency Support</span>
+                  <span class="modal-tooltip__info">Added Hashing</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* The API can now handle multiple concurrent requests at the same time.</span>
-                <span class="modal-tooltip__subinfo">* Handling of data traffic is now enhanced by processing several tasks</span>
-                <span class="modal-tooltip__subinfo modal-tooltip__nextline">simultaneously with minimal latency.</span>
+                <span class="modal-tooltip__subinfo">* As an additional security for every API call, every request to the backend is hashed..</span>
+              </div>
+
+              <div class="modal-tooltip__group">
+                <span class="modal-tooltip__title">Approval</span>
+                <Row content="left" gap={0.5}>
+                  <span class="modal-tooltip__category__green">New</span>
+                  <span class="modal-tooltip__info">Card UI</span>
+                </Row>
+                <span class="modal-tooltip__subinfo">* The display format has been updated from a traditional table list to a modern card layout.</span>
+                <Row content="left" gap={0.5}>
+                  <span class="modal-tooltip__category__yellow">Patch</span>
+                  <span class="modal-tooltip__info">Improved Preloading of Data</span>
+                </Row>
+                <span class="modal-tooltip__subinfo">* The initial display of the list has been optimized to appear almost instantly.</span>
+                {/*<span class="modal-tooltip__subinfo">* Handling of data traffic is now enhanced by processing several tasks</span>*/}
+                {/*<span class="modal-tooltip__subinfo modal-tooltip__nextline">simultaneously with minimal latency.</span>*/}
               </div>
 
               {/*<div class="modal-tooltip__group">
