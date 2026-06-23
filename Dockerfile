@@ -2,7 +2,7 @@ FROM node:24.14-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN corepack enable
-RUN pnpm install
+RUN pnpm install --dangerously-allow-all-builds
 COPY . .
 RUN pnpm build
 
