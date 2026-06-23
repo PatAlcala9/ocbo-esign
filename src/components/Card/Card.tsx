@@ -11,7 +11,7 @@ interface Props {
   division: string
   applicationNo: string
   name: string
-  onSelect?: (applicationNo: string, checked: boolean) => void
+  // onSelect?: (applicationNo: string, checked: boolean) => void
   onClick?: () => void
   onHover?: () => void
 }
@@ -31,6 +31,9 @@ export default (props: Props) => {
 
   const handleMouseEnter = () => {
     setChecked(true)
+    if (props.onHover) {
+      props.onHover()
+    }
   }
 
   const handleMouseLeave = () => {
