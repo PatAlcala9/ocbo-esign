@@ -1098,10 +1098,10 @@ export default () => {
                             applicationNo={item}
                             name={nameListElectrical()[index]}
                             onClick={async () => {
-                              // await getopdetailsCard('electrical', item)
+                              await getopdetailsCard('electrical', item)
                               setShowDetails(true)
                             }}
-                            onHover={() => getopdetailsCard('electrical', item)}
+                            // onHover={() => getopdetailsCard('electrical', item)}
                           ></Card>
                         ))}
                       </Row>
