@@ -5,7 +5,7 @@ import { FaSolidThumbsUp, FaSolidUserGear } from 'solid-icons/fa'
 import { FileField } from '@kobalte/core/file-field'
 import { FiLogOut } from 'solid-icons/fi'
 import { VsRefresh } from 'solid-icons/vs'
-import { createEffect, createSignal, onMount, For } from 'solid-js'
+import { createEffect, createSignal, onMount } from 'solid-js'
 import { Show } from 'solid-js/web'
 import { Box, Button, Clickable, Column, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row, Card } from '../../components/'
 import { checkConnection, deleteApi, getApi, getApiMulti, getDateTime, lockData, postApi, saveNewName, saveNewPassword, saveNewSignature, securePassword, voidPopsApi, voidApi, statusPopsApi } from '../../utils/functions'
@@ -1049,13 +1049,13 @@ export default () => {
                 </Row>*/}
               </Tabs.Content>
               <Tabs.Content class="tabs__content" value="electrical">
-                <Row>
+                {/*<Row>
                   <Padding top={2} bottom={2} right={0} left={0}>
                     <h3>Ready for Approval and Signing Electrical Order of Payments</h3>
                   </Padding>
-                </Row>
+                </Row>*/}
 
-                <Padding top={0} bottom={2} right={4} left={0}>
+                <Padding top={1} bottom={2} right={10} left={10}>
                   <Row content="right" gap={0.5}>
                     {/*<Show when={selectedApplications().length > 0}>
                       <span class="selection-display">{selectedApplications().length} Selected</span>
@@ -1097,16 +1097,11 @@ export default () => {
                             division="Electrical"
                             applicationNo={item}
                             name={nameListElectrical()[index]}
-                            // onSelect={(appNo, isChecked) => {
-                            //   setSelectedApplications((prev) => {
-                            //     const newSelected = isChecked ? [...prev, appNo] : prev.filter((no) => no !== appNo)
-                            //     return newSelected
-                            //   })
-                            // }}
                             onClick={async () => {
-                              await getopdetailsCard('electrical', item)
+                              // await getopdetailsCard('electrical', item)
                               setShowDetails(true)
                             }}
+                            onHover={() => getopdetailsCard('electrical', item)}
                           ></Card>
                         ))}
                       </Row>
@@ -1237,13 +1232,13 @@ export default () => {
                   </Padding>
                 </Row>*/}
 
-                <Row>
+                {/*<Row>
                   <Padding top={2} bottom={2} right={0} left={0}>
                     <h3>Ready for Approval and Signing Mechanical Order of Payments</h3>
                   </Padding>
-                </Row>
+                </Row>*/}
 
-                <Padding top={0} bottom={0} right={9} left={0}>
+                <Padding top={1} bottom={4} right={10} left={10}>
                   <Row content="right">
                     <Button label="Refresh Data" edges="curved" design="bo-primary" icon={VsRefresh} onClick={() => refresh('mechanical')}></Button>
                   </Row>
