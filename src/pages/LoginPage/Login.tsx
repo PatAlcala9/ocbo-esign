@@ -7,7 +7,7 @@ import { _employeeId, _employeeName } from '../../stores/employee'
 import { checkConnection, getApi, securePassword } from '../../utils/functions'
 // import { VsQuestion } from 'solid-icons/vs'
 import './Login.sass'
-import getListForApproval from '../../utils/functions/getListForApproval'
+// import getListForApproval from '../../utils/functions/getListForApproval'
 import { _listElectricalApplications, _listElectricalNames, _listMechanicalApplications, _listMechanicalNames, _listOccupancyApplications, _listOccupancyNames } from '../../stores/prefetch'
 
 export default () => {
@@ -84,29 +84,29 @@ export default () => {
     sessionStorage.setItem('auto_open_changes', 'false')
   }
 
-  const getListForApprovalElectrical = async () => {
-    const [applications, names] = await getListForApproval('electrical')
-    _listElectricalApplications.set(applications)
-    _listElectricalNames.set(names)
-  }
+  // const getListForApprovalElectrical = async () => {
+  //   const [applications, names] = await getListForApproval('electrical')
+  //   _listElectricalApplications.set(applications)
+  //   _listElectricalNames.set(names)
+  // }
 
-  const getListForApprovalOccupancy = async () => {
-    const [applications, names] = await getListForApproval('occupancy')
-    _listOccupancyApplications.set(applications)
-    _listOccupancyNames.set(names)
-  }
+  // const getListForApprovalOccupancy = async () => {
+  //   const [applications, names] = await getListForApproval('occupancy')
+  //   _listOccupancyApplications.set(applications)
+  //   _listOccupancyNames.set(names)
+  // }
 
-  const getListForApprovalMechanical = async () => {
-    const [applications, names] = await getListForApproval('mechanical')
-    _listMechanicalApplications.set(applications)
-    _listMechanicalNames.set(names)
-  }
+  // const getListForApprovalMechanical = async () => {
+  //   const [applications, names] = await getListForApproval('mechanical')
+  //   _listMechanicalApplications.set(applications)
+  //   _listMechanicalNames.set(names)
+  // }
 
-  const preFetch = async () => {
-    await getListForApprovalElectrical()
-    await getListForApprovalOccupancy()
-    await getListForApprovalMechanical()
-  }
+  // const preFetch = async () => {
+  //   await getListForApprovalElectrical()
+  //   await getListForApprovalOccupancy()
+  //   await getListForApprovalMechanical()
+  // }
 
   createEffect(() => {
     if (role() === 'Approver') setName(APPROVERNAME)
@@ -116,7 +116,7 @@ export default () => {
   onMount(() => {
     const auto = sessionStorage.getItem('auto_open_changes')
     if (!auto) setOpenChanges(true)
-    preFetch()
+    // preFetch()
   })
 
   return (
@@ -312,7 +312,7 @@ export default () => {
       <div onClick={closeChangesNotification}>
         <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
           <h3 class="modal-h3">Changelog</h3>
-          <h5 class="modal-h5">Latest update: June 22, 2026</h5>
+          <h5 class="modal-h5">Latest update: June 24, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
               <div class="modal-tooltip__group">
@@ -333,11 +333,10 @@ export default () => {
                 <span class="modal-tooltip__subinfo">* The display format has been updated from a traditional table list to a modern card layout.</span>
                 <Row content="left" gap={0.5}>
                   <span class="modal-tooltip__category__yellow">Patch</span>
-                  <span class="modal-tooltip__info">Improved Preloading of Data</span>
+                  <span class="modal-tooltip__info">Fixed Information Pop-up</span>
                 </Row>
-                <span class="modal-tooltip__subinfo">* The initial display of the list has been optimized to appear almost instantly.</span>
-                {/*<span class="modal-tooltip__subinfo">* Handling of data traffic is now enhanced by processing several tasks</span>*/}
-                {/*<span class="modal-tooltip__subinfo modal-tooltip__nextline">simultaneously with minimal latency.</span>*/}
+                <span class="modal-tooltip__subinfo">* Skeletal data is displayed before the actual data is delivered,</span>
+                <span class="modal-tooltip__subinfo modal-tooltip__nextline">as the data fetching procedure is not yet finished.</span>
               </div>
 
               {/*<div class="modal-tooltip__group">
