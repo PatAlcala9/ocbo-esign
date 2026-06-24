@@ -70,7 +70,7 @@ export default () => {
   const [isLoading, setIsLoading] = createSignal(false)
   const [loadingText, setLoadingText] = createSignal('')
 
-  const [multipleSelect, setMultitpleSelect] = createSignal(false)
+  // const [multipleSelect, setMultitpleSelect] = createSignal(false)
   // const [selectedApplications, setSelectedApplications] = createSignal<string[]>([])
   // const [selectedNames, setSelectedNames] = createSignal<string[]>([])
   // const [selectedLocations, setSelectedLocations] = createSignal<string[]>([])
@@ -851,6 +851,19 @@ export default () => {
     setConfigError('')
   }
 
+  const closeInfo = async () => {
+    setSelectedApplication('')
+    setSelectedName('')
+    setSelectedLocation('')
+    setSelectedType('')
+    setSelectedAssessor('')
+    setSelectedTotal('')
+    setSelectedDate('')
+    setApplicationId(0)
+
+    setShowDetails(false)
+  }
+
   onMount(async () => {
     await deleteHeadName()
     const logged = await checkLogged()
@@ -1098,8 +1111,8 @@ export default () => {
                             applicationNo={item}
                             name={nameListElectrical()[index]}
                             onClick={async () => {
-                              await getopdetailsCard('electrical', item)
                               setShowDetails(true)
+                              await getopdetailsCard('electrical', item)
                             }}
                             // onHover={() => getopdetailsCard('electrical', item)}
                           ></Card>
@@ -1600,44 +1613,80 @@ export default () => {
       {/*</Modal>
       </div>*/}
 
-      <div onClick={() => setShowDetails(false)}>
-        <Modal trigger={showDetails() === true} background="#121e2acc" color="#ffffffec" width='350px'>
+      <div onClick={closeInfo}>
+        <Modal trigger={showDetails() === true} background="#121e2acc" color="#ffffffec" width="350px">
           <Row content="center" gap={1}>
-            <Box curved thickness={1} color="rgba(244,244,244,0.1)" background="transparent" padding="1rem" width='100%'>
+            <Box curved thickness={1} color="rgba(244,244,244,0.1)" background="transparent" padding="1rem" width="100%">
               <Padding top={0} left={2} right={2} bottom={0}>
-                <span class="modal-card__application-number">{selectedApplication()}</span>
+                <Show when={selectedApplication() !== ''}>
+                  <span class="modal-card__application-number">{selectedApplication()}</span>
+                </Show>
+                <Show when={selectedApplication() === ''}>
+                  <span class="modal-card__application-number">----------</span>
+                </Show>
 
                 <Padding top={1} left={0} right={0} bottom={0}>
                   <section class="modal-card__row">
                     <span class="modal-card__row__label">Name of Applicant:</span>
-                    <span class="modal-card__row__detail">{selectedName()} </span>
+                    <Show when={selectedName() !== ''}>
+                      <span class="modal-card__row__detail">{selectedName()} </span>
+                    </Show>
+                    <Show when={selectedName() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
                   </section>
 
                   <section class="modal-card__row">
                     <span class="modal-card__row__label">Location:</span>
-                    <span class="modal-card__row__detail">{selectedLocation()}</span>
+                    <Show when={selectedLocation() !== ''}>
+                      <span class="modal-card__row__detail">{selectedLocation()}</span>
+                    </Show>
+                    <Show when={selectedLocation() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
                   </section>
 
                   <section class="modal-card__row">
                     <span class="modal-card__row__label">Type:</span>
-                    <span class="modal-card__row__detail">{selectedType().toUpperCase()}</span>
+                    <Show when={selectedType() !== ''}>
+                      <span class="modal-card__row__detail">{selectedType().toUpperCase()}</span>
+                    </Show>
+                    <Show when={selectedType() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
                   </section>
 
                   <section class="modal-card__row">
                     <span class="modal-card__row__label">Assessed By:</span>
-                    <span class="modal-card__row__detail">{selectedAssessor()}</span>
+                    <Show when={selectedAssessor() !== ''}>
+                      <span class="modal-card__row__detail">{selectedAssessor()}</span>
+                    </Show>
+                    <Show when={selectedAssessor() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
                   </section>
 
                   <section class="modal-card__row">
                     <span class="modal-card__row__label">Date Assessed:</span>
-                    <span class="modal-card__row__detail">{selectedDate().toUpperCase()}</span>
+                    <Show when={selectedDate() !== ''}>
+                      <span class="modal-card__row__detail">{selectedDate().toUpperCase()}</span>
+                    </Show>
+                    <Show when={selectedDate() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
                   </section>
 
                   <section class="modal-card__row">
                     <span class="modal-card__row__label">Total Fee:</span>
-                    <span class="modal-card__row__detail__price">
-                      {PESO} {selectedTotal()}
-                    </span>
+
+                    <Show when={selectedTotal() !== ''}>
+                      <span class="modal-card__row__detail__price">
+                        {PESO} {selectedTotal()}
+                      </span>
+                    </Show>
+                    <Show when={selectedTotal() === ''}>
+                      <span class="modal-card__row__detail__price">{PESO} --.--</span>
+                    </Show>
                   </section>
                 </Padding>
 
