@@ -859,7 +859,7 @@ export default () => {
     setSelectedAssessor('')
     setSelectedTotal('')
     setSelectedDate('')
-    setApplicationId(0)
+    // setApplicationId(0)
 
     setShowDetails(false)
   }
@@ -1114,7 +1114,6 @@ export default () => {
                               setShowDetails(true)
                               await getopdetailsCard('electrical', item)
                             }}
-                            // onHover={() => getopdetailsCard('electrical', item)}
                           ></Card>
                         ))}
                       </Row>
@@ -1290,7 +1289,7 @@ export default () => {
                                   background="#121e2acc"
                                   color="#ffffffec"
                                   function={async () => {
-                                    await getopdetails('mechanical', item)
+                                    await getopdetailsCard('mechanical', item)
                                   }}
                                 >
                                   <Show when={isIncomplete()}>
