@@ -1690,7 +1690,13 @@ export default () => {
                 </Padding>
 
                 <Column padding="2rem 0 0 0">
-                  <Button wide label="Approve" edges="curved" design="bo-primary" onClick={() => approveHandler('electrical', selectedApplication())} />
+                  <Show when={selectedApplication() !== ''}>
+                    <Button wide label="Approve" edges="curved" design="bo-primary" onClick={() => approveHandler('electrical', selectedApplication())} />
+                  </Show>
+                  <Show when={selectedApplication() === ''}>
+                    <span class="loading-data">Loading data, please wait</span>
+                  </Show>
+
                   <span class="modal-card__cancel">Click anywhere to cancel</span>
                 </Column>
               </Padding>
