@@ -348,6 +348,15 @@ export default () => {
                 <span class="modal-tooltip__subinfo">* The display format has been updated from a traditional table list to a modern card layout.</span>
               </div>
 
+              <div class="modal-tooltip__group">
+                <span class="modal-tooltip__title">Start Page</span>
+                <Row content="left" gap={0.5}>
+                  <span class="modal-tooltip__category__green">New</span>
+                  <span class="modal-tooltip__info">Early detection of connection</span>
+                </Row>
+                <span class="modal-tooltip__subinfo">* Login and registration are temporarily disabled if server is down.</span>
+              </div>
+
               {/*<div class="modal-tooltip__group">
                 <span class="modal-tooltip__title">Config</span>
                 <Row content="left" gap={0.5}>
