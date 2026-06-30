@@ -45,8 +45,8 @@ importers:
         specifier: ^1.0.10
         version: 1.0.10(jspdf@3.0.4)
       nanostores:
-        specifier: ^1.3.0
-        version: 1.3.0
+        specifier: ^1.4.0
+        version: 1.4.0
       ofetch:
         specifier: ^1.5.1
         version: 1.5.1
@@ -71,7 +71,7 @@ importers:
     devDependencies:
       '@nanostores/solid':
         specifier: ^1.1.1
-        version: 1.1.1(nanostores@1.3.0)(solid-js@1.9.13)
+        version: 1.1.1(nanostores@1.4.0)(solid-js@1.9.13)
       '@types/crypto-js':
         specifier: ^4.2.2
         version: 4.2.2
@@ -85,14 +85,14 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
       vite:
-        specifier: ^7.3.5
-        version: 7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)
+        specifier: ^7.3.6
+        version: 7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)
       vite-plugin-compression2:
         specifier: ^2.5.3
         version: 2.5.3(rollup@4.52.1)
       vite-plugin-solid:
         specifier: ^2.11.12
-        version: 2.11.12(solid-js@1.9.13)(vite@7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0))
+        version: 2.11.12(solid-js@1.9.13)(vite@7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0))
 
 packages:
 
@@ -1165,8 +1165,8 @@ packages:
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
-  nanostores@1.3.0:
-    resolution: {integrity: sha512-XPUa/jz+P1oJvN9VBxw4L9MtdFfaH3DAryqPssqhb2kXjmb9npz0dly6rCsgFWOPr4Yg9mTfM3MDZgZZ+7A3lA==}
+  nanostores@1.4.0:
+    resolution: {integrity: sha512-i0tloweeudshAEuddpDxcg9Ik6pkPfVsHIgKyf143JrgG7/MOh0+q7BypdLXZPoOP7fOYt1eTcwGkyiVmhJFkA==}
     engines: {node: ^20.0.0 || >=22.0.0}
 
   node-addon-api@7.1.1:
@@ -1527,8 +1527,8 @@ packages:
       '@testing-library/jest-dom':
         optional: true
 
-  vite@7.3.5:
-    resolution: {integrity: sha512-KuOaNhcnGFN2zIPGA7wRmzF+lJA1sea7rHq17aiJ++9lzY1WWG6Jpwqwe1KNbRVPIqHmr8GLYx7jbrQcN/7/ww==}
+  vite@7.3.6:
+    resolution: {integrity: sha512-4XP60spRGjSZFf1qYH+dJIkK2znL3zQfl9KkOV9MkkRR/3Dls0dxaBsQPTloEc5BLXWPL9vsOxopxyKoMmDueg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -1963,9 +1963,9 @@ snapshots:
       '@solid-primitives/utils': 6.3.2(solid-js@1.9.13)
       solid-js: 1.9.13
 
-  '@nanostores/solid@1.1.1(nanostores@1.3.0)(solid-js@1.9.13)':
+  '@nanostores/solid@1.1.1(nanostores@1.4.0)(solid-js@1.9.13)':
     dependencies:
-      nanostores: 1.3.0
+      nanostores: 1.4.0
       solid-js: 1.9.13
 
   '@parcel/watcher-android-arm64@2.5.6':
@@ -2468,7 +2468,7 @@ snapshots:
 
   nanoid@3.3.11: {}
 
-  nanostores@1.3.0: {}
+  nanostores@1.4.0: {}
 
   node-addon-api@7.1.1:
     optional: true
@@ -2829,7 +2829,7 @@ snapshots:
     transitivePeerDependencies:
       - rollup
 
-  vite-plugin-solid@2.11.12(solid-js@1.9.13)(vite@7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)):
+  vite-plugin-solid@2.11.12(solid-js@1.9.13)(vite@7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)):
     dependencies:
       '@babel/core': 7.28.4
       '@types/babel__core': 7.20.5
@@ -2837,12 +2837,12 @@ snapshots:
       merge-anything: 5.1.7
       solid-js: 1.9.13
       solid-refresh: 0.6.3(solid-js@1.9.13)
-      vite: 7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)
-      vitefu: 1.1.1(vite@7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0))
+      vite: 7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)
+      vitefu: 1.1.1(vite@7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0))
     transitivePeerDependencies:
       - supports-color
 
-  vite@7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0):
+  vite@7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0):
     dependencies:
       esbuild: 0.27.2
       fdir: 6.5.0(picomatch@4.0.3)
@@ -2856,9 +2856,9 @@ snapshots:
       sass: 1.100.0
       sass-embedded: 1.100.0
 
-  vitefu@1.1.1(vite@7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)):
+  vitefu@1.1.1(vite@7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)):
     optionalDependencies:
-      vite: 7.3.5(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)
+      vite: 7.3.6(@types/node@24.13.2)(sass-embedded@1.100.0)(sass@1.100.0)
 
   webworkify@1.5.0: {}
 
