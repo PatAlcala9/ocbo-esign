@@ -7,7 +7,7 @@ import { FiLogOut } from 'solid-icons/fi'
 import { VsRefresh } from 'solid-icons/vs'
 import { createEffect, createSignal, onMount } from 'solid-js'
 import { Show } from 'solid-js/web'
-import { Box, Button, Clickable, Column, Combobox, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row } from '../../components/index.ts'
+import { Box, Button, Clickable, Column, Combobox, Input, Link, Logo, Modal, ModalButton, Padding, Page, Row, Card } from '../../components/index.ts'
 import {
   _additional,
   _additionalAmountList,
@@ -94,6 +94,15 @@ export default () => {
   const [loadingText, setLoadingText] = createSignal('')
 
   const [voidNotification, setVoidNotification] = createSignal(false)
+
+  const [selectedApplication, setSelectedApplication] = createSignal<string>('')
+  const [selectedName, setSelectedName] = createSignal<string>('')
+  const [selectedLocation, setSelectedLocation] = createSignal<string>('')
+  const [selectedTypes, setSelectedTypes] = createSignal<string>('')
+  const [selectedAssessor, setSelectedAssessor] = createSignal<string>('')
+  const [selectedDate, setSelectedDate] = createSignal<string>('')
+  const [selectedTotal, setSelectedTotal] = createSignal<string>('')
+  const [showDetails, setShowDetails] = createSignal(false)
 
   let bldgadditional = false
 
@@ -335,6 +344,40 @@ export default () => {
     getAssessedDate(division, op.result6[0])
   }
 
+  const getopdetailsCard = async (division: string, applicationNo: string) => {
+    let op: any
+    if (division === 'electrical') {
+      op = await getApiMulti('94e46bde0e2a857ed33a', applicationNo)
+    } else if (division === 'mechanical') {
+      op = await getApiMulti('ab0aec88a5615fd28f48', applicationNo)
+    } else if (division === 'occupancy') {
+      op = await getApiMulti('185caa987eba4376ba0d', applicationNo)
+    }
+
+    setSelectedApplication(applicationNo)
+    setSelectedName(op.result7[0])
+    setSelectedLocation(op.result[0])
+    setSelectedTypes(op.result2[0])
+    setSelectedAssessor(op.result3[0])
+    const total = calculateTotal(op.result4)
+    const formattedTotal = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(total)
+    setSelectedTotal(formattedTotal)
+    setSelectedDate(dayjs(op.result5[0]).format('MMMM DD, YYYY'))
+    setApplicationId(op.result6[0])
+
+    getPrintDetails(division, op.result6[0])
+    getPrintDetailsFees(division, op.result6[0])
+
+    getSignatureImage(employeeId())
+
+    const approversignId = await geteSignId(276)
+    getApprovedDate(approversignId, applicationNo)
+    getAssessedDate(division, op.result6[0])
+  }
+
   const calculateTotal = (list: number[]) => {
     const total = list.map((item) => parseFloat(item.toString())).reduce((acc, curr) => acc + curr, 0)
     return total
@@ -430,7 +473,7 @@ export default () => {
   }
 
   const printHandler = async (division: string, application: string) => {
-    let updateOrderofpayment: boolean = false
+    let updateOrderofpayment
 
     setConnected(await checkConnection())
     if (connected() === false) {
@@ -588,21 +631,20 @@ export default () => {
     // const post = await postApi(`update-opprinted-${division}`, {
     //   data: parseInt(applicationId().toString(), 10),
     // })
-    let post
+
     if (division === 'electrical') {
-      post = await postApi('48e0a71f62-7e98f574d2', {
+      return await postApi('48e0a71f62-7e98f574d2', {
         data: parseInt(applicationId().toString(), 10),
       })
     } else if (division === 'mechanical') {
-      post = await postApi('48e0a71f62-6f0d9f6b57', {
+      return await postApi('48e0a71f62-6f0d9f6b57', {
         data: parseInt(applicationId().toString(), 10),
       })
     } else if (division === 'occupancy') {
-      post = await postApi('48e0a71f62-ca2a04993b', {
+      return await postApi('48e0a71f62-ca2a04993b', {
         data: parseInt(applicationId().toString(), 10),
       })
     }
-    return post
   }
 
   const setNewStatus = async (division: string, status: string, tag: string, tagword: string, approved: number) => {
@@ -897,6 +939,18 @@ export default () => {
     setConfigError('')
   }
 
+  const closeInfo = async () => {
+    setSelectedApplication('')
+    setSelectedName('')
+    setSelectedLocation('')
+    setSelectedTypes('')
+    setSelectedAssessor('')
+    setSelectedTotal('')
+    setSelectedDate('')
+
+    setShowDetails(false)
+  }
+
   onMount(async () => {
     const logged = await checkLogged()
     await getPassword()
@@ -996,9 +1050,9 @@ export default () => {
               </Row>
 
               <Tabs.Content class="tabs__content" value="building">
-                <Row>
+                {/*<Row>
                   <h2>List of Ready to Approve and Sign Building Order of Payments</h2>
-                </Row>
+                </Row>*/}
 
                 <Padding top={0} bottom={0} right={10} left={10}>
                   <Row content="split">
@@ -1090,9 +1144,9 @@ export default () => {
                 </Row>
               </Tabs.Content>
               <Tabs.Content class="tabs__content" value="occupancy">
-                <Row>
+                {/*<Row>
                   <h2>List of Ready to Print in Occupancy Order of Payments</h2>
-                </Row>
+                </Row>*/}
 
                 <Padding top={0} bottom={0} right={10} left={10}>
                   <Row content="split">
@@ -1192,11 +1246,11 @@ export default () => {
                 </Row>
               </Tabs.Content>
               <Tabs.Content class="tabs__content" value="electrical">
-                <Row>
+                {/*<Row>
                   <Padding top={2} bottom={2} right={0} left={0}>
                     <h3>Ready for Signing and Printing Electrical Order of Payments</h3>
                   </Padding>
-                </Row>
+                </Row>*/}
 
                 <Padding top={0} bottom={0} right={9} left={9}>
                   <Row content="split">
@@ -1211,7 +1265,7 @@ export default () => {
 
                 <Row>
                   <Show when={isLoading()}>
-                    <Padding top={2} bottom={0} right={10} left={10}>
+                    <Padding top={4} bottom={0} right={10} left={10}>
                       <Column gap={1}>
                         <AiOutlineLoading3Quarters class="loading-spinner" size={42} opacity={0.8} />
                         <span>{loadingText()}</span>
@@ -1221,7 +1275,22 @@ export default () => {
 
                   <Show when={!isLoading()}>
                     <Show when={applicationListElectrical().length > 0}>
-                      <table class="table">
+                      <Padding top={2} bottom={1} left={0} right={0}>
+                        <Row gap={1}>
+                          {applicationListElectrical().map((item: string, index: number) => (
+                            <Card
+                              division="Electrical"
+                              applicationNo={item}
+                              name={nameListElectrical()[index]}
+                              onClick={async () => {
+                                setShowDetails(true)
+                                await getopdetailsCard('electrical', item)
+                              }}
+                            ></Card>
+                          ))}
+                        </Row>
+                      </Padding>
+                      {/*<table class="table">
                         <thead>
                           <tr>
                             <th>Application Number</th>
@@ -1304,7 +1373,7 @@ export default () => {
                             </tr>
                           ))}
                         </tbody>
-                      </table>
+                      </table>*/}
                     </Show>
 
                     <Show when={applicationListElectrical().length === 0}>
@@ -1321,11 +1390,11 @@ export default () => {
                 </Row>
               </Tabs.Content>
               <Tabs.Content class="tabs__content" value="mechanical">
-                <Row>
+                {/*<Row>
                   <Padding top={2} bottom={2} right={0} left={0}>
                     <h3>Ready for Signing and Printing Mechanical Order of Payments</h3>
                   </Padding>
-                </Row>
+                </Row>*/}
 
                 <Padding top={0} bottom={0} right={9} left={9}>
                   <Row content="split">
@@ -1339,7 +1408,7 @@ export default () => {
 
                 <Row>
                   <Show when={isLoading()}>
-                    <Padding top={2} bottom={0} right={10} left={10}>
+                    <Padding top={4} bottom={0} right={10} left={10}>
                       <Column gap={1}>
                         <AiOutlineLoading3Quarters class="loading-spinner" size={42} opacity={0.8} />
                         <span>{loadingText()}</span>
@@ -1619,6 +1688,105 @@ export default () => {
               </Row>
             </Column>
           </Padding>
+        </Modal>
+      </div>
+
+      <div onClick={closeInfo}>
+        <Modal trigger={showDetails() === true} background="#121e2acc" color="#ffffffec" width="350px">
+          <Row content="center" gap={1}>
+            <Box curved thickness={1} color="rgba(244,244,244,0.1)" background="transparent" padding="1rem" width="100%">
+              <Padding top={0} left={2} right={2} bottom={0}>
+                <Show when={selectedApplication() !== ''}>
+                  <span class="modal-card__application-number">{selectedApplication()}</span>
+                </Show>
+                <Show when={selectedApplication() === ''}>
+                  <span class="modal-card__application-number">----------</span>
+                </Show>
+
+                <Padding top={1} left={0} right={0} bottom={0}>
+                  <section class="modal-card__row">
+                    <span class="modal-card__row__label">Name of Applicant:</span>
+                    <Show when={selectedName() !== ''}>
+                      <span class="modal-card__row__detail">{selectedName()} </span>
+                    </Show>
+                    <Show when={selectedName() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
+                  </section>
+
+                  <section class="modal-card__row">
+                    <span class="modal-card__row__label">Location:</span>
+                    <Show when={selectedLocation() !== ''}>
+                      <span class="modal-card__row__detail">{selectedLocation()}</span>
+                    </Show>
+                    <Show when={selectedLocation() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
+                  </section>
+
+                  <section class="modal-card__row">
+                    <span class="modal-card__row__label">Type:</span>
+                    <Show when={selectedType() !== ''}>
+                      <span class="modal-card__row__detail">{selectedType().toUpperCase()}</span>
+                    </Show>
+                    <Show when={selectedType() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
+                  </section>
+
+                  <section class="modal-card__row">
+                    <span class="modal-card__row__label">Assessed By:</span>
+                    <Show when={selectedAssessor() !== ''}>
+                      <span class="modal-card__row__detail">{selectedAssessor()}</span>
+                    </Show>
+                    <Show when={selectedAssessor() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
+                  </section>
+
+                  <section class="modal-card__row">
+                    <span class="modal-card__row__label">Date Assessed:</span>
+                    <Show when={selectedDate() !== ''}>
+                      <span class="modal-card__row__detail">{selectedDate().toUpperCase()}</span>
+                    </Show>
+                    <Show when={selectedDate() === ''}>
+                      <span class="modal-card__row__detail">-------------------</span>
+                    </Show>
+                  </section>
+
+                  <section class="modal-card__row">
+                    <span class="modal-card__row__label">Total Fee:</span>
+                    <Show when={selectedTotal() !== ''}>
+                      <span class="modal-card__row__detail__price">
+                        {PESO} {selectedTotal()}
+                      </span>
+                    </Show>
+                    <Show when={selectedTotal() === ''}>
+                      <span class="modal-card__row__detail__price">{PESO} --.--</span>
+                    </Show>
+                  </section>
+                </Padding>
+
+                <Column padding="2rem 0 0 0">
+                  <Show when={selectedApplication() !== ''}>
+                    <Show when={selectedType() === 'Print'}>
+                      <Button wide label="Print" edges="curved" design="bo-primary" onClick={() => printHandler('electrical', selectedApplication())}></Button>
+                    </Show>
+                    <Show when={selectedType().includes('Reprint')}>
+                      <Button wide label="Reprint" edges="curved" design="bo-primary" onClick={() => rePrintHandler('electrical', selectedApplication())}></Button>
+                    </Show>
+                    <Show when={selectedType().includes('Void')}>
+                      <Button wide label="Void" edges="curved" design="bo-primary" onClick={() => rePrintHandler('electrical', selectedApplication())}></Button>
+                    </Show>
+                  </Show>
+                  <Show when={selectedApplication() === ''}>
+                    <span class="loading-data">Loading data, please wait</span>
+                  </Show>
+                  <span class="modal-card__cancel">Click anywhere to cancel</span>
+                </Column>
+              </Padding>
+            </Box>
+          </Row>
         </Modal>
       </div>
     </>
