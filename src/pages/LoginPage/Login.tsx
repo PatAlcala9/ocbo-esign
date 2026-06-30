@@ -312,7 +312,7 @@ export default () => {
       <div onClick={closeChangesNotification}>
         <Modal trigger={openChanges()} background="#252525ff" color="#dfe7fbf0" opacity={0.8} width="37rem">
           <h3 class="modal-h3">Changelog</h3>
-          <h5 class="modal-h5">Latest update: June 24, 2026</h5>
+          <h5 class="modal-h5">Latest update: June 30, 2026</h5>
           <Padding top={1} bottom={1} left={1.5} right={1.5}>
             <section class="modal-tooltip">
               <div class="modal-tooltip__group">
@@ -337,6 +337,15 @@ export default () => {
                 </Row>
                 <span class="modal-tooltip__subinfo">* Skeletal data is displayed before the actual data is delivered,</span>
                 <span class="modal-tooltip__subinfo modal-tooltip__nextline">as the data fetching procedure is not yet finished.</span>
+              </div>
+
+              <div class="modal-tooltip__group">
+                <span class="modal-tooltip__title">Printing</span>
+                <Row content="left" gap={0.5}>
+                  <span class="modal-tooltip__category__green">New</span>
+                  <span class="modal-tooltip__info">Card UI</span>
+                </Row>
+                <span class="modal-tooltip__subinfo">* The display format has been updated from a traditional table list to a modern card layout.</span>
               </div>
 
               {/*<div class="modal-tooltip__group">
