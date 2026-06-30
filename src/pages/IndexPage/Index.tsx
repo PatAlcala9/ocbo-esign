@@ -1,4 +1,5 @@
-import { onMount } from 'solid-js'
+import { onMount, createSignal } from 'solid-js'
+import { Show } from 'solid-js/web'
 import pageLogoAvif from '../../assets/images/optimized/esign.avif'
 import pageLogoWebp from '../../assets/images/optimized/esign.webp'
 import ocboAvif from '../../assets/images/optimized/ocbologo.avif'
@@ -6,13 +7,16 @@ import ocboWebp from '../../assets/images/optimized/ocbologo.webp'
 import patAvif from '../../assets/images/optimized/pat-alcala.avif'
 import patWebp from '../../assets/images/optimized/pat-alcala.webp'
 import { Box, Button, Column, Copyright, Display, Footer, Image, Logo, Padding, Page, Row } from '../../components'
-import { getApi } from '../../utils/functions'
+import { checkConnection, getApi } from '../../utils/functions'
+import { RiBusinessGlobalOffLine } from 'solid-icons/ri'
 import './Index.sass'
 
 let assessorsNameList: string[]
 let registeredNameList: string[]
 let headName: string
 let headId: string
+
+const [connected, setConnected] = createSignal(true)
 
 export default () => {
   const getAssessors = async () => {
@@ -47,7 +51,12 @@ export default () => {
     }
   }
 
+  const init = async () => {
+    setConnected(await checkConnection())
+  }
+
   onMount(async () => {
+    await init()
     await clearCache()
     await getAssessors()
     await getRegistered()
@@ -66,12 +75,27 @@ export default () => {
                 <h1>OCBO e-Sign</h1>
               </Row>
 
-              <Box curved thickness={0} padding="0.75rem 1.25rem" background="#0f131d56">
-                <Row content="left" gap={1}>
-                  <Button label="Login" edges="curved" design="bo-link" to="/login" />
-                  <Button label="Register" edges="curved" design="bo-primary" to="/register" />
-                </Row>
-              </Box>
+              <Show when={connected()}>
+                <Box curved thickness={0} padding="0.75rem 1.25rem" background="#0f131d56">
+                  <Row content="left" gap={1}>
+                    <Button label="Login" edges="curved" design="bo-link" to="/login" />
+                    <Button label="Register" edges="curved" design="bo-primary" to="/register" />
+                  </Row>
+                </Box>
+              </Show>
+              <Show when={!connected()}>
+                <Box curved thickness={0} padding="0.75rem 1.25rem" background="#b21f2d56">
+                  <Column alignment='center'>
+                    <Row content="left" gap={1}>
+                      <RiBusinessGlobalOffLine size={24} color="#e5585dba" />
+                      <span style="color: #e5585dba; font-weight: 500;">OFFLINE</span>
+                      <Button label="Login" edges="curved" design="bo-dark" />
+                      <Button label="Register" edges="curved" design="bo-danger" />
+                    </Row>
+                    <Row content='left'><a class='offline-message'>Please check your server connection and reload the page</a></Row>
+                  </Column>
+                </Box>
+              </Show>
             </Row>
 
             <Row content="split">
@@ -118,12 +142,27 @@ export default () => {
                 <h1>OCBO e-Sign</h1>
               </Row>
 
-              <Box curved thickness={0} padding="0.75rem 1.25rem" background="#0f131d56">
-                <Row content="left" gap={1}>
-                  <Button label="Login" edges="curved" design="bo-link" to="/login" />
-                  <Button label="Register" edges="curved" design="bo-primary" to="/register" />
-                </Row>
-              </Box>
+              <Show when={connected()}>
+                <Box curved thickness={0} padding="0.75rem 1.25rem" background="#0f131d56">
+                  <Row content="left" gap={1}>
+                    <Button label="Login" edges="curved" design="bo-link" to="/login" />
+                    <Button label="Register" edges="curved" design="bo-primary" to="/register" />
+                  </Row>
+                </Box>
+              </Show>
+              <Show when={!connected()}>
+                <Box curved thickness={0} padding="0.75rem 1.25rem" background="#b21f2d56">
+                  <Column alignment='center'>
+                    <Row content="left" gap={1}>
+                      <RiBusinessGlobalOffLine size={24} color="#e5585dba" />
+                      <span style="color: #e5585dba; font-weight: 500;">OFFLINE</span>
+                      <Button label="Login" edges="curved" design="bo-dark" />
+                      <Button label="Register" edges="curved" design="bo-danger" />
+                    </Row>
+                    <Row content='left'><a class='offline-message'>Please check your server connection and reload the page</a></Row>
+                  </Column>
+                </Box>
+              </Show>
             </Row>
 
             <Row content="split">
